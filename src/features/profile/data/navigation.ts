@@ -54,6 +54,10 @@ export const teachingDropdown: NavDropdown = {
           label: "STRAMGT 206: Strategic Management",
           href: "/teaching/2-year-mba",
         },
+        {
+          label: "STRAMGT 256: Strategic Management & International Business",
+          href: "/teaching/2-year-mba/stramgt-256",
+        },
       ],
     },
     {
