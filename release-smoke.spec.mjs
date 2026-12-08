@@ -22,6 +22,7 @@ const routes = [
   "/teaching/ai-hackathon",
   "/teaching/1-year-mba",
   "/teaching/2-year-mba",
+  "/teaching/2-year-mba/stramgt-256",
   "/teaching/karma-yoga",
   "/teaching/karma-yoga/b-schools",
   "/teaching/karma-yoga/india",
@@ -459,6 +460,60 @@ test("course map · remains available on mobile", async ({ page }) => {
   await expect(
     courseMap.getByRole("link", { name: "All 13 sessions", exact: true })
   ).toHaveAttribute("href", "#sessions");
+});
+
+const twoYearCourseRoutes = [
+  { code: "STRAMGT 206", route: "/teaching/2-year-mba" },
+  { code: "STRAMGT 256", route: "/teaching/2-year-mba/stramgt-256" },
+];
+
+test("2-Year MBA · both courses come up on each course page", async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 720 });
+
+  for (const current of twoYearCourseRoutes) {
+    await page.goto(`${baseUrl}${current.route}`, { waitUntil: "domcontentloaded" });
+
+    const switcher = page.getByRole("navigation", { name: "2-Year MBA courses" });
+    await expect(switcher).toBeVisible();
+    for (const course of twoYearCourseRoutes) {
+      const link = switcher.locator(`a[href="${course.route}"]`);
+      await expect(link).toHaveCount(1);
+      await expect(link).toContainText(course.code);
+      if (course.code === current.code) {
+        await expect(link).toHaveAttribute("aria-current", "page");
+      } else {
+        await expect(link).not.toHaveAttribute("aria-current", "page");
+      }
+    }
+  }
+});
+
+test("STRAMGT 256 · twenty outline sessions and no instructor names", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto(`${baseUrl}/teaching/2-year-mba/stramgt-256`, {
+    waitUntil: "domcontentloaded",
+  });
+
+  const main = page.locator("main");
+  await expect(main.getByRole("heading", { level: 1 })).toHaveCount(1);
+  await expect(main.locator('details[id^="session-"]')).toHaveCount(20);
+  for (const id of ["session-01", "session-12", "session-20"]) {
+    await expect(main.locator(`#${id}`)).toHaveCount(1);
+  }
+  await expect(main).toContainText("PGDM-2025-27-T3-SM1");
+  await expect(main).toContainText("3 credits");
+  // The owner asked that this course page name no instructors.
+  const text = (await main.textContent()) ?? "";
+  for (const marker of ["Swapnil", "Sahoo", "Dr. ", "Prof. ", "SS:", "CB:", "(SS)", "(CB)"]) {
+    expect(text, `instructor reference "${marker}" on STRAMGT 256`).not.toContain(marker);
+  }
+  await expect(page.locator('meta[name="twitter:title"]')).toHaveAttribute(
+    "content",
+    /STRAMGT 256/
+  );
+  await expect(
+    page.locator('link[rel="canonical"]')
+  ).toHaveAttribute("href", /\/teaching\/2-year-mba\/stramgt-256$/);
 });
 
 test("theme toggle · persists dark mode after reload", async ({ page }) => {
