@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
+import { flushSync } from "react-dom";
 
 import { useSessionProgress } from "./SessionProgressProvider";
 
@@ -18,8 +19,16 @@ export function ProgressMeter({ compact = false }: { compact?: boolean }) {
     resetAll,
   } = useSessionProgress();
   const [confirming, setConfirming] = useState(false);
+  const cardRef = useRef<HTMLDivElement>(null);
+  const resetRef = useRef<HTMLButtonElement>(null);
+  const confirmRef = useRef<HTMLButtonElement>(null);
   const percent = maxXp ? Math.round((xp / maxXp) * 100) : 0;
   const steps = pack.socratic.length;
+  const hasProgress =
+    xp > 0 ||
+    progress.socratic > 0 ||
+    progress.simulation.length > 0 ||
+    Object.keys(progress.quiz).length > 0;
 
   const checks = [
     {
@@ -41,8 +50,26 @@ export function ProgressMeter({ compact = false }: { compact?: boolean }) {
     },
   ];
 
+  function askToReset() {
+    flushSync(() => setConfirming(true));
+    confirmRef.current?.focus();
+  }
+
+  function confirmReset() {
+    flushSync(() => {
+      resetAll();
+      setConfirming(false);
+    });
+    cardRef.current?.focus();
+  }
+
+  function keepProgress() {
+    flushSync(() => setConfirming(false));
+    resetRef.current?.focus();
+  }
+
   return (
-    <div className="glass-card p-6 sm:p-7">
+    <div ref={cardRef} tabIndex={-1} className="glass-card p-6 focus:outline-none sm:p-7">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
           <p className="eyebrow">Session challenge</p>
@@ -55,9 +82,10 @@ export function ProgressMeter({ compact = false }: { compact?: boolean }) {
             {pack.badge.description}
           </p>
         </div>
+        {/* Only the main meter announces changes, so screen readers hear each total once. */}
         <p
           className="font-mono text-sm font-bold text-emerald-700 dark:text-emerald-300"
-          aria-live="polite"
+          aria-live={compact ? undefined : "polite"}
         >
           {xp} / {maxXp} XP
         </p>
@@ -69,7 +97,8 @@ export function ProgressMeter({ compact = false }: { compact?: boolean }) {
         aria-valuenow={percent}
         aria-valuemin={0}
         aria-valuemax={100}
-        aria-label="Session experience points"
+        aria-valuetext={`${xp} of ${maxXp} XP`}
+        aria-label={compact ? "Session experience points (summary)" : "Session experience points"}
       >
         <div
           className="h-full rounded-full bg-gradient-to-r from-emerald-600 to-amber-500 transition-[width] duration-500"
@@ -97,22 +126,20 @@ export function ProgressMeter({ compact = false }: { compact?: boolean }) {
 
       <div className="mt-5 flex flex-wrap items-center gap-3 text-xs">
         <p className="text-ink-500 dark:text-ink-400">Progress is saved in this browser only.</p>
-        {xp > 0 || progress.socratic > 0 || progress.simulation.length > 0 ? (
+        {hasProgress ? (
           confirming ? (
             <>
               <button
+                ref={confirmRef}
                 type="button"
-                onClick={() => {
-                  resetAll();
-                  setConfirming(false);
-                }}
+                onClick={confirmReset}
                 className="font-semibold text-rose-700 underline underline-offset-2 dark:text-rose-300"
               >
                 Confirm reset
               </button>
               <button
                 type="button"
-                onClick={() => setConfirming(false)}
+                onClick={keepProgress}
                 className="text-ink-600 dark:text-ink-300 font-semibold underline underline-offset-2"
               >
                 Keep progress
@@ -120,8 +147,9 @@ export function ProgressMeter({ compact = false }: { compact?: boolean }) {
             </>
           ) : (
             <button
+              ref={resetRef}
               type="button"
-              onClick={() => setConfirming(true)}
+              onClick={askToReset}
               className="text-ink-600 dark:text-ink-300 font-semibold underline underline-offset-2"
             >
               Reset this session

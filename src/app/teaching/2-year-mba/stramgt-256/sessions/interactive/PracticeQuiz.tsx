@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
+import { flushSync } from "react-dom";
 
 import { XP } from "./interactiveTypes";
 import { useSessionProgress } from "./SessionProgressProvider";
@@ -10,8 +11,15 @@ const LETTERS = ["A", "B", "C", "D"] as const;
 
 /** Five application questions; the rationale appears the moment a question is answered. */
 export function PracticeQuiz() {
+  const { epoch } = useSessionProgress();
+  // A full reset remounts the quiz at its first question.
+  return <QuizBody key={epoch} />;
+}
+
+function QuizBody() {
   const { pack, progress, answerQuestion, restartQuiz, quizCorrect, quizTarget } =
     useSessionProgress();
+  const stemRef = useRef<HTMLHeadingElement>(null);
   const questions = pack.quiz;
   const answeredCount = questions.filter(
     (_, index) => progress.quiz[String(index)] !== undefined
@@ -29,6 +37,29 @@ export function PracticeQuiz() {
   const order = stableOrder(`${pack.number}-q${index}`, question.options.length);
   const correctLetter = LETTERS[order.indexOf(question.answer)];
 
+  function answer(optionIndex: number) {
+    if (answered) return;
+    // Stay on this question and move focus to its explanation.
+    flushSync(() => {
+      setViewing(index);
+      answerQuestion(index, optionIndex);
+    });
+    document.getElementById("quiz-feedback")?.focus();
+  }
+
+  function goTo(next: number) {
+    flushSync(() => setViewing(next));
+    stemRef.current?.focus();
+  }
+
+  function tryAgain() {
+    flushSync(() => {
+      restartQuiz();
+      setViewing(0);
+    });
+    stemRef.current?.focus();
+  }
+
   return (
     <div className="border-ink-200/80 dark:border-ink-700 dark:bg-ink-950 rounded-2xl border bg-white p-5 sm:p-7">
       <div className="flex flex-wrap items-center justify-between gap-3">
@@ -45,6 +76,7 @@ export function PracticeQuiz() {
         aria-valuenow={answeredCount}
         aria-valuemin={0}
         aria-valuemax={questions.length}
+        aria-valuetext={`${answeredCount} of ${questions.length} answered`}
         aria-label="Quiz progress"
       >
         <div
@@ -53,7 +85,11 @@ export function PracticeQuiz() {
         />
       </div>
 
-      <h3 className="mt-6 font-serif text-lg leading-snug font-semibold sm:text-xl">
+      <h3
+        ref={stemRef}
+        tabIndex={-1}
+        className="mt-6 font-serif text-lg leading-snug font-semibold focus:outline-none sm:text-xl"
+      >
         {question.stem}
       </h3>
       <ul className="mt-4 grid gap-2">
@@ -72,17 +108,13 @@ export function PracticeQuiz() {
             tone = "border-ink-200 opacity-60 dark:border-ink-700";
           }
           return (
-            <li key={option}>
+            <li key={`${index}-${optionIndex}`}>
               <button
                 type="button"
-                onClick={() => {
-                  // Stay on this question so its explanation is read before moving on.
-                  setViewing(index);
-                  answerQuestion(index, optionIndex);
-                }}
-                disabled={answered}
+                onClick={() => answer(optionIndex)}
+                aria-disabled={answered || undefined}
                 aria-pressed={isChosen}
-                className={`focus-visible:ring-brand-500 flex w-full gap-3 rounded-xl border p-3.5 text-left text-sm transition focus-visible:ring-2 focus-visible:outline-none disabled:cursor-default ${tone}`}
+                className={`focus-visible:ring-brand-500 flex w-full gap-3 rounded-xl border p-3.5 text-left text-sm transition focus-visible:ring-2 focus-visible:outline-none aria-disabled:cursor-default ${tone}`}
               >
                 <span className="border-ink-300 text-ink-500 dark:border-ink-600 dark:text-ink-400 grid h-6 w-6 shrink-0 place-items-center rounded-full border font-mono text-[11px]">
                   {LETTERS[position]}
@@ -96,8 +128,9 @@ export function PracticeQuiz() {
 
       {answered ? (
         <div
-          role="status"
-          className={`mt-4 rounded-xl border p-4 ${
+          id="quiz-feedback"
+          tabIndex={-1}
+          className={`mt-4 rounded-xl border p-4 focus:outline-none ${
             chosen === question.answer
               ? "border-emerald-500/40 bg-emerald-50/60 dark:bg-emerald-500/[0.07]"
               : "border-amber-600/30 bg-amber-50/70 dark:bg-amber-400/[0.06]"
@@ -116,12 +149,12 @@ export function PracticeQuiz() {
 
       <div className="mt-5 flex flex-wrap items-center gap-3">
         {index > 0 ? (
-          <button type="button" onClick={() => setViewing(index - 1)} className="btn-ghost">
+          <button type="button" onClick={() => goTo(index - 1)} className="btn-ghost">
             Previous
           </button>
         ) : null}
         {answered && index + 1 < questions.length ? (
-          <button type="button" onClick={() => setViewing(index + 1)} className="btn-primary">
+          <button type="button" onClick={() => goTo(index + 1)} className="btn-primary">
             Next question
           </button>
         ) : null}
@@ -133,14 +166,7 @@ export function PracticeQuiz() {
                 ? " — quiz target met."
                 : ` — ${quizTarget} needed for the badge.`}
             </p>
-            <button
-              type="button"
-              onClick={() => {
-                restartQuiz();
-                setViewing(0);
-              }}
-              className="btn-ghost"
-            >
+            <button type="button" onClick={tryAgain} className="btn-ghost">
               Try again
             </button>
           </>

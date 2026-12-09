@@ -1,5 +1,7 @@
 "use client";
 
+import { flushSync } from "react-dom";
+
 import { XP } from "./interactiveTypes";
 import { useSessionProgress } from "./SessionProgressProvider";
 import { stableOrder } from "./stableOrder";
@@ -25,6 +27,18 @@ export function DecisionSimulation() {
     (sum, round) => sum + Math.max(...round.options.map((option) => option.points)),
     0
   );
+
+  // Focus the outcome of the choice just made, so it is read before the next round.
+  function choose(optionIndex: number) {
+    const round = current;
+    flushSync(() => chooseOption(round, optionIndex));
+    document.getElementById(`sim-outcome-${round}`)?.focus();
+  }
+
+  function playAgain() {
+    flushSync(restartSimulation);
+    document.querySelector<HTMLButtonElement>("#simulation fieldset button")?.focus();
+  }
 
   return (
     <div className="grid gap-6 lg:grid-cols-[0.85fr_1.15fr] lg:gap-10">
@@ -61,7 +75,12 @@ export function DecisionSimulation() {
           const option = simulation.rounds[round]?.options[choice];
           if (!option) return null;
           return (
-            <article key={round} className="rounded-2xl border border-white/10 bg-black/20 p-5">
+            <article
+              key={round}
+              id={`sim-outcome-${round}`}
+              tabIndex={-1}
+              className="rounded-2xl border border-white/10 bg-black/20 p-5 focus:outline-none"
+            >
               <p className="font-mono text-[10px] font-bold tracking-[0.14em] text-emerald-300 uppercase">
                 Round {round + 1} · you chose
               </p>
@@ -78,10 +97,7 @@ export function DecisionSimulation() {
         })}
 
         {complete ? (
-          <div
-            role="status"
-            className="rounded-2xl border border-emerald-300/30 bg-emerald-300/[0.08] p-6"
-          >
+          <div className="rounded-2xl border border-emerald-300/30 bg-emerald-300/[0.08] p-6">
             <p className="font-mono text-[10px] font-bold tracking-[0.16em] text-emerald-200 uppercase">
               Debrief · {points} of {maxPoints} points
             </p>
@@ -91,14 +107,18 @@ export function DecisionSimulation() {
             <p className="mt-3 text-sm leading-7 text-emerald-50">{simulation.debrief}</p>
             <button
               type="button"
-              onClick={restartSimulation}
+              onClick={playAgain}
               className="mt-5 inline-flex min-h-11 items-center rounded-full border border-white/20 bg-white/5 px-5 text-sm font-semibold text-white transition hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-emerald-200 focus-visible:outline-none"
             >
               Play again
             </button>
           </div>
         ) : (
-          <fieldset className="rounded-2xl border border-white/15 bg-white/[0.04] p-5 sm:p-6">
+          // Keyed by round so each round's options are fresh elements, not reused buttons.
+          <fieldset
+            key={current}
+            className="rounded-2xl border border-white/15 bg-white/[0.04] p-5 sm:p-6"
+          >
             <legend className="px-1 font-mono text-[10px] font-bold tracking-[0.16em] text-amber-200 uppercase">
               Round {current + 1} decision
             </legend>
@@ -113,7 +133,7 @@ export function DecisionSimulation() {
                 <li key={optionIndex}>
                   <button
                     type="button"
-                    onClick={() => chooseOption(current, optionIndex)}
+                    onClick={() => choose(optionIndex)}
                     className="flex w-full gap-3 rounded-xl border border-white/15 bg-white/5 p-3.5 text-left text-sm text-white transition hover:border-emerald-300/60 hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-emerald-200 focus-visible:outline-none"
                   >
                     <span className="grid h-6 w-6 shrink-0 place-items-center rounded-full border border-white/25 font-mono text-[11px]">

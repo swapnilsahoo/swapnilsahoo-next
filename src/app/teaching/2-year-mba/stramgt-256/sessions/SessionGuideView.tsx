@@ -113,7 +113,7 @@ export function SessionGuideView({
           </ol>
         </nav>
 
-        <div className="mx-auto max-w-[72rem] overflow-hidden rounded-[18px] border border-white/10 bg-[#0e1726] text-white">
+        <div className="mx-auto max-w-[72rem] overflow-hidden rounded-[18px] border border-white/10 bg-[#0e1726] text-white [-webkit-print-color-adjust:exact] [print-color-adjust:exact]">
           <div className="px-6 py-10 sm:px-10 sm:py-12 lg:px-14 lg:py-14">
             <div className="flex flex-wrap items-center gap-3">
               <span className="rounded-full border border-emerald-300/20 bg-emerald-300/10 px-3 py-1.5 font-mono text-[10px] tracking-[0.18em] text-emerald-100 uppercase">
@@ -128,7 +128,7 @@ export function SessionGuideView({
                 90 minutes
               </span>
             </div>
-            <h1 className="mt-7 max-w-4xl font-serif text-[clamp(2.1rem,5vw,4.2rem)] leading-[1.04] font-semibold tracking-[-0.035em] text-balance">
+            <h1 className="mt-7 max-w-4xl font-serif text-[clamp(2.1rem,5vw,4.2rem)] leading-[1.04] font-semibold tracking-[-0.035em] text-balance wrap-break-word hyphens-auto">
               {session.title}
             </h1>
             <p className="mt-6 max-w-3xl font-serif text-xl leading-snug text-emerald-100 italic sm:text-2xl">
@@ -238,7 +238,7 @@ export function SessionGuideView({
                   ))}
                 </ol>
               </div>
-              <div className="space-y-6">
+              <div className="space-y-6 print:hidden">
                 <ProgressMeter />
                 <div>
                   <h3 className="font-serif text-2xl font-semibold">Socratic questions</h3>
@@ -312,7 +312,7 @@ export function SessionGuideView({
       <section
         id="ideas"
         aria-labelledby="ideas-title"
-        className="scroll-mt-24 bg-slate-950 py-16 text-white sm:py-24"
+        className="scroll-mt-24 bg-slate-950 py-16 text-white [-webkit-print-color-adjust:exact] [print-color-adjust:exact] sm:py-24"
       >
         <Container className="max-w-[min(100%,120rem)]">
           <p className={`${sectionEyebrow} text-emerald-300`}>{sectionNo()} / Core ideas</p>
@@ -446,7 +446,7 @@ export function SessionGuideView({
         <section
           id="simulation"
           aria-labelledby="simulation-title"
-          className="scroll-mt-24 bg-slate-950 py-16 text-white sm:py-24"
+          className="scroll-mt-24 bg-slate-950 py-16 text-white sm:py-24 print:hidden"
         >
           <Container className="max-w-[min(100%,120rem)]">
             <p className={`${sectionEyebrow} text-amber-200`}>
@@ -582,7 +582,11 @@ export function SessionGuideView({
       </section>
 
       {pack ? (
-        <section id="quiz" aria-labelledby="quiz-title" className="scroll-mt-24 pb-16 sm:pb-24">
+        <section
+          id="quiz"
+          aria-labelledby="quiz-title"
+          className="scroll-mt-24 pb-16 sm:pb-24 print:hidden"
+        >
           <Container className="max-w-[min(100%,120rem)]">
             <div className="grid gap-8 lg:grid-cols-[0.75fr_1.25fr] lg:gap-14">
               <div>
@@ -607,7 +611,7 @@ export function SessionGuideView({
       <section
         id="discussion"
         aria-labelledby="discussion-title"
-        className="scroll-mt-24 bg-gradient-to-br from-slate-950 via-emerald-950 to-slate-900 py-16 text-white sm:py-24"
+        className="scroll-mt-24 bg-gradient-to-br from-slate-950 via-emerald-950 to-slate-900 py-16 text-white [-webkit-print-color-adjust:exact] [print-color-adjust:exact] sm:py-24"
       >
         <Container className="max-w-[min(100%,120rem)]">
           <p className={`${sectionEyebrow} text-emerald-200`}>{sectionNo()} / In the room</p>
@@ -767,7 +771,7 @@ export function SessionGuideView({
           </div>
 
           {pack ? (
-            <div className="mt-6">
+            <div className="mt-6 print:hidden">
               <ProgressMeter compact />
             </div>
           ) : null}

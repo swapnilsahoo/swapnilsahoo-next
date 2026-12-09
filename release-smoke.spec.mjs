@@ -574,7 +574,10 @@ test("STRAMGT 256 · session practice responds: Socratic step, simulation and qu
 
   const quiz = page.locator("#quiz");
   await quiz.locator("ul button").first().click();
-  await expect(quiz.getByRole("status")).toContainText(/Correct|Not quite/);
+  // Answering keeps the question on screen and moves focus to its explanation.
+  const feedback = quiz.locator("#quiz-feedback");
+  await expect(feedback).toContainText(/Correct|Not quite/);
+  await expect(feedback).toBeFocused();
   await expect(page.getByText(/\d+ \/ \d+ XP/).first()).toBeVisible();
 });
 
