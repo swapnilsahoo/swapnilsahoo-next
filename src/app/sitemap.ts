@@ -11,6 +11,8 @@ import { toolkitPath, toolkitTools } from "@/features/learning-lab/founder-toolk
 import { labProductsPath } from "@/features/learning-lab/products";
 import { entrepreneurshipJourneyPath } from "@/features/learning-lab/entrepreneurship-journey";
 import { labServicesPath } from "@/features/learning-lab/services";
+import { sessionGuides as stramgt256SessionGuides } from "@/app/teaching/2-year-mba/stramgt-256/sessions/guides";
+import { sessions as stramgt256Sessions } from "@/app/teaching/2-year-mba/stramgt-256/stramgt256CourseData";
 
 export const dynamic = "force-dynamic";
 
@@ -21,6 +23,14 @@ const researchBranchRoutes = researchBranches.map((branch) => ({
   changeFrequency: "monthly" as const,
   priority: 0.82,
 }));
+
+const stramgt256SessionRoutes = stramgt256Sessions
+  .filter((session) => stramgt256SessionGuides[session.number])
+  .map((session) => ({
+    path: `/teaching/2-year-mba/stramgt-256/sessions/${session.number}`,
+    changeFrequency: "monthly" as const,
+    priority: 0.8,
+  }));
 
 const writingPostRoutes = blogPosts.map((post) => ({
   path: `/writing/${post.slug}`,
@@ -94,6 +104,7 @@ const routes = [
   { path: "/teaching/1-year-mba", changeFrequency: "monthly", priority: 0.9 },
   { path: "/teaching/2-year-mba", changeFrequency: "monthly", priority: 0.9 },
   { path: "/teaching/2-year-mba/stramgt-256", changeFrequency: "monthly", priority: 0.9 },
+  ...stramgt256SessionRoutes,
   { path: "/teaching/karma-yoga", changeFrequency: "monthly", priority: 0.9 },
   {
     path: "/teaching/karma-yoga/b-schools",

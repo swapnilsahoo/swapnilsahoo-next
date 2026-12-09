@@ -23,6 +23,9 @@ const routes = [
   "/teaching/1-year-mba",
   "/teaching/2-year-mba",
   "/teaching/2-year-mba/stramgt-256",
+  "/teaching/2-year-mba/stramgt-256/sessions/01",
+  "/teaching/2-year-mba/stramgt-256/sessions/06",
+  "/teaching/2-year-mba/stramgt-256/sessions/20",
   "/teaching/karma-yoga",
   "/teaching/karma-yoga/b-schools",
   "/teaching/karma-yoga/india",
@@ -514,6 +517,65 @@ test("STRAMGT 256 · twenty outline sessions and no instructor names", async ({ 
   await expect(
     page.locator('link[rel="canonical"]')
   ).toHaveAttribute("href", /\/teaching\/2-year-mba\/stramgt-256$/);
+});
+
+test("STRAMGT 256 · every session guide renders and stays name-free", async ({
+  page,
+  request,
+}) => {
+  test.setTimeout(180_000);
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto(`${baseUrl}/teaching/2-year-mba/stramgt-256`, {
+    waitUntil: "domcontentloaded",
+  });
+
+  const hrefs = [
+    ...new Set(
+      await page
+        .locator('main a[href^="/teaching/2-year-mba/stramgt-256/sessions/"]')
+        .evaluateAll((links) => links.map((link) => link.getAttribute("href")))
+    ),
+  ];
+  expect(hrefs).toHaveLength(20);
+
+  const sitemap = await (await request.get(`${baseUrl}/sitemap.xml`)).text();
+  for (const href of hrefs) {
+    const response = await page.goto(`${baseUrl}${href}`, { waitUntil: "domcontentloaded" });
+    expect(response?.status(), `${href} status`).toBeLessThan(400);
+    const main = page.locator("main");
+    await expect(main.getByRole("heading", { level: 1 })).toHaveCount(1);
+    await expect(main.locator("#prepare")).toHaveCount(1);
+    await expect(page.getByRole("navigation", { name: "Session navigation" })).toBeVisible();
+    const text = (await main.textContent()) ?? "";
+    for (const marker of ["Swapnil", "Sahoo", "Dr. ", "Prof. "]) {
+      expect(text, `${href} contains "${marker}"`).not.toContain(marker);
+    }
+    expect(sitemap, `${href} missing from the sitemap`).toContain(href);
+  }
+});
+
+test("STRAMGT 256 · session practice responds: Socratic step, simulation and quiz", async ({
+  page,
+}) => {
+  test.setTimeout(60_000);
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto(`${baseUrl}/teaching/2-year-mba/stramgt-256/sessions/01`, { waitUntil: "load" });
+
+  // Retry until hydration has attached the handlers.
+  const think = page.locator("#think");
+  await expect(async () => {
+    await think.getByRole("button", { name: "Reveal the reasoning" }).first().click();
+    await expect(think.getByText("The reasoning").first()).toBeVisible({ timeout: 1_000 });
+  }).toPass({ timeout: 20_000 });
+
+  const simulation = page.locator("#simulation");
+  await simulation.locator("fieldset button").first().click();
+  await expect(simulation.getByText("Round 1 · you chose")).toBeVisible();
+
+  const quiz = page.locator("#quiz");
+  await quiz.locator("ul button").first().click();
+  await expect(quiz.getByRole("status")).toContainText(/Correct|Not quite/);
+  await expect(page.getByText(/\d+ \/ \d+ XP/).first()).toBeVisible();
 });
 
 test("theme toggle · persists dark mode after reload", async ({ page }) => {
