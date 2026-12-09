@@ -19,7 +19,7 @@ export const teachingLinks: TeachingLink[] = [
     eyebrow: "Programme",
     title: "STRAMGT 256: Strategic Management & International Business",
     description:
-      "A co-taught PGDM course of 20 sessions, from industry analysis and competitive advantage to corporate scope, acquisitions, alliances and international expansion.",
+      "A co-taught PGDM course of 20 sessions, from industry analysis and competitive advantage to corporate scope, acquisitions, alliances and international expansion, each with an interactive study guide.",
     href: "/teaching/2-year-mba/stramgt-256",
   },
   {
