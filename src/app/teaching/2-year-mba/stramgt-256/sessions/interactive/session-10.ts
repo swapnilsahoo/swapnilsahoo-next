@@ -166,16 +166,16 @@ export const session10Pack = {
   },
   quiz: [
     {
-      stem: "A diversified Indian firm argues that buying an unrelated business will lower the volatility of its earnings. Where investors can cheaply buy shares in both firms, what is the strongest objection?",
+      stem: "A conglomerate funds its struggling software unit from its cement unit’s cash. When does this internal capital market create value?",
       options: [
-        "Unrelated businesses are always less profitable than related ones",
-        "Earnings volatility does not matter to lenders",
-        "Shareholders can diversify themselves, so the premium buys nothing they cannot create",
-        "The firm automatically loses its business-level strategy",
+        "Whenever the cement unit’s cash exceeds its own needs",
+        "Whenever the software unit’s market is growing",
+        "When the centre allocates capital better than banks and investors would",
+        "Whenever group earnings become less volatile",
       ],
       answer: 2,
       explanation:
-        "Risk reduction is a benefit shareholders can obtain through their own portfolios at very low cost, so paying a control premium for it transfers value to the seller. The tempting claim that unrelated businesses are always less profitable overstates the case: the objection concerns the missing value-adding mechanism, not a universal rule.",
+        "Portfolio logic casts the centre as an investor: it adds value only if it has better information or discipline than external capital markets. Surplus cash is tempting, but it shows only that funds exist, not that moving them is wise.",
     },
     {
       stem: "Which acquisition most clearly passes Porter’s better-off test?",
@@ -227,7 +227,7 @@ export const session10Pack = {
     },
   ],
   badge: {
-    name: "Boundary Architect",
+    name: "Corporate Scope Setter",
     description:
       "Justifies each business in a portfolio by naming how the parent adds value, and where markets work better.",
   },
