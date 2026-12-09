@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { flushSync } from "react-dom";
 
 import { XP } from "./interactiveTypes";
 import { useSessionProgress } from "./SessionProgressProvider";
@@ -11,12 +12,30 @@ import { useSessionProgress } from "./SessionProgressProvider";
  * What a student types stays on the page and is never stored.
  */
 export function SocraticLadder() {
+  const { epoch } = useSessionProgress();
+  // A full reset remounts the ladder, clearing drafts and hints.
+  return <LadderBody key={epoch} />;
+}
+
+function LadderBody() {
   const { pack, progress, revealStep } = useSessionProgress();
   const [hints, setHints] = useState<Record<number, boolean>>({});
   const [drafts, setDrafts] = useState<Record<number, string>>({});
   const steps = pack.socratic;
   const revealed = Math.min(progress.socratic, steps.length);
   const visible = Math.min(revealed + 1, steps.length);
+
+  // Move focus to what just appeared, so keyboard and screen-reader users land on it.
+  function reveal(index: number) {
+    flushSync(() => revealStep(index));
+    document.getElementById(`socratic-reasoning-${index}`)?.focus();
+  }
+
+  function showHint(index: number) {
+    if (hints[index]) return;
+    flushSync(() => setHints((current) => ({ ...current, [index]: true })));
+    document.getElementById(`socratic-hint-${index}`)?.focus();
+  }
 
   return (
     <div>
@@ -26,6 +45,7 @@ export function SocraticLadder() {
         aria-valuenow={revealed}
         aria-valuemin={0}
         aria-valuemax={steps.length}
+        aria-valuetext={`${revealed} of ${steps.length} steps revealed`}
         aria-label="Socratic steps completed"
       >
         <div
@@ -53,7 +73,11 @@ export function SocraticLadder() {
               <p className="mt-3 font-serif text-xl leading-snug font-semibold">{step.question}</p>
 
               {isRevealed ? (
-                <div className="mt-4 rounded-xl border-l-2 border-emerald-600 bg-emerald-50/70 px-4 py-3 dark:border-emerald-400 dark:bg-emerald-500/[0.07]">
+                <div
+                  id={`socratic-reasoning-${index}`}
+                  tabIndex={-1}
+                  className="mt-4 rounded-xl border-l-2 border-emerald-600 bg-emerald-50/70 px-4 py-3 focus:outline-none dark:border-emerald-400 dark:bg-emerald-500/[0.07]"
+                >
                   {drafts[index]?.trim() ? (
                     <p className="text-ink-500 dark:text-ink-400 mb-2 text-xs leading-5">
                       <span className="font-semibold">Your answer:</span> {drafts[index]}
@@ -87,24 +111,26 @@ export function SocraticLadder() {
                   <div className="mt-3 flex flex-wrap items-center gap-3">
                     <button
                       type="button"
-                      onClick={() => revealStep(index)}
+                      onClick={() => reveal(index)}
                       className="inline-flex min-h-11 items-center rounded-full bg-slate-950 px-5 text-sm font-bold text-white transition hover:bg-emerald-800 focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:outline-none dark:bg-emerald-600 dark:hover:bg-emerald-500"
                     >
                       Reveal the reasoning
                     </button>
                     <button
                       type="button"
-                      onClick={() => setHints((current) => ({ ...current, [index]: true }))}
-                      disabled={hints[index]}
-                      className="border-ink-200 dark:border-ink-700 inline-flex min-h-11 items-center rounded-full border px-5 text-sm font-semibold transition hover:border-emerald-500 focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:outline-none disabled:opacity-60"
+                      onClick={() => showHint(index)}
+                      aria-disabled={hints[index] || undefined}
+                      aria-controls={hints[index] ? `socratic-hint-${index}` : undefined}
+                      className="border-ink-200 dark:border-ink-700 inline-flex min-h-11 items-center rounded-full border px-5 text-sm font-semibold transition hover:border-emerald-500 focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:outline-none aria-disabled:opacity-60"
                     >
                       {hints[index] ? "Hint shown" : "Show a hint"}
                     </button>
                   </div>
                   {hints[index] ? (
                     <p
-                      role="status"
-                      className="mt-3 rounded-xl border border-amber-600/25 bg-amber-50/70 px-4 py-3 text-sm leading-6 dark:bg-amber-400/[0.06]"
+                      id={`socratic-hint-${index}`}
+                      tabIndex={-1}
+                      className="mt-3 rounded-xl border border-amber-600/25 bg-amber-50/70 px-4 py-3 text-sm leading-6 focus:outline-none dark:bg-amber-400/[0.06]"
                     >
                       <span className="font-semibold">Hint:</span> {step.hint}
                     </p>
@@ -117,10 +143,7 @@ export function SocraticLadder() {
       </ol>
 
       {revealed >= steps.length ? (
-        <p
-          role="status"
-          className="mt-5 text-sm font-semibold text-emerald-800 dark:text-emerald-200"
-        >
+        <p className="mt-5 text-sm font-semibold text-emerald-800 dark:text-emerald-200">
           You have rebuilt the idea from first principles: +{steps.length * XP.socraticStep} XP.
         </p>
       ) : null}

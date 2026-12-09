@@ -24,7 +24,8 @@ export const metadata: Metadata = {
 };
 
 const COURSE_LABEL: Record<string, string> = {
-  "2-year-mba": "STRAMGT 206: Strategic Management",
+  // Shared by STRAMGT 206 and STRAMGT 256.
+  "2-year-mba": "2-Year MBA: STRAMGT 206 and STRAMGT 256",
   "1-year-mba": "PGPM 2026–27: Strategic Management",
 };
 

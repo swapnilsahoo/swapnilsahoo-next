@@ -724,7 +724,7 @@ export const methodology = [
   ],
   [
     "Preparation",
-    "The listed cases and readings form the core preparation; where a session has an interactive page, that page extends it. Supplementary articles and contemporary examples are shared before class.",
+    "The listed cases and readings form the core preparation. Each session’s guide on this site extends it with first-principles questions, a decision simulation and a practice quiz. Supplementary articles and contemporary examples are shared before class.",
   ],
 ] as const;
 

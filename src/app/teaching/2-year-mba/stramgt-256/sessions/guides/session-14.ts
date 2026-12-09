@@ -3,7 +3,7 @@ import type { SessionGuide } from "../sessionGuideTypes";
 export const session14Guide = {
   number: "14",
   question:
-    "When does a corporate parent make its businesses worth more together than they would be apart?",
+    "What must a corporate parent add to be the best owner of its businesses, and how should linkages between them shape how each goes to market?",
   summary:
     "A multi-business firm is justified only when the parent adds more value than it costs, and more than any rival owner could. This session examines how parents add value through stand-alone influence, linkages and shared go-to-market choices, and why business groups thrive where institutions are weak.",
   hook: "A corporate parent must earn its place over every business.",

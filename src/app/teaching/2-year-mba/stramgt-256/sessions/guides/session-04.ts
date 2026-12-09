@@ -159,7 +159,7 @@ export const session04Guide = {
     "Match your posture and portfolio of moves to the level of uncertainty you actually face.",
   ],
   bridge: {
-    from: "Session 03 used Porter’s five (six) forces to explain why industries differ in profitability. This session relaxed its assumptions of fixed boundaries and passive rivals.",
+    from: "Session 03 used Porter’s five (six) forces to explain why industries differ in profitability. This session relaxes its assumptions of fixed boundaries and passive rivals.",
     to: "Session 05 turns inward: internal analysis, SWOT, the value chain and the resource-based view ask which capabilities let a firm win the games mapped here.",
   },
 } satisfies SessionGuide;

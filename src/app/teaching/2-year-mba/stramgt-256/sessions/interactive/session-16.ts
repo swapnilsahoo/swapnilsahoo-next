@@ -178,16 +178,16 @@ export const session16Pack = {
         "A rise in combined value means the market expects some value creation; the target’s gain and the acquirer’s loss show the premium hands it to the seller. This matches the typical pattern in the evidence Kaplan reviews. The tempting answer, overall value destruction, ignores that combined value went up.",
     },
     {
-      stem: "A conglomerate chief executive proposes buying an unrelated firm because it will make group earnings less volatile. Why is this a weak motive from shareholders’ point of view?",
+      stem: "A chief executive whose pay and standing rise with company size proposes an acquisition at a premium well above any credible synergy estimate. Which explanation fits best?",
       options: [
-        "Shareholders can diversify their own portfolios more cheaply than the firm can",
-        "Earnings volatility never affects a firm’s cost of borrowing",
-        "Unrelated acquisitions are always blocked by regulators",
-        "Stable earnings reduce the chief executive’s incentive to work hard",
+        "Empire building: a motive that serves managers rather than owners",
+        "Pre-emption of a rival bidder",
+        "Access to a capability the firm cannot build",
+        "Market power from consolidation",
       ],
       answer: 0,
       explanation:
-        "Investors can hold both firms directly without paying an acquisition premium, so corporate diversification adds little for them while it may protect managers whose jobs depend on stable results. The claim about borrowing costs overstates: volatility can matter for debt, but rarely enough to justify a premium.",
+        "Pay and status that rise with size reward growth itself, so a premium above credible synergies transfers value from owners to the seller while serving the executive. Pre-emption is tempting, but nothing in the case points to a rival bidder or a scarce asset.",
     },
     {
       stem: "Three bidders value a target similarly on a standalone basis. Which bidder is most likely to create value for its own shareholders by winning?",

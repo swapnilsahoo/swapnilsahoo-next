@@ -3,7 +3,7 @@ import type { SessionGuide } from "../sessionGuideTypes";
 export const session10Guide = {
   number: "10",
   question:
-    "When does owning several businesses under one corporate roof create more value than letting them stand alone?",
+    "Which reasons for running several businesses survive scrutiny, and when should a firm use the market instead?",
   summary:
     "Corporate strategy decides where a firm competes: which value-chain stages, which products and markets, which countries. This session tests the main justifications for scope, portfolio management, synergy and core competence, against the transaction-cost logic that explains why some activities belong inside the firm and others in the market.",
   hook: "Scope earns its place only when the parent adds value",

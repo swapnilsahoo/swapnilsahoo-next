@@ -47,7 +47,7 @@ export const session18Pack = {
       question: "Once in a market, why can a firm not simply maximise local fit everywhere?",
       hint: "What happens to costs if every country gets its own product?",
       reasoning:
-        "Each adaptation fragments scale, duplicates design and complicates supply chains. Cost pressure pushes towards standardisation while local customers push towards adaptation. The integration–responsiveness grid places firms by these two pressures, yielding international, multidomestic, global standardisation and transnational strategies. The right choice reflects the pressures in that industry, not a preference for being ‘global’ or ‘local’.",
+        "Each adaptation fragments scale, duplicates design and complicates supply chains. Pressure for global integration, driven mainly by cost, pushes towards standardisation while local customers push towards adaptation. The integration–responsiveness grid places firms by these two pressures, yielding international, multidomestic, global standardisation and transnational strategies. The right choice reflects the pressures in that industry, not a preference for being ‘global’ or ‘local’.",
     },
     {
       question:
@@ -173,11 +173,16 @@ export const session18Pack = {
         "For software services, shared business language and compatible contract law reduce cultural and administrative distance, while geography matters little. The tempting first option is wrong because geographic distance weighs heavily for bulky goods, not for services delivered digitally. CAGE asks which dimension erodes value in that industry.",
     },
     {
-      stem: "A firm makes commodity components where buyers worldwide want the same specification and compete hard on price. Which international strategy does the integration–responsiveness framework suggest?",
-      options: ["Multidomestic", "Transnational", "International", "Global standardisation"],
+      stem: "A firm can serve a foreign market by exporting or by placing production there through foreign direct investment. Which condition most strengthens the case for FDI?",
+      options: [
+        "The product is standard and cheap to ship",
+        "The foreign market is small and its demand uncertain",
+        "The firm wants to limit the capital it puts at risk",
+        "Local customers need fast, adapted service and tariffs raise the cost of imports",
+      ],
       answer: 3,
       explanation:
-        "High cost pressure and low need for local responsiveness point to global standardisation: one product, concentrated activities, maximum scale. Transnational is tempting because it sounds superior, but it adds coordination costs to achieve local fit the buyers do not value.",
+        "FDI commits capital and local risk, so it pays when proximity adds value or trade barriers make exporting costly. A standard, cheap-to-ship product is tempting but points to exporting, which reaches the market without that commitment.",
     },
     {
       stem: "A dominant home-market platform with superior logistics loses abroad to a local rival whose app integrates local payments and social networks. Which concept best explains the outcome?",
@@ -217,7 +222,7 @@ export const session18Pack = {
     },
   ],
   badge: {
-    name: "Border Crosser",
+    name: "Foreign Entry Planner",
     description:
       "You can judge where a firm’s advantage travels, how much to adapt, and how to enter abroad.",
   },

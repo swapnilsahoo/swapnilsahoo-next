@@ -30,7 +30,7 @@ export const session18Guide = {
         "Firms go abroad to reach new demand, gain scale, access cheaper or better inputs, and learn from demanding markets. Against that sits the liability of foreignness: unfamiliar rules, weaker networks and customers who trust local brands. Internationalisation makes sense only when the advantage carried abroad outweighs that liability, net of the cost of carrying it.",
       ],
       inPractice:
-        "Amazon entered India as a marketplace because Indian rules on foreign investment restrict foreign-owned firms from holding inventory for consumer e-commerce. The regulation shaped the business model, not just the entry decision.",
+        "Walmart entered Germany in 1997 by buying local chains and withdrew in 2006. Practices that worked at home, such as greeters and a scripted service style, sat poorly with German shoppers and staff, and it never matched Aldi’s costs. Its domestic advantage did not outweigh the liability of foreignness.",
     },
     {
       title: "Distance decides where advantage travels",
@@ -44,11 +44,11 @@ export const session18Guide = {
     {
       title: "Integration versus local responsiveness",
       paragraphs: [
-        "Every multinational faces two opposing pulls. Pressure for cost reduction rewards standardised products, global scale and concentrated activities. Pressure for local responsiveness rewards adapting products, channels and pricing to each market’s tastes, rules and infrastructure. The integration–responsiveness framework places firms on these two axes and asks which pull is stronger in the industry.",
-        "The result is four generic strategies: international (low on both), multidomestic (high responsiveness), global standardisation (high cost pressure) and transnational (high on both). The transnational ideal is attractive and hard: it asks the organisation to standardise what scales and localise what customers notice, and to know the difference before rivals do.",
+        "Every multinational faces two opposing pulls. Pressure for global integration, driven mainly by cost, rewards standardised products, global scale and concentrated activities. Pressure for local responsiveness rewards adapting products, channels and pricing to each market’s tastes, rules and infrastructure. The integration–responsiveness framework places firms on these two axes and asks which pull is stronger in the industry.",
+        "The result is four generic strategies: international (low on both), multidomestic (high responsiveness), global standardisation (high integration pressure) and transnational (high on both). The transnational ideal is attractive and hard: it asks the organisation to standardise what scales and localise what customers notice, and to know the difference before rivals do.",
       ],
       inPractice:
-        "IKEA sells a largely common range worldwide, keeping design and sourcing global, while adjusting store formats, sizes and delivery options to dense cities. Standardise the engine; localise the interface.",
+        "Hindustan Unilever sells shampoo in single-use sachets sized to daily budgets, while Unilever shares research, procurement and global brands such as Dove across countries. Standardise the engine; localise the interface.",
     },
     {
       title: "The home base as the root of advantage",
@@ -68,25 +68,25 @@ export const session18Guide = {
     rows: [
       [
         "International",
-        "Low cost pressure, low responsiveness",
+        "Low integration, low responsiveness",
         "Home-built innovation exported with minor changes",
         "Misreading local needs once rivals adapt",
       ],
       [
         "Multidomestic",
-        "Low cost pressure, high responsiveness",
+        "Low integration, high responsiveness",
         "Country units adapt products and channels freely",
         "Duplicated costs and weak scale economies",
       ],
       [
         "Global standardisation",
-        "High cost pressure, low responsiveness",
+        "High integration, low responsiveness",
         "Scale, concentrated activities and a common product",
         "Losing customers who expect local fit",
       ],
       [
         "Transnational",
-        "High cost pressure, high responsiveness",
+        "High integration, high responsiveness",
         "Global scale in the core, local fit at the edge",
         "Organisational complexity and blurred accountability",
       ],
