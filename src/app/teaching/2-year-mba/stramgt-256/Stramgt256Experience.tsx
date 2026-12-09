@@ -1,6 +1,5 @@
 import Image from "next/image";
 import Link from "next/link";
-import type { ReactNode } from "react";
 
 import {
   ArrowRightIcon,
@@ -15,6 +14,10 @@ import { InquiryPrelude } from "@/components/ui/InquiryPrelude";
 import { twoYearMba } from "../../mbaData";
 import { interviewQuestionThemes } from "../interviewQuestionBank";
 import { TwoYearCourseSwitcher } from "../TwoYearCourseSwitcher";
+import { afiBadge } from "./afiStyles";
+import { sessionGuides } from "./sessions/guides";
+import { CourseBadgeTally, SessionProgressChip } from "./sessions/interactive/CourseProgress";
+import { ExternalLink, ReadingCitation } from "./ReadingCitation";
 import styles from "./Stramgt256Experience.module.css";
 import {
   afiPhaseSummary,
@@ -37,8 +40,6 @@ import {
   reflectionRubric,
   sessions,
   textbook,
-  type AfiPhase,
-  type Reading,
 } from "./stramgt256CourseData";
 
 const inquiryQuestions = [
@@ -60,19 +61,12 @@ const afiIcons = {
   Implementation: NetworkIcon,
 } as const;
 
-const afiBadge: Record<AfiPhase, string> = {
-  Analysis:
-    "border-emerald-700/25 bg-emerald-600/10 text-emerald-800 dark:border-emerald-300/25 dark:bg-emerald-300/10 dark:text-emerald-200",
-  Formulation:
-    "border-blue-700/25 bg-blue-600/10 text-blue-800 dark:border-blue-300/25 dark:bg-blue-300/10 dark:text-blue-200",
-  Implementation:
-    "border-amber-700/30 bg-amber-500/10 text-amber-900 dark:border-amber-300/25 dark:bg-amber-300/10 dark:text-amber-200",
-};
-
 const afiCounts = (["Analysis", "Formulation", "Implementation"] as const).map((phase) => ({
   phase,
   count: sessions.filter((session) => session.afi === phase).length,
 }));
+
+const SESSION_GUIDE_BASE = "/teaching/2-year-mba/stramgt-256/sessions";
 
 const interviewQuestionCount = interviewQuestionThemes.reduce(
   (sum, theme) => sum + theme.questions.length,
@@ -93,43 +87,6 @@ function Citations({ ids }: { ids: readonly number[] }) {
         </a>
       ))}
     </span>
-  );
-}
-
-function ExternalLink({ href, children }: { href: string; children: ReactNode }) {
-  return (
-    <a
-      href={href}
-      target="_blank"
-      rel="noopener noreferrer"
-      className="font-semibold text-emerald-700 underline decoration-emerald-700/30 underline-offset-2 transition hover:decoration-emerald-700 dark:text-emerald-300 dark:decoration-emerald-300/30 dark:hover:decoration-emerald-300"
-    >
-      {children}
-      <span className="sr-only"> (opens in a new tab)</span>
-    </a>
-  );
-}
-
-/** Renders a citation with the outline's hyperlink on the same words the outline links. */
-function ReadingCitation({ reading }: { reading: Reading }) {
-  const { text, link } = reading;
-  if (!link) return <>{text}</>;
-
-  const start = text.indexOf(link.label);
-  if (start === -1) {
-    return (
-      <>
-        {text} <ExternalLink href={link.href}>{link.label}</ExternalLink>
-      </>
-    );
-  }
-
-  return (
-    <>
-      {text.slice(0, start)}
-      <ExternalLink href={link.href}>{link.label}</ExternalLink>
-      {text.slice(start + link.label.length)}
-    </>
   );
 }
 
@@ -445,6 +402,9 @@ export function Stramgt256Experience() {
               </li>
             ))}
           </ul>
+          <div className="mt-4">
+            <CourseBadgeTally sessions={sessions.map((session) => session.number)} />
+          </div>
 
           <div className="mt-8 grid items-start gap-4 lg:grid-cols-2">
             {sessions.map((session, index) => (
@@ -467,6 +427,7 @@ export function Stramgt256Experience() {
                       >
                         {session.afi}
                       </span>
+                      <SessionProgressChip session={session.number} />
                     </p>
                     <h3 className="mt-1.5 font-serif text-xl leading-snug font-semibold">
                       {session.title}
@@ -480,6 +441,11 @@ export function Stramgt256Experience() {
                   </span>
                 </summary>
                 <div className="border-t border-slate-900/10 px-5 pt-5 pb-6 sm:px-6 dark:border-white/10">
+                  {sessionGuides[session.number] ? (
+                    <p className="text-ink-800 dark:text-ink-100 mb-5 border-l-2 border-emerald-600 pl-4 font-serif text-lg leading-snug italic dark:border-emerald-400">
+                      {sessionGuides[session.number].question}
+                    </p>
+                  ) : null}
                   <div className="grid gap-6 sm:grid-cols-2">
                     <div>
                       <p className="font-mono text-[10px] font-bold tracking-[0.15em] text-emerald-700 uppercase dark:text-emerald-300">
@@ -524,31 +490,44 @@ export function Stramgt256Experience() {
                       </ol>
                     </div>
                   </div>
-                  {session.interactiveHref || session.quizId ? (
-                    <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-2">
-                      {session.interactiveHref ? (
-                        <a
-                          href={session.interactiveHref}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="text-brand-700 dark:text-brand-300 link-underline inline-flex items-center gap-1 text-xs font-semibold"
-                        >
-                          Open the full interactive session
-                          <ArrowRightIcon className="h-3 w-3" aria-hidden="true" />
-                          <span className="sr-only"> (opens in a new tab)</span>
-                        </a>
-                      ) : null}
-                      {session.quizId ? (
-                        <Link
-                          href={`/teaching/quiz/${session.quizId}`}
-                          className="text-brand-700 dark:text-brand-300 link-underline inline-flex items-center gap-1 text-xs font-semibold"
-                        >
-                          Practise this session
-                          <ArrowRightIcon className="h-3 w-3" aria-hidden="true" />
-                        </Link>
-                      ) : null}
-                    </div>
-                  ) : null}
+                  <div className="mt-5 flex flex-wrap items-center gap-x-6 gap-y-3">
+                    {sessionGuides[session.number] ? (
+                      <Link
+                        href={`${SESSION_GUIDE_BASE}/${session.number}`}
+                        className="inline-flex min-h-10 items-center gap-2 rounded-full bg-slate-950 px-4 text-xs font-bold text-white transition hover:-translate-y-0.5 hover:bg-emerald-800 focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:outline-none dark:bg-emerald-600 dark:hover:bg-emerald-500"
+                      >
+                        Read the session guide
+                        <ArrowRightIcon className="h-3 w-3" aria-hidden="true" />
+                      </Link>
+                    ) : null}
+                    {session.decks?.map((deckLink) => (
+                      <a
+                        key={deckLink.href}
+                        href={deckLink.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-brand-700 dark:text-brand-300 link-underline inline-flex items-center gap-1 text-xs font-semibold"
+                      >
+                        {deckLink.label
+                          ? `Interactive session: ${deckLink.label}`
+                          : "Open the interactive session"}
+                        <ArrowRightIcon className="h-3 w-3" aria-hidden="true" />
+                        <span className="sr-only"> (opens in a new tab)</span>
+                      </a>
+                    ))}
+                    {session.quizIds?.map((quizId, quizIndex, quizIds) => (
+                      <Link
+                        key={quizId}
+                        href={`/teaching/quiz/${quizId}`}
+                        className="text-brand-700 dark:text-brand-300 link-underline inline-flex items-center gap-1 text-xs font-semibold"
+                      >
+                        {quizIds.length > 1
+                          ? `Practice set ${quizIndex + 1}`
+                          : "Practise this session"}
+                        <ArrowRightIcon className="h-3 w-3" aria-hidden="true" />
+                      </Link>
+                    ))}
+                  </div>
                 </div>
               </details>
             ))}
@@ -641,7 +620,7 @@ export function Stramgt256Experience() {
                 </h3>
                 <p className="text-ink-600 dark:text-ink-300 mt-4 text-sm leading-6">
                   These appendices set the common format for case analysis, article analysis,
-                  participation, the group project, reflective notes and housekeeping. Optional
+                  participation, the group project, reflection papers and housekeeping. Optional
                   one-page case notes may follow Appendix A.
                 </p>
               </div>
@@ -918,7 +897,7 @@ export function Stramgt256Experience() {
               <div
                 className={`${styles.assessmentRing} mt-10`}
                 role="img"
-                aria-label="Assessment allocation totalling 100 marks: class participation, assignments and quiz 20; reflection paper (two reflective notes) 5; mid-term 15; end-term 30; field analysis 30"
+                aria-label="Assessment allocation totalling 100 marks: class participation, assignments and quiz 20; two reflection papers 5; mid-term 15; end-term 30; field analysis 30"
               >
                 <div className={`${styles.assessmentValue} text-center`}>
                   <strong className="block font-serif text-6xl leading-none font-semibold">
@@ -958,26 +937,26 @@ export function Stramgt256Experience() {
               ))}
               <p className="text-ink-500 dark:text-ink-400 px-1 text-[11px] leading-5">
                 Course-outcome totals: CO1 / PO1 · {outcomeTotals.co1} marks · CO2 / PO2 ·{" "}
-                {outcomeTotals.co2} marks. Class participation and practice assignments support
-                learning and feedback; they add no separate weight.
+                {outcomeTotals.co2} marks. Component 1 combines class participation, assessed
+                against Appendix C, with class assignments and objective quizzes. Component 2 is two
+                handwritten reflection papers of 2.5 marks each.
               </p>
             </div>
           </div>
 
           <div className="mt-14 grid gap-5 lg:grid-cols-[0.85fr_1.15fr]">
             <article className="glass-card p-7">
-              <p className="eyebrow">Individual project rubric · reflective notes</p>
+              <p className="eyebrow">Individual project rubric · reflection papers</p>
               <h3 className="mt-4 font-serif text-3xl font-semibold">
-                Two notes, each marked out of ten.
+                Two papers, each marked out of ten.
               </h3>
               <p className="text-ink-600 dark:text-ink-300 mt-3 text-sm leading-6">
-                The reflection paper (individual project) is two handwritten reflective notes,
-                submitted to the teaching assistant at Sessions 10 and 18. There is no word limit.
-                Identify two or three significant insights, examine an assumption or difficulty,
-                explain how readings, case evidence or class discussion affected your reasoning, and
-                name a practical application or unresolved question. The second note should show how
-                your thinking has developed. An AI-generated personal reflection does not fulfil the
-                task.
+                Submit two handwritten reflection papers to the teaching assistant at Sessions 10
+                and 18. There is no word limit. Each paper should identify two or three significant
+                insights, examine an assumption or difficulty, explain how readings, case evidence
+                or class discussion affected your reasoning, and identify a practical application or
+                unresolved question. The second paper should show how your thinking has developed
+                since the first. An AI-generated personal reflection does not fulfil the task.
               </p>
               <div className="mt-6 grid gap-3 sm:grid-cols-2">
                 {reflectionRubric.map((criterion) => (
@@ -986,7 +965,7 @@ export function Stramgt256Experience() {
                     className="rounded-2xl border border-slate-900/8 bg-white/45 p-5 dark:border-white/10 dark:bg-white/[0.035]"
                   >
                     <p className="font-mono text-[10px] font-bold text-emerald-700 dark:text-emerald-300">
-                      {criterion.code} · 5 marks per note
+                      {criterion.code} · 5 marks per paper
                     </p>
                     <h4 className="mt-2 font-serif text-lg font-semibold">{criterion.title}</h4>
                     <dl className="mt-3 grid gap-2 text-xs leading-5">
@@ -1007,7 +986,7 @@ export function Stramgt256Experience() {
                 ))}
               </div>
               <p className="text-ink-500 dark:text-ink-400 mt-4 text-[11px] leading-5">
-                Both notes together (maximum 20) × 0.25 = 5 course marks; each course outcome
+                Both papers together (maximum 20) × 0.25 = 5 course marks; each course outcome
                 contributes 2.5.
               </p>
             </article>

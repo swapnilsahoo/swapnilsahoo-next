@@ -1,7 +1,7 @@
 /**
  * STRAMGT 256: Strategic Management & International Business — PGDM 2025–27, Term 3.
  *
- * Source: the owner-supplied PGDM 2025–27 Strategic Management teaching plan, outline V0.4
+ * Source: the owner-supplied PGDM 2025–27 Strategic Management teaching plan, outline V0.7
  * (course code PGDM-2025-27-T3-SM1, 3 credits, 20 × 1.5-hour sessions).
  *
  * Session topics, AFI phases, cases, readings and their links follow that outline.
@@ -34,10 +34,10 @@ export type Stramgt256Session = {
   title: string;
   topics: readonly string[];
   readings: readonly Reading[];
-  /** Standalone interactive deck the outline links for the session, where one exists. */
-  interactiveHref?: string;
-  /** Practice bank id under content/quizzes, where the session's deck has one. */
-  quizId?: string;
+  /** Standalone interactive decks the outline links for the session, where any exist. */
+  decks?: readonly { href: string; label?: string }[];
+  /** Practice bank ids under content/quizzes whose topics match the session. */
+  quizIds?: readonly string[];
 };
 
 const deck = (file: string) => `/teaching/2-year-mba/${file}`;
@@ -82,7 +82,12 @@ export const coursePhases = [
     title: "Build advantage",
     question: "What can the firm do distinctively—and can rivals catch it?",
     cases: "Patagonia · Nvidia",
-    focus: ["Resources & value chains", "Positioning", "Technology & innovation"],
+    focus: [
+      "Resources & value chains",
+      "Sustaining advantage",
+      "Leadership & culture",
+      "Positioning & innovation",
+    ],
   },
   {
     number: "03",
@@ -105,9 +110,9 @@ export const coursePhases = [
     number: "05",
     sessions: "18–20",
     title: "Compete through change",
-    question: "How do firms internationalise, evolve and redesign managerial work?",
+    question: "How do firms internationalise, evolve and redesign managerial work for the AI era?",
     cases: "Amazon in 2026",
-    focus: ["Internationalisation", "Emerging multinationals", "Future of management"],
+    focus: ["Internationalisation", "Emerging multinationals", "AI-era management"],
   },
 ] as const;
 
@@ -130,8 +135,8 @@ export const sessions: readonly Stramgt256Session[] = [
         link: { label: "Crafting strategy", href: "https://hbr.org/1987/07/crafting-strategy" },
       },
     ],
-    interactiveHref: deck("session-01-what-is-strategy.html"),
-    quizId: "2yr-01",
+    decks: [{ href: deck("session-01-what-is-strategy.html") }],
+    quizIds: ["2yr-01"],
   },
   {
     number: "02",
@@ -157,8 +162,8 @@ export const sessions: readonly Stramgt256Session[] = [
         },
       },
     ],
-    interactiveHref: deck("session-04-purpose-values-strategy-tesla.html"),
-    quizId: "2yr-04",
+    decks: [{ href: deck("session-04-purpose-values-strategy-tesla.html") }],
+    quizIds: ["2yr-04"],
   },
   {
     number: "03",
@@ -184,8 +189,8 @@ export const sessions: readonly Stramgt256Session[] = [
         },
       },
     ],
-    interactiveHref: deck("session-05-external-analysis-porter-five-forces.html"),
-    quizId: "2yr-05",
+    decks: [{ href: deck("session-05-external-analysis-porter-five-forces.html") }],
+    quizIds: ["2yr-05"],
   },
   {
     number: "04",
@@ -239,17 +244,19 @@ export const sessions: readonly Stramgt256Session[] = [
         link: porter1987,
       },
     ],
-    interactiveHref: deck("session-09-internal-analysis.html"),
-    quizId: "2yr-09",
+    decks: [{ href: deck("session-09-internal-analysis.html") }],
+    quizIds: ["2yr-09"],
   },
   {
     number: "06",
     afi: "Analysis",
-    title: "Creating Competitive Advantage",
+    title: "Creating and Sustaining Competitive Advantage",
     topics: [
       "How a firm creates competitive advantage",
       "External sources of competitive advantage",
       "Internal sources of competitive advantage",
+      "How competitive advantage is sustained",
+      "Deterrence and pre-emption",
     ],
     readings: [
       {
@@ -266,6 +273,14 @@ export const sessions: readonly Stramgt256Session[] = [
         },
       },
       {
+        kind: "Background note",
+        text: "Ghemawat, P., & Pisano, G. P. (1997). Sustaining superior performance: Commitments and capabilities. Harvard Business School, 798-008.",
+        link: {
+          label: "Sustaining superior performance: Commitments and capabilities",
+          href: "https://store.hbr.org/product/sustaining-superior-performance-commitments-and-capabilities/798008",
+        },
+      },
+      {
         kind: "Article",
         text: "Bennett, N., & Lemoine, G. J. (2014). What VUCA really means for you. Harvard Business Review.",
         link: {
@@ -274,30 +289,52 @@ export const sessions: readonly Stramgt256Session[] = [
         },
       },
     ],
-    interactiveHref: deck("session-11-firm-performance-and-business-models.html"),
-    quizId: "2yr-11",
+    decks: [
+      {
+        label: "Creating advantage",
+        href: deck("session-11-firm-performance-and-business-models.html"),
+      },
+      {
+        label: "Sustaining advantage",
+        href: deck("session-10-resources-capabilities-and-core-competencies.html"),
+      },
+    ],
+    quizIds: ["2yr-11"],
   },
   {
     number: "07",
     afi: "Analysis",
-    title: "Sustaining Competitive Advantage",
-    topics: ["How competitive advantage is sustained", "Deterrence and pre-emption"],
+    title: "Strategic Leadership and Culture",
+    topics: [
+      "Leadership in setting direction and aligning organisational action",
+      "Culture, values and strategic choices",
+      "Evaluate the consistency between leadership, culture and strategy",
+    ],
     readings: [
       {
         kind: "Case",
-        text: "Patagonia: “Earth Is Now Our Only Shareholder” (sustaining advantage).",
+        text: "Patagonia: “Earth Is Now Our Only Shareholder” (leadership, purpose and culture).",
         link: patagonia,
       },
       {
-        kind: "Background note",
-        text: "Ghemawat, P., & Pisano, G. P. (1997). Sustaining superior performance: Commitments and capabilities. Harvard Business School, 798-008.",
+        kind: "Article",
+        text: "Kotter, J. P. (1990). What leaders really do. Harvard Business Review.",
         link: {
-          label: "Sustaining superior performance: Commitments and capabilities",
-          href: "https://store.hbr.org/product/sustaining-superior-performance-commitments-and-capabilities/798008",
+          label: "What leaders really do",
+          href: "https://hbr.org/2001/12/what-leaders-really-do",
+        },
+      },
+      {
+        kind: "Article",
+        text: "Groysberg, B., Lee, J., Price, J., & Cheng, J. Y.-J. (2018). The leader’s guide to corporate culture. Harvard Business Review.",
+        link: {
+          label: "The leader’s guide to corporate culture",
+          href: "https://hbr.org/2018/01/the-leaders-guide-to-corporate-culture",
         },
       },
     ],
-    interactiveHref: deck("session-10-resources-capabilities-and-core-competencies.html"),
+    decks: [{ href: deck("session-07-managing-strategic-leadership-and-strategy-process.html") }],
+    quizIds: ["2yr-07"],
   },
   {
     number: "08",
@@ -319,8 +356,8 @@ export const sessions: readonly Stramgt256Session[] = [
         },
       },
     ],
-    interactiveHref: deck("session-12-generic-strategies-and-blue-ocean-strategy.html"),
-    quizId: "2yr-12",
+    decks: [{ href: deck("session-12-generic-strategies-and-blue-ocean-strategy.html") }],
+    quizIds: ["2yr-12"],
   },
   {
     number: "09",
@@ -339,10 +376,10 @@ export const sessions: readonly Stramgt256Session[] = [
         link: { label: "Blue ocean strategy", href: "https://hbr.org/2004/10/blue-ocean-strategy" },
       },
     ],
-    interactiveHref: deck(
-      "session-13-business-strategy-innovation-entrepreneurship-platforms.html"
-    ),
-    quizId: "2yr-13",
+    decks: [
+      { href: deck("session-13-business-strategy-innovation-entrepreneurship-platforms.html") },
+    ],
+    quizIds: ["2yr-13"],
   },
   {
     number: "10",
@@ -360,10 +397,10 @@ export const sessions: readonly Stramgt256Session[] = [
         link: porter1987,
       },
     ],
-    interactiveHref: deck(
-      "session-14-corporate-strategy-vertical-integration-and-diversification.html"
-    ),
-    quizId: "2yr-14",
+    decks: [
+      { href: deck("session-14-corporate-strategy-vertical-integration-and-diversification.html") },
+    ],
+    quizIds: ["2yr-14"],
   },
   {
     number: "11",
@@ -384,10 +421,10 @@ export const sessions: readonly Stramgt256Session[] = [
         },
       },
     ],
-    interactiveHref: deck(
-      "session-14-corporate-strategy-vertical-integration-and-diversification.html"
-    ),
-    quizId: "2yr-14",
+    decks: [
+      { href: deck("session-14-corporate-strategy-vertical-integration-and-diversification.html") },
+    ],
+    quizIds: ["2yr-14"],
   },
   {
     number: "12",
@@ -416,8 +453,8 @@ export const sessions: readonly Stramgt256Session[] = [
         },
       },
     ],
-    interactiveHref: deck("session-16-global-strategy-competing-around-the-world.html"),
-    quizId: "2yr-16",
+    decks: [{ href: deck("session-16-global-strategy-competing-around-the-world.html") }],
+    quizIds: ["2yr-16"],
   },
   {
     number: "13",
@@ -436,16 +473,20 @@ export const sessions: readonly Stramgt256Session[] = [
         },
       },
     ],
-    interactiveHref: deck(
-      "session-14-corporate-strategy-vertical-integration-and-diversification.html"
-    ),
-    quizId: "2yr-14",
+    decks: [
+      { href: deck("session-14-corporate-strategy-vertical-integration-and-diversification.html") },
+    ],
+    quizIds: ["2yr-14"],
   },
   {
     number: "14",
     afi: "Formulation",
     title: "Business Groups: Corporate Parenting Advantage",
-    topics: ["Managing the multi-business firm", "Managing linkages across businesses"],
+    topics: [
+      "Managing the multi-business firm",
+      "Managing linkages across businesses",
+      "Product-Market Choices and Go-to-Market Strategy",
+    ],
     readings: [
       { kind: "Case", text: "Amazon in 2026 (managing the multi-business firm).", link: amazon },
       {
@@ -457,7 +498,7 @@ export const sessions: readonly Stramgt256Session[] = [
         },
       },
     ],
-    interactiveHref: deck("session-06-group-projects-discussion.html"),
+    decks: [{ href: deck("session-06-group-projects-discussion.html") }],
   },
   {
     number: "15",
@@ -500,10 +541,10 @@ export const sessions: readonly Stramgt256Session[] = [
         },
       },
     ],
-    interactiveHref: deck(
-      "session-15-corporate-strategy-strategic-alliances-mergers-acquisitions.html"
-    ),
-    quizId: "2yr-15",
+    decks: [
+      { href: deck("session-15-corporate-strategy-strategic-alliances-mergers-acquisitions.html") },
+    ],
+    quizIds: ["2yr-15"],
   },
   {
     number: "17",
@@ -521,14 +562,14 @@ export const sessions: readonly Stramgt256Session[] = [
         },
       },
     ],
-    interactiveHref: deck(
-      "session-15-corporate-strategy-strategic-alliances-mergers-acquisitions.html"
-    ),
-    quizId: "2yr-15",
+    decks: [
+      { href: deck("session-15-corporate-strategy-strategic-alliances-mergers-acquisitions.html") },
+    ],
+    quizIds: ["2yr-15"],
   },
   {
     number: "18",
-    afi: "Formulation",
+    afi: "Implementation",
     title: "Internationalisation & Globalisation Strategy",
     topics: ["Globalisation and strategy: foundational concepts"],
     readings: [
@@ -567,26 +608,33 @@ export const sessions: readonly Stramgt256Session[] = [
   {
     number: "20",
     afi: "Implementation",
-    title: "Current Trends in Strategic Management",
-    topics: ["Redesigning organisations", "The changing role of managers"],
+    title: "Current Trends in AI-Era Strategic Management",
+    topics: [
+      "Redesigning organisations",
+      "The changing role of managers",
+      "AI-enabled entrepreneurship and scaling",
+    ],
     readings: [
       { kind: "Case", text: "Amazon in 2026 (integrative discussion).", link: amazon },
-      // The outline marks this article for source verification, so it carries no link.
       {
         kind: "Article",
-        text: "The future of work. The Economist. (Article details to be confirmed.)",
+        text: "Seidel, V. P., Greenstein, B., & Davenport, T. H. (2026). AI is changing the rules of entrepreneurship. Harvard Business Review.",
+        link: {
+          label: "AI is changing the rules of entrepreneurship",
+          href: "https://hbr.org/2026/09/ai-is-changing-the-rules-of-entrepreneurship",
+        },
       },
       {
-        kind: "Book",
-        text: "Hamel, G., with Breen, B. (2007). The future of management. Harvard Business School Press.",
+        kind: "Article",
+        text: "Shay, J. P., Kelley, D., Majbouri, M., & Davenport, T. H. (2025). How ambitious entrepreneurs can use AI to scale their startups. Harvard Business Review.",
         link: {
-          label: "The future of management",
-          href: "https://store.hbr.org/product/the-future-of-management/2505",
+          label: "How ambitious entrepreneurs can use AI to scale their startups",
+          href: "https://hbr.org/2025/08/how-ambitious-entrepreneurs-can-use-ai-to-scale-their-startups",
         },
       },
     ],
-    interactiveHref: deck("session-17-organizational-design-structure-culture-control.html"),
-    quizId: "2yr-17",
+    decks: [{ href: deck("session-17-organizational-design-structure-culture-control.html") }],
+    quizIds: ["2yr-17", "2yr-18"],
   },
 ];
 
@@ -596,21 +644,21 @@ export const afiPhaseSummary = [
     sessions: "Sessions 1–7",
     title: "Diagnose the industry and the firm",
     description:
-      "Industry structure, ecosystems, resources and the ways a firm creates and sustains competitive advantage.",
+      "Industry structure, ecosystems, resources, how advantage is created and sustained, and the leadership and culture behind it.",
   },
   {
     phase: "Formulation",
-    sessions: "Sessions 8–14 and 18",
+    sessions: "Sessions 8–14",
     title: "Choose position and scope",
     description:
-      "Generic strategies and innovation, corporate scope, vertical integration, diversification, parenting and global strategy.",
+      "Generic strategies and innovation, corporate scope, vertical integration, global strategy, diversification and parenting.",
   },
   {
     phase: "Implementation",
-    sessions: "Sessions 15–17, 19 and 20",
+    sessions: "Sessions 15–20",
     title: "Turn choices into action",
     description:
-      "Governing the portfolio, choosing between acquisitions and alliances, and redesigning organisations for change.",
+      "Governing the portfolio, acquisitions and alliances, internationalisation, emerging-market challenges and organisation design for the AI era.",
   },
 ] as const;
 
@@ -622,7 +670,7 @@ export const assessments = [
     alignment: "CO1 / PO1 · 10  |  CO2 / PO2 · 10",
   },
   {
-    title: "Reflection paper (individual project)",
+    title: "Reflection papers, 2 × 2.5 (individual project)",
     marks: "5",
     instrument: "Rubric",
     alignment: "CO1 / PO1 · 2.5  |  CO2 / PO2 · 2.5",
@@ -650,14 +698,14 @@ export const assessments = [
 export const outcomeTotals = { co1: "52.5", co2: "47.5" } as const;
 
 export const deliverables = [
-  ["By Session 10", "Reflective Note 1", "Handwritten submission to the teaching assistant."],
+  ["By Session 10", "Reflection Paper 1", "Handwritten submission to the teaching assistant."],
   ["Before Session 11", "Mid-term examination", "15 marks; embedded questions."],
   [
     "By Session 16",
     "Group project",
     "Report, recommendations, evidence annexure, slide deck and individual contribution statements; the final report is emailed to the participating founder, CEO or senior manager.",
   ],
-  ["By Session 18", "Reflective Note 2", "Handwritten submission to the teaching assistant."],
+  ["By Session 18", "Reflection Paper 2", "Handwritten submission to the teaching assistant."],
   ["After Session 20", "End-term examination", "30 marks; embedded questions."],
 ] as const;
 
@@ -672,7 +720,7 @@ export const methodology = [
   ],
   [
     "Assessment",
-    "Session quizzes, two individual reflective notes, a group field project, a mid-term and an end-term examination. Quizzes use the final 15 minutes of the relevant session.",
+    "Class participation, class assignments and objective quizzes; two individual reflection papers; a group field project; a mid-term examination; and an end-term examination. Objective quizzes use the final 15 minutes of designated sessions.",
   ],
   [
     "Preparation",
@@ -712,7 +760,7 @@ export const projectDeliverables = [
   ],
   [
     "Individual contribution statement",
-    "About 150 handwritten words from each member on their work and learning; separate from the two reflective notes",
+    "About 150 handwritten words from each member on their work and learning; separate from the two reflection papers",
   ],
 ] as const;
 
@@ -858,7 +906,7 @@ export const housekeeping = [
   ],
   [
     "Quizzes",
-    "The final 15 minutes of designated sessions are reserved for graded quizzes, based on readings, case preparation and class discussion.",
+    "The final 15 minutes of designated sessions are reserved for graded objective quizzes, which count towards the 20-mark class participation, assignments and quiz component. Readings, case preparation and class discussion form the basis of the questions.",
   ],
   [
     "Devices and conduct",
