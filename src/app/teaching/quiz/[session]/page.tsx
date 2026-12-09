@@ -24,7 +24,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const { session } = await params;
   const quiz = await loadSessionQuiz(session);
   if (!quiz) return {};
-  const programme = quiz.course === "2-year-mba" ? "STRAMGT 206" : "PGPM 2026–27";
+  // The 2-Year MBA banks serve both STRAMGT 206 and STRAMGT 256.
+  const programme = quiz.course === "2-year-mba" ? "2-Year MBA" : "PGPM 2026–27";
   const title = `${quiz.title} — ${sessionLabel(quiz)} quiz`;
   return {
     title: `${title} | ${programme}`,
@@ -53,7 +54,7 @@ export default async function SessionQuizPage({ params }: PageProps) {
   const courseHref = `/teaching/${quiz.course}`;
   const courseLabel =
     quiz.course === "2-year-mba"
-      ? "STRAMGT 206: Strategic Management"
+      ? "2-Year MBA: Strategic Management"
       : "PGPM 2026–27: Strategic Management";
   const withRationale = quiz.questions.filter((q) => q.explanation).length;
 

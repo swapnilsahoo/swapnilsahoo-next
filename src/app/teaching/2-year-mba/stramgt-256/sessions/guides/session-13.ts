@@ -3,7 +3,7 @@ import type { SessionGuide } from "../sessionGuideTypes";
 export const session13Guide = {
   number: "13",
   question:
-    "When does adding a new business make each business worth more under one owner than apart?",
+    "Why do firms diversify, and when does entering a new business create advantage rather than mere size?",
   summary:
     "Firms diversify for many reasons, but only some of them create value that shareholders could not create for themselves. This session separates value-creating motives from managerial ones and tests when related or unrelated diversification produces a lasting corporate advantage.",
   hook: "Growth is a motive; value creation is a test.",
@@ -48,7 +48,7 @@ export const session13Guide = {
         "Prahalad and Hamel’s core competence offers a deeper version: collective know-how that gives access to many markets and is hard to imitate. Unrelated firms rely instead on general management, restructuring skill or an internal capital market that allocates cash better than outside investors would. Each source must outweigh the coordination costs it adds.",
       ],
       inPractice:
-        "Amazon Web Services grew from infrastructure Amazon built to run its own retail site. Its advertising business uses shopping data that rivals cannot buy. Both draw on assets that are difficult to trade at arm’s length.",
+        "Disney’s characters move from films into theme parks, merchandise and streaming, and a successful film raises demand in each of the others. Disney licenses much of its merchandise to other firms but runs most of its parks itself, where the experience depends on close control of how the characters appear.",
     },
     {
       title: "Three tests and the diversification discount",

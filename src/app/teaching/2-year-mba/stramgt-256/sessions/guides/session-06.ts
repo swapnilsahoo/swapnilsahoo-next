@@ -47,7 +47,7 @@ export const session06Guide = {
         "Fit is what makes such advantages defensible. A rival copying one activity gains little unless it copies the whole system, and copying the system means abandoning its own. Test any claimed capability by naming the specific activities it changes and what each does to willingness to pay or cost.",
       ],
       inPractice:
-        "Southwest Airlines’ point-to-point routes, single aircraft type and fast turnarounds reinforced one another. Rivals that copied pieces, such as low fares on selected routes, kept the costs of their hub systems without gaining the full benefit.",
+        "Toyota opened its plants to visitors for decades, yet rivals that copied visible practices such as kanban cards and andon cords rarely matched its quality and cost. The results came from problem-solving routines and supplier relationships that work only as a system.",
     },
     {
       title: "Four threats to sustained advantage",

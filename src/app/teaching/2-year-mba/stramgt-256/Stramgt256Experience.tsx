@@ -384,8 +384,8 @@ export function Stramgt256Experience() {
             </div>
             <p className="text-ink-600 dark:text-ink-300 max-w-md text-sm leading-6">
               Every 90-minute session follows the course outline: topics, phase, the assigned case
-              and readings, and the interactive session page where one exists. Complete the case and
-              readings before class.
+              and readings. Each session also has its own guide, with first-principles questions, a
+              decision simulation and a practice quiz. Complete the case and readings before class.
             </p>
           </div>
 

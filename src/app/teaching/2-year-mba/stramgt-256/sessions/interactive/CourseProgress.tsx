@@ -30,7 +30,15 @@ export function SessionProgressChip({ session }: { session: string }) {
   const percent = summary.maxXp ? Math.round((summary.xp / summary.maxXp) * 100) : 0;
   return (
     <span className="rounded-full border border-amber-600/30 bg-amber-500/10 px-2 py-0.5 text-[9px] font-bold tracking-[0.14em] text-amber-900 dark:border-amber-300/25 dark:text-amber-200">
-      {summary.badge ? `★ ${summary.badgeName}` : `${percent}% done`}
+      {summary.badge ? (
+        <>
+          <span aria-hidden="true">★ </span>
+          <span className="sr-only">Badge earned: </span>
+          {summary.badgeName}
+        </>
+      ) : (
+        `${percent}% done`
+      )}
     </span>
   );
 }

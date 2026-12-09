@@ -20,6 +20,8 @@ type ProgressValue = {
   quizTarget: number;
   simulationComplete: boolean;
   badgeEarned: boolean;
+  /** Increments on a full reset so components holding local state remount fresh. */
+  epoch: number;
   revealStep: (index: number) => void;
   chooseOption: (round: number, option: number) => void;
   restartSimulation: () => void;
@@ -62,6 +64,7 @@ export function SessionProgressProvider({
   children: ReactNode;
 }) {
   const [progress, setProgress] = useState<StoredProgress>(emptyProgress);
+  const [epoch, setEpoch] = useState(0);
   const maxXp = useMemo(() => computeMaxXp(pack), [pack]);
 
   useEffect(() => {
@@ -93,6 +96,7 @@ export function SessionProgressProvider({
     progress,
     maxXp,
     ...derived,
+    epoch,
     revealStep(index) {
       if (index !== progress.socratic) return;
       commit({ ...progress, socratic: progress.socratic + 1 });
@@ -115,6 +119,7 @@ export function SessionProgressProvider({
     resetAll() {
       clearProgress(pack.number);
       setProgress(emptyProgress());
+      setEpoch((current) => current + 1);
     },
   };
 
