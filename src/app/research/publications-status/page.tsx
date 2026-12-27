@@ -261,10 +261,7 @@ export default function PublicationsStatusPage() {
                 </div>
                 <div className="bg-slate-950/50 p-5">
                   <dt className="text-sm text-slate-300">Checked against</dt>
-                  <dd className="mt-1 text-sm font-semibold">
-                    Journal, conference and <span className="whitespace-nowrap">co-author</span>{" "}
-                    emails
-                  </dd>
+                  <dd className="mt-1 text-sm font-semibold">My emails and working files</dd>
                 </div>
               </dl>
             </div>
@@ -290,9 +287,8 @@ export default function PublicationsStatusPage() {
         </nav>
 
         <p className="text-ink-600 dark:text-ink-300 mt-5 max-w-4xl text-sm leading-relaxed">
-          I update this page by hand; it is not a live feed from journal systems. Some co-authored
-          papers led by colleagues are missing because I have not confirmed where they stand this
-          month.
+          I update this page by hand; it is not a live feed from journal systems. Some papers led by
+          co-authors are not listed.
         </p>
 
         <div className="mt-10 grid gap-5 xl:grid-cols-2">

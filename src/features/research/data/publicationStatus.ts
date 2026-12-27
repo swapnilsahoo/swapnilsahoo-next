@@ -5,8 +5,9 @@ import type { Publication } from "@/features/profile/types";
  * Data for /research/publications-status.
  *
  * This repository is public and most of this work is under blind review. List topics only:
- * no submitted titles, journal names, manuscript numbers, co-author names or decisions.
- * A paper gets its title here once it is public, through publications.ts.
+ * no submitted titles, journal names, manuscript numbers, co-author names, rejections or
+ * details from decision letters. A paper gets its title here once it is public, through
+ * publications.ts.
  */
 
 /** The day every status below was last checked. Change it with each update. */
@@ -113,7 +114,7 @@ export const revisionInvited: PipelineStage = {
     {
       topic: "Modern slavery and labour trafficking",
       theme: themes.responsibleBusiness,
-      step: "Revising, due January 2027",
+      step: "Revising now",
       ledByCoAuthor: true,
     },
   ],
