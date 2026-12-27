@@ -1317,7 +1317,7 @@ test("Research · site navigation and sitemap discovery", async ({ page, request
   }
 });
 
-test("Publications status · stage counts, update date and blind-review boundary", async ({
+test("Publications status · stage counts, paper numbers, journals and privacy boundary", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
@@ -1339,8 +1339,39 @@ test("Publications status · stage counts, update date and blind-review boundary
     await expect(main.locator(`#${id}`)).toHaveCount(1);
   }
 
-  // Work under blind review: no manuscript numbers and no unpublished files.
-  expect(await main.innerText()).not.toMatch(/\b[A-Z]{2,8}-(?:[A-Z]-)?\d{2}-(?:\d{4}-)?\d{3,}/);
+  const papers = [];
+  for (const id of ["with-journals", "revision-invited", "being-revised", "in-development"]) {
+    const rows = await main.locator(`#${id} li`).evaluateAll((items) =>
+      items.map((item) => ({
+        label: item.querySelector(":scope > p").textContent,
+        title: item.querySelector("h3").textContent,
+        journal: item.querySelector("div > p")?.textContent ?? "",
+      }))
+    );
+    papers.push(...rows.map((row) => ({ stage: id, ...row })));
+  }
+  const numbered = papers.filter(({ label }) => label.startsWith("Paper "));
+  expect(new Set(numbered.map(({ label }) => label)).size).toBe(numbered.length);
+  expect(numbered).toContainEqual({
+    stage: "with-journals",
+    label: "Paper 3",
+    title:
+      "When Family Resources Become Usable: Resourcefulness and Frugal Innovation in Family Firms",
+    journal: "Journal of Family Business Strategy",
+  });
+  for (const { stage, label, journal } of numbered) {
+    // A bare journal name claims the paper is with that journal, so only the first stage may use one.
+    expect(journal, `${label} has no journal line`).not.toBe("");
+    expect(
+      /^(?:Planned for |Submitted to Academy of Management |Journal to be chosen$)/.test(journal),
+      `${label} (${stage}) reads "${journal}"`
+    ).toBe(stage !== "with-journals");
+  }
+
+  // Never public: manuscript numbers, editorial outcomes and unpublished files.
+  const text = await main.innerText();
+  expect(text).not.toMatch(/\b[A-Z]{2,8}-(?:[A-Z]-)?\d{2}-(?:\d{4}-)?\d{3,}/);
+  expect(text).not.toMatch(/\b(?:reject|declin)/i);
   await expect(main.locator('a[href$=".docx"]')).toHaveCount(0);
 
   const primaryNav = page.getByRole("navigation", { name: "Primary navigation" });

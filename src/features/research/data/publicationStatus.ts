@@ -4,48 +4,23 @@ import type { Publication } from "@/features/profile/types";
 /**
  * Data for /research/publications-status.
  *
- * This repository is public and most of this work is under blind review. List topics only:
- * no submitted titles, journal names, manuscript numbers, co-author names, rejections or
- * details from decision letters. A paper gets its title here once it is public, through
- * publications.ts.
+ * The owner asked for paper numbers, working titles and journals here on 27 December 2026. This
+ * repository is public, so leave out manuscript numbers, co-author names and anything from an
+ * editor's letter.
+ *
+ * Paper numbers follow the owner's publications folder. A journal beside a paper that has not been
+ * submitted must read "Planned for", so that nobody takes it for a submission or a revision.
  */
 
 /** The day every status below was last checked. Change it with each update. */
 export const statusLastUpdated = "2026-12-27";
 
-interface ResearchTheme {
-  label: string;
-  /** Set when the theme has its own page on this site. */
-  href?: string;
-}
-
-const themes = {
-  resourcefulness: { label: "Resourcefulness", href: "/research/bricolage-to-effectuation" },
-  familyBusiness: { label: "Family business", href: "/research/family-business-resourcefulness" },
-  neurodiversity: {
-    label: "Neurodiversity",
-    href: "/research/neurodiversity-entrepreneurial-agency",
-  },
-  frugalInnovation: {
-    label: "Frugal innovation",
-    href: "/research/frugal-innovation-dynamic-capabilities",
-  },
-  founderSupport: { label: "Founder support" },
-  entrepreneurship: { label: "Entrepreneurship" },
-  innovation: { label: "Innovation" },
-  responsibleBusiness: { label: "Responsible business" },
-  strategy: { label: "Strategy" },
-  teaching: { label: "Teaching" },
-} satisfies Record<string, ResearchTheme>;
-
 export interface PipelineItem {
-  topic: string;
-  theme: ResearchTheme;
-  /** The latest thing that happened, in plain words. */
-  step: string;
-  /** ISO date of that step, when there is one. */
-  date?: string;
-  ledByCoAuthor?: boolean;
+  /** A paper number, or "Topic" or "Book" when there is no numbered title to show. */
+  label: `Paper ${number}` | `Paper ${number}${"A" | "B" | "C"}` | "Topic" | "Book";
+  title: string;
+  /** Where the paper is or is going, worded as the page shows it. */
+  journal?: string;
 }
 
 export interface PipelineStage {
@@ -55,53 +30,51 @@ export interface PipelineStage {
   items: PipelineItem[];
 }
 
+const toBeChosen = "Journal to be chosen";
+const toBeDecided = "Title to be decided";
+
 export const withJournals: PipelineStage = {
   id: "with-journals",
   title: "With a journal",
   description: "Submitted and waiting for a decision.",
   items: [
     {
-      topic: "Frugal innovation in family firms",
-      theme: themes.frugalInnovation,
-      step: "Editor assigned",
-      date: "2026-12-24",
+      label: "Paper 3",
+      title:
+        "When Family Resources Become Usable: Resourcefulness and Frugal Innovation in Family Firms",
+      journal: "Journal of Family Business Strategy",
     },
     {
-      topic: "How people and organisations relate to resources",
-      theme: themes.resourcefulness,
-      step: "Submitted",
-      date: "2026-12-23",
-      ledByCoAuthor: true,
+      label: "Paper 4",
+      title:
+        "Coping Before Shaping: How Resource Continuity Orders Bricolage and Effectuation Under Dual Uncertainty",
+      journal: "International Journal of Entrepreneurial Behavior & Research",
     },
     {
-      topic: "Entrepreneurship and local recovery",
-      theme: themes.entrepreneurship,
-      step: "Submitted",
-      date: "2026-12-19",
+      label: "Paper 6",
+      title:
+        "Where, How, and When Entrepreneurial Interventions Work: A Developmental Theory of Intervention–Actor Fit",
+      journal: "Journal of Business Research",
     },
     {
-      topic: "When support programmes help entrepreneurs",
-      theme: themes.founderSupport,
-      step: "Submitted",
-      date: "2026-12-16",
+      label: "Paper 7",
+      title: "Entrepreneurship from Fracture: How Venture Dependence Shapes Local Recovery",
+      journal: "Entrepreneurship & Regional Development",
     },
     {
-      topic: "Founder wellbeing and venture performance",
-      theme: themes.founderSupport,
-      step: "Under review",
-      date: "2026-12-12",
+      label: "Paper 133",
+      title: "When Venture Performance Conceals Founder Strain",
+      journal: "Journal of Business Venturing Insights",
     },
     {
-      topic: "Cooperation and competition on online marketplaces",
-      theme: themes.strategy,
-      step: "Submitted",
-      date: "2026-12-09",
+      label: "Paper 140",
+      title:
+        "Coopetitive Energy in Platform Marketplaces: A Systems Model of Marketing Resource Allocation under Institutional Influence",
+      journal: "Marketing Intelligence & Planning",
     },
     {
-      topic: "Bricolage and effectuation under uncertainty",
-      theme: themes.resourcefulness,
-      step: "Submitted",
-      date: "2026-12-03",
+      label: "Topic",
+      title: "How people and organisations relate to resources",
     },
   ],
 };
@@ -112,68 +85,70 @@ export const revisionInvited: PipelineStage = {
   description: "The journal has asked for a revised version.",
   items: [
     {
-      topic: "Modern slavery and labour trafficking",
-      theme: themes.responsibleBusiness,
-      step: "Revising now",
-      ledByCoAuthor: true,
+      label: "Topic",
+      title: "Modern slavery and labour trafficking",
     },
   ],
 };
 
 export const beingRevised: PipelineStage = {
   id: "being-revised",
-  title: "Being revised",
-  description: "Not with a journal now. The draft is being reworked or its next step is open.",
+  title: "Being reworked",
+  description: "Not with a journal now. I am revising the draft or deciding where it goes next.",
   items: [
     {
-      topic: "Uneven ability profiles and entrepreneurial agency",
-      theme: themes.neurodiversity,
-      step: "Revised draft out for comments",
-      date: "2026-12-27",
+      label: "Paper 1A",
+      title:
+        "The Shape of Capability: Spiky Profiles, Trough Bufferability, and Entrepreneurial Agency",
+      journal: "Planned for Journal of Business Venturing",
     },
     {
-      topic: "Responsible innovation and sufficiency",
-      theme: themes.responsibleBusiness,
-      step: "Revised opening out for comments",
-      date: "2026-12-27",
+      label: "Paper 1B",
+      title: "Beyond Balanced Skills? Childhood Achievement Profiles and Adult Self-Employment",
+      journal: "Planned for Entrepreneurship Theory and Practice",
     },
     {
-      topic: "Early skills and later self-employment",
-      theme: themes.neurodiversity,
-      step: "Draft with co-authors",
-      date: "2026-12-21",
+      label: "Paper 1C",
+      title:
+        "Organising Around Unevenness: How Entrepreneurs Reconfigure Work When Personal Capability Does Not Fit Venture Demands",
+      journal: "Planned for Journal of Business Venturing",
     },
     {
-      topic: "How founders organise work around their strengths",
-      theme: themes.neurodiversity,
-      step: "Draft with co-authors",
-      date: "2026-12-21",
+      label: "Paper 2",
+      title:
+        "Reconstructing Entrepreneurship Under Constraint: How Bricolage Transitions into Effectuation in Family Businesses",
+      journal: toBeChosen,
     },
     {
-      topic: "Different types of entrepreneur",
-      theme: themes.entrepreneurship,
-      step: "Revising after feedback",
+      label: "Paper 5",
+      title: "Gandhian Innovation and the Ethics of Enough",
+      journal: "Planned for Journal of Business Ethics",
     },
     {
-      topic: "How distinctive newcomers gain legitimacy",
-      theme: themes.entrepreneurship,
-      step: "New submission being prepared",
+      label: "Paper 8",
+      title:
+        "Arriving Without Assimilating: A Configurational Process Theory of Distinctiveness and Legitimacy in Organizations and Fields",
+      journal: toBeChosen,
     },
     {
-      topic: "Bricolage and effectuation in family businesses",
-      theme: themes.familyBusiness,
-      step: "Needs repositioning",
+      label: "Paper 9",
+      title:
+        "Entrepreneurial Agency from the Margins: How Gate Histories Shape Capability and Recognition",
+      journal: "Planned for Journal of Business Venturing",
     },
     {
-      topic: "Intermediaries and marginalised entrepreneurs",
-      theme: themes.entrepreneurship,
-      step: "Next step being decided",
+      label: "Paper 10",
+      title: "Recognition and Entrepreneurial Control at the Margins",
+      journal: toBeChosen,
     },
     {
-      topic: "AI, politics and multinational firms",
-      theme: themes.strategy,
-      step: "Next step being decided",
-      ledByCoAuthor: true,
+      label: "Paper 11",
+      title: "Asymmetric Dependence: A Relational Groundwork for Entrepreneurship Ethics",
+      journal: toBeChosen,
+    },
+    {
+      label: "Topic",
+      title: "AI, politics and multinational firms",
     },
   ],
 };
@@ -184,55 +159,90 @@ export const inDevelopment: PipelineStage = {
   description: "Ideas, data and early drafts that have not gone to a journal.",
   items: [
     {
-      topic: "Strategic management textbook",
-      theme: themes.teaching,
-      step: "Revised manuscript with the publisher",
-      date: "2026-12-18",
+      label: "Paper 12",
+      title:
+        "Who Gets to Shape the Venture? Effectual Commitments and Entrepreneurial Freedom at the Margins",
+      journal: "Planned for Journal of Business Venturing",
     },
     {
-      topic: "Politics and firm strategy, four linked papers",
-      theme: themes.strategy,
-      step: "Drafts being edited",
+      label: "Paper 13",
+      title:
+        "Growth Compounds Only Where Ecosystems Are Thick: Returns to Growth in India's District Entrepreneurial Ecosystems",
+      journal: "Planned for Strategic Entrepreneurship Journal",
     },
     {
-      topic: "Entrepreneurial ecosystems and firm growth in India",
-      theme: themes.entrepreneurship,
-      step: "First full draft written",
+      label: "Paper 14",
+      title:
+        "Dormant Founders: Latent Capability, Cheap Founding, and the Late Certification of Organizational Emergence",
+      journal: "Planned for Administrative Science Quarterly",
     },
     {
-      topic: "Where new founders come from",
-      theme: themes.entrepreneurship,
-      step: "First full draft written",
+      label: "Paper 15",
+      title: "When Local Capability Outruns Company Formation in India",
+      journal: "Planned for Academy of Management 2027 (conference)",
     },
     {
-      topic: "Creativity and radical innovation",
-      theme: themes.innovation,
-      step: "Manuscript in preparation",
+      label: "Paper 16",
+      title:
+        "Growth Compounds Only Where Ecosystems Are Thick: Returns to Growth in India's District Entrepreneurial Ecosystems",
+      journal: "Submitted to Academy of Management 2027 (conference version of Paper 13)",
     },
     {
-      topic: "Health support for entrepreneurs",
-      theme: themes.founderSupport,
-      step: "Draft in progress",
+      label: "Paper 132",
+      title: "The Burden of Receiving Support Among Neurodivergent Entrepreneurs",
+      journal: "Planned for Journal of Business Venturing Insights",
     },
     {
-      topic: "Belief, wellbeing and founder support",
-      theme: themes.founderSupport,
-      step: "Draft in progress",
+      label: "Paper 134",
+      title:
+        "Before the Intervention: Belief and the Changing Unit of Entrepreneurial Well-Being Support",
+      journal: "Planned for Journal of Business Venturing",
     },
     {
-      topic: "Entrepreneurs at the margins",
-      theme: themes.entrepreneurship,
-      step: "Analysing the data",
+      label: "Paper 135",
+      title: "Teaching Case: One Entrepreneur's Journey Across Diverse Industries",
+      journal: toBeChosen,
     },
     {
-      topic: "Teaching case on one entrepreneur's journey",
-      theme: themes.teaching,
-      step: "Interviews under way",
+      label: "Paper 136",
+      title: toBeDecided,
+      journal:
+        "Planned for Journal of Product Innovation Management or Strategic Entrepreneurship Journal",
     },
     {
-      topic: "Intuition in entrepreneurial decisions",
-      theme: themes.entrepreneurship,
-      step: "Concept stage",
+      label: "Paper 137",
+      title: toBeDecided,
+      journal: "Planned for Strategic Entrepreneurship Journal",
+    },
+    {
+      label: "Paper 138",
+      title:
+        "Connecting the Unconnectable: A Two-Component Benign Violation Theory of Radical Creative Innovation",
+      journal: "Planned for Journal of Product Innovation Management",
+    },
+    {
+      label: "Paper 139",
+      title: toBeDecided,
+      journal: "Planned for Research Policy",
+    },
+    {
+      label: "Paper 202",
+      title:
+        "Entrepreneurial Ecosystems in Indian Districts: Emergence, Formalisation and Multi-Level Dynamics",
+      journal: "Planned for Strategic Entrepreneurship Journal",
+    },
+    {
+      label: "Topic",
+      title: "Politics and firm strategy, four linked papers",
+    },
+    {
+      label: "Topic",
+      title: "Intuition in entrepreneurial decisions",
+    },
+    {
+      label: "Book",
+      title: "Strategic management textbook",
+      journal: "Revised manuscript with the publisher",
     },
   ],
 };
