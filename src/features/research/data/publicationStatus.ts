@@ -93,8 +93,8 @@ export const revisionInvited: PipelineStage = {
 
 export const beingRevised: PipelineStage = {
   id: "being-revised",
-  title: "Being revised",
-  description: "Not with a journal now. The draft is being reworked or its next step is open.",
+  title: "Being reworked",
+  description: "Not with a journal now. I am revising the draft or deciding where it goes next.",
   items: [
     {
       label: "Paper 1A",
@@ -179,7 +179,7 @@ export const inDevelopment: PipelineStage = {
     {
       label: "Paper 15",
       title: "When Local Capability Outruns Company Formation in India",
-      journal: "Planned for Academy of Management 2027 (conference version of Paper 14)",
+      journal: "Planned for Academy of Management 2027 (conference)",
     },
     {
       label: "Paper 16",
@@ -242,6 +242,7 @@ export const inDevelopment: PipelineStage = {
     {
       label: "Book",
       title: "Strategic management textbook",
+      journal: "Revised manuscript with the publisher",
     },
   ],
 };

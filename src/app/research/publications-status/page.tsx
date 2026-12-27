@@ -23,7 +23,7 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.swapnilsahoo.co
 const path = "/research/publications-status";
 const title = "My Real-Time Publications Status";
 const description =
-  "Where Dr. Swapnil Sahoo's research papers stand today: with a journal, being revised, in development, accepted at a conference or published.";
+  "Where Dr. Swapnil Sahoo's research papers stand today: with a journal, being reworked, in development, accepted at a conference or published.";
 
 export const metadata: Metadata = {
   title,
@@ -217,14 +217,13 @@ export default function PublicationsStatusPage() {
             <div className="grid gap-10 lg:grid-cols-[1fr_0.38fr] lg:items-end">
               <div>
                 <p className="font-mono text-xs tracking-[0.14em] text-blue-200 uppercase">
-                  Research · publication pipeline
+                  Dr. Swapnil Sahoo · Research
                 </p>
                 <h1 className="display mt-5 text-4xl font-semibold sm:text-6xl 2xl:text-7xl">
                   {title}
                 </h1>
                 <p className="mt-6 max-w-3xl text-base leading-relaxed text-slate-300 sm:text-lg">
-                  Where each paper stands today, from first idea to print, with its number, title
-                  and journal.
+                  Where my papers stand today, from first idea to print, with titles and journals.
                 </p>
                 <div className="mt-8 flex flex-wrap gap-3">
                   <a
@@ -278,9 +277,10 @@ export default function PublicationsStatusPage() {
         </nav>
 
         <p className="text-ink-600 dark:text-ink-300 mt-5 max-w-4xl text-sm leading-relaxed">
-          I update this page by hand; it is not a live feed from journal systems. Many of the
-          unpublished papers have co-authors, who are not named here, and a few joint papers are
-          left out. Entries marked “Topic” have no public title yet.
+          I update this page by hand; it is not a live feed from journal systems. Paper numbers are
+          my own filing numbers, not a count. Many of the unpublished papers have co-authors, who
+          lead some of them and are not named here, and a few joint papers are left out. Entries
+          marked “Topic” have no public title yet.
         </p>
 
         <div className="mt-10 grid gap-5 xl:grid-cols-2">
