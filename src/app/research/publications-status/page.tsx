@@ -43,10 +43,10 @@ const structuredData = {
   author: { "@type": "Person", name: "Dr. Swapnil Sahoo" },
 };
 
-function formatDate(date: string, month: "short" | "long" = "short") {
+function formatDate(date: string) {
   return new Intl.DateTimeFormat("en-GB", {
     day: "numeric",
-    month,
+    month: "long",
     year: "numeric",
     timeZone: "UTC",
   }).format(new Date(date));
@@ -94,7 +94,9 @@ function Panel({
         role="list"
         className={cn(
           "mt-5 divide-y divide-(--line) border-t border-(--line)",
-          wide && "xl:grid xl:grid-cols-2 xl:gap-x-12"
+          // When two rows share the last line, neither has a rule under it.
+          wide &&
+            "xl:grid xl:grid-cols-2 xl:gap-x-12 xl:[&>li:nth-last-child(2):nth-child(odd)]:border-b-0"
         )}
       >
         {children}
@@ -130,31 +132,22 @@ function Row({
   );
 }
 
-function StagePanel({ stage }: { stage: PipelineStage }) {
+function StagePanel({ stage, wide }: { stage: PipelineStage; wide?: boolean }) {
   return (
-    <Panel id={stage.id} title={stage.title} description={stage.description}>
-      {stage.items.map(({ topic, theme, step, date, ledByCoAuthor }) => (
-        <Row
-          key={topic}
-          heading={topic}
-          detail={
-            <>
-              {theme.href ? (
-                <Link
-                  href={theme.href}
-                  className="text-brand-700 dark:text-brand-300 underline-offset-4 hover:underline"
-                >
-                  {theme.label}
-                </Link>
-              ) : (
-                theme.label
-              )}
-              {ledByCoAuthor ? " · Led by a co-author" : null}
-            </>
-          }
-          status={step}
-          statusDetail={date ? <time dateTime={date}>{formatDate(date)}</time> : undefined}
-        />
+    <Panel id={stage.id} title={stage.title} description={stage.description} wide={wide}>
+      {stage.items.map(({ label, title: paperTitle, journal }) => (
+        <li
+          key={`${label} ${paperTitle}`}
+          className="grid gap-x-5 gap-y-1 py-4 sm:grid-cols-[5.5rem_minmax(0,1fr)]"
+        >
+          <p className="text-ink-600 dark:text-ink-300 font-mono text-xs leading-6 font-semibold">
+            {label}
+          </p>
+          <div>
+            <h3 className="font-serif text-lg leading-snug font-semibold">{paperTitle}</h3>
+            {journal ? <p className="mt-1 text-sm font-medium">{journal}</p> : null}
+          </div>
+        </li>
       ))}
     </Panel>
   );
@@ -230,8 +223,8 @@ export default function PublicationsStatusPage() {
                   {title}
                 </h1>
                 <p className="mt-6 max-w-3xl text-base leading-relaxed text-slate-300 sm:text-lg">
-                  Where each paper stands today, from first idea to print. Unpublished work is
-                  listed by topic, without titles or journal names, to protect blind review.
+                  Where each paper stands today, from first idea to print, with its number, title
+                  and journal.
                 </p>
                 <div className="mt-8 flex flex-wrap gap-3">
                   <a
@@ -254,9 +247,7 @@ export default function PublicationsStatusPage() {
                 <div className="bg-slate-950/50 p-5">
                   <dt className="text-sm text-slate-300">Last updated</dt>
                   <dd className="mt-1 font-serif text-2xl font-semibold text-blue-200">
-                    <time dateTime={statusLastUpdated}>
-                      {formatDate(statusLastUpdated, "long")}
-                    </time>
+                    <time dateTime={statusLastUpdated}>{formatDate(statusLastUpdated)}</time>
                   </dd>
                 </div>
                 <div className="bg-slate-950/50 p-5">
@@ -287,8 +278,9 @@ export default function PublicationsStatusPage() {
         </nav>
 
         <p className="text-ink-600 dark:text-ink-300 mt-5 max-w-4xl text-sm leading-relaxed">
-          I update this page by hand; it is not a live feed from journal systems. Some papers led by
-          co-authors are not listed.
+          I update this page by hand; it is not a live feed from journal systems. Many of the
+          unpublished papers have co-authors, who are not named here, and a few joint papers are
+          left out. Entries marked “Topic” have no public title yet.
         </p>
 
         <div className="mt-10 grid gap-5 xl:grid-cols-2">
@@ -311,11 +303,11 @@ export default function PublicationsStatusPage() {
               ))}
             </Panel>
           </div>
-          <StagePanel stage={beingRevised} />
-          <StagePanel stage={inDevelopment} />
         </div>
 
-        <div className="mt-5">
+        <div className="mt-5 grid gap-5">
+          <StagePanel stage={beingRevised} wide />
+          <StagePanel stage={inDevelopment} wide />
           <Panel
             id="published"
             title="Published and forthcoming"
