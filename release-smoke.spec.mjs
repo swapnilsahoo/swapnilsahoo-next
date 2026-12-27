@@ -12,6 +12,7 @@ const researchBranchRoutes = [
   "/research/frugal-innovation-dynamic-capabilities",
 ];
 
+const publicationsStatusRoute = "/research/publications-status";
 const immortalsRoute = "/mythology/immortals";
 const shelfRoute = "/teaching/reading-and-watching-list";
 
@@ -19,6 +20,7 @@ const routes = [
   "/",
   researchHubRoute,
   ...researchBranchRoutes,
+  publicationsStatusRoute,
   "/teaching/ai-hackathon",
   "/teaching/1-year-mba",
   "/teaching/2-year-mba",
@@ -1310,9 +1312,42 @@ test("Research · site navigation and sitemap discovery", async ({ page, request
     ([, location]) => new URL(location).pathname
   );
 
-  for (const route of [researchHubRoute, ...researchBranchRoutes]) {
+  for (const route of [researchHubRoute, ...researchBranchRoutes, publicationsStatusRoute]) {
     expect(sitemapPaths.filter((path) => path === route)).toHaveLength(1);
   }
+});
+
+test("Publications status · stage counts, update date and blind-review boundary", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto(`${baseUrl}${publicationsStatusRoute}`, { waitUntil: "domcontentloaded" });
+
+  const main = page.locator("main");
+  await expect(main.getByRole("heading", { level: 1 })).toHaveText(
+    "My Real-Time Publications Status"
+  );
+  await expect(main.locator("dl time")).toHaveAttribute("datetime", /^\d{4}-\d{2}-\d{2}$/);
+
+  const stages = main.getByRole("navigation", { name: "Publication stages" });
+  for (const id of ["with-journals", "revision-invited", "being-revised", "in-development"]) {
+    const rows = await main.locator(`#${id} li`).count();
+    expect(rows, `#${id} lists no papers`).toBeGreaterThan(0);
+    await expect(stages.locator(`a[href="#${id}"] .stat-num`)).toHaveText(String(rows));
+  }
+  for (const id of ["conferences", "published"]) {
+    await expect(main.locator(`#${id}`)).toHaveCount(1);
+  }
+
+  // Work under blind review: no manuscript numbers and no unpublished files.
+  expect(await main.innerText()).not.toMatch(/\b[A-Z]{2,8}-(?:[A-Z]-)?\d{2}-(?:\d{4}-)?\d{3,}/);
+  await expect(main.locator('a[href$=".docx"]')).toHaveCount(0);
+
+  const primaryNav = page.getByRole("navigation", { name: "Primary navigation" });
+  await primaryNav.getByRole("button", { name: "Research submenu", exact: true }).hover();
+  await expect(
+    primaryNav.getByRole("link", { name: "Real-Time Publications Status", exact: true })
+  ).toHaveAttribute("href", publicationsStatusRoute);
 });
 
 for (const dropdown of [
