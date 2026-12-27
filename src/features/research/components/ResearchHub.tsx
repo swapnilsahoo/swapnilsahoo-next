@@ -89,6 +89,12 @@ export function ResearchHub() {
                     Explore the four branches
                     <ArrowRightIcon className="h-4 w-4" aria-hidden="true" />
                   </a>
+                  <Link
+                    href="/research/publications-status"
+                    className="inline-flex min-h-11 items-center rounded-lg border border-white/20 px-5 py-3 text-sm font-semibold transition hover:bg-white/10"
+                  >
+                    See where my papers stand
+                  </Link>
                   <a
                     href={researchCollaborationHref("entrepreneurial resourcefulness")}
                     className="inline-flex min-h-11 items-center rounded-lg border border-white/20 px-5 py-3 text-sm font-semibold transition hover:bg-white/10"

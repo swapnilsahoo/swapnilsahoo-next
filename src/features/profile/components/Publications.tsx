@@ -107,16 +107,28 @@ export function Publications() {
           </a>
         </div>
 
-        <Link
-          href="/press"
-          className="focus-visible:ring-brand-500 group text-brand-700 dark:text-brand-300 inline-flex items-center gap-2 text-sm font-semibold focus-visible:ring-2 focus-visible:outline-none"
-        >
-          See every publication, case, essay and press mention
-          <ArrowRightIcon
-            className="h-4 w-4 transition group-hover:translate-x-1"
-            aria-hidden="true"
-          />
-        </Link>
+        <div className="flex flex-wrap gap-x-8 gap-y-4">
+          <Link
+            href="/press"
+            className="focus-visible:ring-brand-500 group text-brand-700 dark:text-brand-300 inline-flex items-center gap-2 text-sm font-semibold focus-visible:ring-2 focus-visible:outline-none"
+          >
+            See every publication, case, essay and press mention
+            <ArrowRightIcon
+              className="h-4 w-4 transition group-hover:translate-x-1"
+              aria-hidden="true"
+            />
+          </Link>
+          <Link
+            href="/research/publications-status"
+            className="focus-visible:ring-brand-500 group text-brand-700 dark:text-brand-300 inline-flex items-center gap-2 text-sm font-semibold focus-visible:ring-2 focus-visible:outline-none"
+          >
+            See where my current papers stand
+            <ArrowRightIcon
+              className="h-4 w-4 transition group-hover:translate-x-1"
+              aria-hidden="true"
+            />
+          </Link>
+        </div>
       </section>
       <div className="hr-fade mx-auto max-w-[min(100%,120rem)]" />
     </Reveal>

@@ -9,6 +9,7 @@ export const researchDropdown: NavDropdown = {
   href: "/research",
   items: [
     { label: "Publications", href: "/#publications" },
+    { label: "Real-Time Publications Status", href: "/research/publications-status" },
     ...researchBranches.map((branch) => ({
       label: branch.shortTitle,
       href: `/research/${branch.slug}`,

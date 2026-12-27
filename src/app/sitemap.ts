@@ -90,6 +90,7 @@ const routes = [
   })),
   { path: "/research", changeFrequency: "monthly", priority: 0.9 },
   ...researchBranchRoutes,
+  { path: "/research/publications-status", changeFrequency: "weekly", priority: 0.82 },
   { path: "/research/phd-coursework", changeFrequency: "monthly", priority: 0.82 },
   {
     path: "/research/phd-coursework/research-design-primer",
