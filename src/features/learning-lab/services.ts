@@ -167,7 +167,7 @@ export const serviceGroups: readonly ServiceGroup[] = [
         status: "proposed",
         summary:
           "A scoped pilot of a Lab programme for adult students, with agreed responsibilities and a published rubric.",
-        format: "Written proposal first · no partnerships or completed pilots yet",
+        format: "Written proposal first · no institutional partnerships or completed pilots yet",
         href: "/learning-lab/for-colleges",
         action: "Request a pilot discussion",
       },
