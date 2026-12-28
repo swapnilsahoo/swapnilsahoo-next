@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
-import { coursePhases, sessions } from "../../stramgt256CourseData";
+import { coursePhases, gradedQuizBySession, sessions } from "../../stramgt256CourseData";
 import { sessionGuides } from "../guides";
 import { interactivePacks } from "../interactive";
 import { SessionGuideView, sessionGuideHref } from "../SessionGuideView";
@@ -60,6 +60,7 @@ export default async function SessionGuidePage({ params }: PageProps) {
       session={session}
       guide={guide}
       pack={interactivePacks[number]}
+      gradedQuiz={gradedQuizBySession[number]}
       stage={stageFor(session.number)}
       previous={sessions[index - 1]}
       next={sessions[index + 1]}

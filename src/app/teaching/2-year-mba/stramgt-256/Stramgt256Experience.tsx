@@ -37,7 +37,8 @@ import {
   projectSteps,
   publisherLinks,
   referenceBooks,
-  reflectionRubric,
+  gradedQuizBySession,
+  quizMapping,
   sessions,
   textbook,
 } from "./stramgt256CourseData";
@@ -47,13 +48,7 @@ const inquiryQuestions = [
   "When an advantage rests on one country’s customers, suppliers and rules, what exactly does the firm carry abroad?",
 ] as const;
 
-const assessmentColours = [
-  "bg-emerald-600",
-  "bg-emerald-400",
-  "bg-blue-600",
-  "bg-blue-900",
-  "bg-amber-600",
-] as const;
+const assessmentColours = ["bg-emerald-600", "bg-blue-600", "bg-blue-900", "bg-amber-600"] as const;
 
 const afiIcons = {
   Analysis: CompassIcon,
@@ -108,7 +103,7 @@ export function Stramgt256Experience() {
                     PGDM · STRAMGT 256
                   </span>
                   <span className="font-mono text-[10px] tracking-[0.16em] text-slate-400 uppercase">
-                    2025–27 · Term 3 · 3 credits ·{" "}
+                    2026–28 · Term 3 · 3 credits ·{" "}
                     <span className="whitespace-nowrap">Co-taught</span>
                   </span>
                 </div>
@@ -184,7 +179,7 @@ export function Stramgt256Experience() {
               ["20", "90-minute sessions"],
               ["30", "contact hours"],
               ["4", "anchor cases"],
-              ["100", "marks across five signals"],
+              ["100", "marks across four signals"],
             ].map(([value, label]) => (
               <div
                 key={label}
@@ -261,8 +256,8 @@ export function Stramgt256Experience() {
 
             <dl className="grid gap-px overflow-hidden rounded-3xl border border-slate-900/10 bg-slate-900/10 sm:grid-cols-2 dark:border-white/10 dark:bg-white/10">
               {[
-                ["Course code", "PGDM-2025-27-T3-SM1"],
-                ["Programme / term", "PGDM 2025–27 · Term 3"],
+                ["Course code", "PGDM-2026-28-T3-SM1"],
+                ["Programme / term", "PGDM 2026–28 · Term 3"],
                 ["Credit value", "3 credits"],
                 ["Contact design", "20 × 1.5 hours"],
                 ["Teaching model", "Co-taught, case-led"],
@@ -427,6 +422,11 @@ export function Stramgt256Experience() {
                       >
                         {session.afi}
                       </span>
+                      {gradedQuizBySession[session.number] ? (
+                        <span className="rounded-full border border-slate-900/15 px-2 py-0.5 text-[9px] font-bold tracking-[0.14em] text-slate-700 dark:border-white/20 dark:text-slate-200">
+                          Graded quiz {gradedQuizBySession[session.number]}
+                        </span>
+                      ) : null}
                       <SessionProgressChip session={session.number} />
                     </p>
                     <h3 className="mt-1.5 font-serif text-xl leading-snug font-semibold">
@@ -575,7 +575,7 @@ export function Stramgt256Experience() {
             <article className="glass-card p-7 sm:p-9">
               <p className="eyebrow">Tentative deliverable timeline</p>
               <h3 className="mt-4 font-serif text-3xl font-semibold">
-                Five milestones, each building on the evidence before it.
+                Six milestones, each building on the evidence before it.
               </h3>
               <ol className="mt-7 grid gap-3 sm:grid-cols-2">
                 {deliverables.map(([when, title, description], index) => (
@@ -597,9 +597,8 @@ export function Stramgt256Experience() {
                 ))}
               </ol>
               <p className="text-ink-500 dark:text-ink-400 mt-4 text-[11px] leading-5">
-                The schedule is tentative. These PGDM deadlines and assessment weights govern the
-                course; where a supporting guide gives generic or PGPM-specific dates or weights,
-                this schedule takes precedence.
+                The schedule is tentative. These deadlines and assessment weights govern the course;
+                read any dates or weights in the supporting guides against this schedule.
               </p>
             </article>
           </div>
@@ -616,12 +615,12 @@ export function Stramgt256Experience() {
                   id="course-guides-title"
                   className="mt-4 font-serif text-3xl leading-tight font-semibold"
                 >
-                  Six guides set the common format.
+                  Five guides set the common format.
                 </h3>
                 <p className="text-ink-600 dark:text-ink-300 mt-4 text-sm leading-6">
-                  These appendices set the common format for case analysis, article analysis,
-                  participation, the group project, reflection papers and housekeeping. Optional
-                  one-page case notes may follow Appendix A.
+                  These appendices set the common formats for case analysis, article analysis,
+                  participation and the group project, with housekeeping and course expectations in
+                  Appendix F. Optional one-page case notes may follow Appendix A.
                 </p>
               </div>
               <ul className="grid gap-3 sm:grid-cols-2">
@@ -744,7 +743,7 @@ export function Stramgt256Experience() {
                 </p>
                 <div className="mt-5 flex flex-wrap gap-2">
                   <span className="rounded-full border border-amber-200/20 bg-amber-200/10 px-3 py-1.5 font-mono text-[10px] tracking-[0.14em] text-amber-100 uppercase">
-                    30 marks
+                    35 marks
                   </span>
                   <span className="rounded-full border border-emerald-200/20 bg-emerald-200/10 px-3 py-1.5 font-mono text-[10px] tracking-[0.14em] text-emerald-100 uppercase">
                     No email-only interviews
@@ -892,12 +891,12 @@ export function Stramgt256Experience() {
                 id="assessment-title"
                 className="mt-4 self-start font-serif text-4xl leading-[1.03] font-semibold tracking-[-0.035em] text-balance sm:text-6xl"
               >
-                Five signals. One hundred marks.
+                Four signals. One hundred marks.
               </h2>
               <div
                 className={`${styles.assessmentRing} mt-10`}
                 role="img"
-                aria-label="Assessment allocation totalling 100 marks: class participation, assignments and quiz 20; two reflection papers 5; mid-term 15; end-term 30; field analysis 30"
+                aria-label="Assessment allocation totalling 100 marks: twelve objective quizzes 20; mid-term 15; end-term 30; field analysis 35"
               >
                 <div className={`${styles.assessmentValue} text-center`}>
                   <strong className="block font-serif text-6xl leading-none font-semibold">
@@ -937,64 +936,57 @@ export function Stramgt256Experience() {
               ))}
               <p className="text-ink-500 dark:text-ink-400 px-1 text-[11px] leading-5">
                 Course-outcome totals: CO1 / PO1 · {outcomeTotals.co1} marks · CO2 / PO2 ·{" "}
-                {outcomeTotals.co2} marks. Component 1 combines class participation, assessed
-                against Appendix C, with class assignments and objective quizzes. Component 2 is two
-                handwritten reflection papers of 2.5 marks each.
+                {outcomeTotals.co2} marks. Class participation and the two reflective notes are
+                expected but carry no marks.
               </p>
             </div>
           </div>
 
           <div className="mt-14 grid gap-5 lg:grid-cols-[0.85fr_1.15fr]">
             <article className="glass-card p-7">
-              <p className="eyebrow">Individual project rubric · reflection papers</p>
+              <p className="eyebrow">Objective quizzes · 20 marks</p>
               <h3 className="mt-4 font-serif text-3xl font-semibold">
-                Two papers, each marked out of ten.
+                Twelve quizzes, mapped to the two outcomes.
               </h3>
               <p className="text-ink-600 dark:text-ink-300 mt-3 text-sm leading-6">
-                Submit two handwritten reflection papers to the teaching assistant at Sessions 10
-                and 18. There is no word limit. Each paper should identify two or three significant
-                insights, examine an assumption or difficulty, explain how readings, case evidence
-                or class discussion affected your reasoning, and identify a practical application or
-                unresolved question. The second paper should show how your thinking has developed
-                since the first. An AI-generated personal reflection does not fulfil the task.
+                Each quiz takes the final 15 minutes of its session. The six scores for each outcome
+                are averaged and scaled to 10 marks.
               </p>
-              <div className="mt-6 grid gap-3 sm:grid-cols-2">
-                {reflectionRubric.map((criterion) => (
-                  <div
-                    key={criterion.code}
+              <ul className="mt-6 grid gap-3">
+                {quizMapping.map((row) => (
+                  <li
+                    key={row.quizzes}
                     className="rounded-2xl border border-slate-900/8 bg-white/45 p-5 dark:border-white/10 dark:bg-white/[0.035]"
                   >
-                    <p className="font-mono text-[10px] font-bold text-emerald-700 dark:text-emerald-300">
-                      {criterion.code} · 5 marks per paper
+                    <p className="flex flex-wrap items-center justify-between gap-2 font-mono text-[10px] font-bold text-emerald-700 dark:text-emerald-300">
+                      <span>
+                        {row.quizzes} · {row.sessions}
+                      </span>
+                      <span>
+                        {row.outcome} · {row.marks} marks
+                      </span>
                     </p>
-                    <h4 className="mt-2 font-serif text-lg font-semibold">{criterion.title}</h4>
-                    <dl className="mt-3 grid gap-2 text-xs leading-5">
-                      {[
-                        ["Good (4–5)", criterion.good],
-                        ["Average (2–3)", criterion.average],
-                        ["Needs improvement (0–1)", criterion.needsImprovement],
-                      ].map(([band, text]) => (
-                        <div key={band}>
-                          <dt className="font-mono text-[10px] font-bold tracking-[0.1em] text-emerald-700 uppercase dark:text-emerald-300">
-                            {band}
-                          </dt>
-                          <dd className="text-ink-600 dark:text-ink-300">{text}</dd>
-                        </div>
-                      ))}
-                    </dl>
-                  </div>
+                    <p className="text-ink-600 dark:text-ink-300 mt-2 text-xs leading-5">
+                      {row.assesses}
+                    </p>
+                  </li>
                 ))}
-              </div>
-              <p className="text-ink-500 dark:text-ink-400 mt-4 text-[11px] leading-5">
-                Both papers together (maximum 20) × 0.25 = 5 course marks; each course outcome
-                contributes 2.5.
+              </ul>
+              <h4 className="mt-6 font-serif text-lg font-semibold">Reflective notes (ungraded)</h4>
+              <p className="text-ink-600 dark:text-ink-300 mt-2 text-xs leading-5">
+                Submit two handwritten notes to the teaching assistant at Sessions 10 and 18. They
+                carry no marks and have no word limit. Each should identify two or three significant
+                insights, examine an assumption or difficulty, explain how readings, case evidence
+                or class discussion affected your reasoning, and identify a practical application or
+                unresolved question. The second should show how your thinking has developed since
+                the first. An AI-generated personal reflection does not fulfil the task.
               </p>
             </article>
 
             <article className="glass-card p-7">
               <p className="eyebrow">Field-project rubric</p>
               <h3 className="mt-4 font-serif text-3xl font-semibold">
-                One hundred raw marks, scaled to thirty.
+                One hundred raw marks, scaled to thirty-five.
               </h3>
               <ul className="mt-6 divide-y divide-slate-900/8 dark:divide-white/10">
                 {projectRubric.map(([parameter, marks, evidence]) => (
@@ -1013,9 +1005,9 @@ export function Stramgt256Experience() {
                 ))}
               </ul>
               <p className="text-ink-500 dark:text-ink-400 mt-4 text-[11px] leading-5">
-                Raw score × 0.30 = project marks out of 30. The shared group component is 90 raw
+                Raw score × 0.35 = project marks out of 35. The shared group component is 90 raw
                 marks; the individual statement contributes 10. Each parameter is assessed equally
-                for CO1 / PO1 and CO2 / PO2: two raw subtotals out of 50, each × 0.30, give 15
+                for CO1 / PO1 and CO2 / PO2: two raw subtotals out of 50, each × 0.35, give 17.5
                 course marks per outcome.
               </p>
             </article>

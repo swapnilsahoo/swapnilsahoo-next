@@ -35,7 +35,7 @@
   );
 }
 
-/* 20 / 5 / 15 / 30 / 30 marks, in the order of the assessment list. */
+/* 20 / 15 / 30 / 35 marks, in the order of the assessment list (outline V0.8). */
 .assessmentRing {
   position: relative;
   display: grid;
@@ -45,10 +45,9 @@
   border-radius: 9999px;
   background: conic-gradient(
     #059669 0deg 72deg,
-    #34d399 72deg 90deg,
-    #2563eb 90deg 144deg,
-    #1e3a8a 144deg 252deg,
-    #d97706 252deg 360deg
+    #2563eb 72deg 126deg,
+    #1e3a8a 126deg 234deg,
+    #d97706 234deg 360deg
   );
   box-shadow: 0 0 0 1px rgb(15 23 42 / 0.12);
 }
