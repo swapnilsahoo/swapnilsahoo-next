@@ -80,6 +80,7 @@ function MobileLink({
 }
 
 export function MobileNav() {
+  const router = useRouter();
   const [open, setOpen] = useState(false);
   const wrapperRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
@@ -165,9 +166,9 @@ export function MobileNav() {
         id="mobile-site-navigation"
         aria-hidden={!open}
         inert={!open}
-        className={`nav-glass absolute top-[calc(100%+0.75rem)] right-0 z-50 max-h-[calc(100dvh-5.5rem-env(safe-area-inset-bottom))] w-[min(calc(100vw-1.625rem),22rem)] overflow-hidden rounded-2xl p-3 transition ${
+        className={`nav-glass absolute top-[calc(100%+0.75rem)] right-0 z-50 max-h-[calc(100dvh-5.5rem-env(safe-area-inset-bottom))] w-[min(calc(100vw-1.625rem),22rem)] overflow-hidden rounded-2xl p-3 ${
           open
-            ? "pointer-events-auto translate-y-0 opacity-100"
+            ? "pointer-events-auto translate-y-0 opacity-100 transition"
             : "pointer-events-none -translate-y-1 opacity-0"
         }`}
       >
@@ -179,6 +180,8 @@ export function MobileNav() {
             <Link
               href={learningLabNavLink.href}
               prefetch={false}
+              onPointerEnter={() => router.prefetch(learningLabNavLink.href)}
+              onFocus={() => router.prefetch(learningLabNavLink.href)}
               onClick={() => setOpen(false)}
               className="bg-brand-50 text-brand-800 dark:bg-brand-900/30 dark:text-brand-200 mb-2 block rounded-xl px-3 py-3 focus-visible:outline-2 focus-visible:outline-offset-2"
             >
@@ -196,6 +199,8 @@ export function MobileNav() {
                   <Link
                     href={groupHref[group]}
                     prefetch={false}
+                    onPointerEnter={() => router.prefetch(groupHref[group]!)}
+                    onFocus={() => router.prefetch(groupHref[group]!)}
                     onClick={() => setOpen(false)}
                     className="eyebrow hover:text-brand-700 dark:hover:text-brand-300 block px-3 py-2"
                   >

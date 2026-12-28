@@ -106,7 +106,7 @@ The official **Vercel plugin 0.21.3** is installed in Codex's user scope. Its gu
 
 ## Credentials, data and integrations
 
-GitHub source sync includes website code, content, public assets, configuration templates, scripts and documentation. Actual `.env` files, `.data`, `.vercel`, dependency/build folders, local reports and private recovery files are excluded. The repository is public, so private credentials must stay outside Git. The sync worker checks common secret patterns and known local secret values before uploads; this is an additional check, not a guarantee that every type of private information is detectable.
+GitHub source sync includes website code, content, public assets, configuration templates, scripts and documentation. Actual `.env` files, `.data`, `.vercel`, dependency/build folders, local reports and private recovery files are excluded. The repository is public, so private credentials must stay outside Git. Anything saved under `src`, `docs`, `scripts`, `public`, `content` or `tests` reaches the public repository within about a minute, even if it is never published on the website. Keep private drafts, student data and licensed material in an ignored folder or in OneDrive. The sync worker checks common secret patterns and known local secret values before uploads; this is an additional check, not a guarantee that every type of private information is detectable.
 
 Each laptop has its own local development database. Learner submissions and live administrator records remain in the existing cloud database; local test records do not merge between laptops. This keeps ordinary local editing separate from production data.
 

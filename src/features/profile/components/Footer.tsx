@@ -10,6 +10,17 @@ const footerLinks = [
   { label: "Digital guide", href: "/digital-guide" },
 ];
 
+// The header menus add their links only while open, so these sections need a link that is
+// always in the page for search engines and for visitors without JavaScript.
+const sectionLinks = [
+  { label: "Entrepreneurship shelf", href: "/teaching/reading-and-watching-list" },
+  { label: "Writing", href: "/writing" },
+  { label: "Spirituality", href: "/spirituality" },
+  { label: "Holistic wellbeing", href: "/holistic-wellbeing" },
+  { label: "Comics and fiction", href: "/comics" },
+  { label: "Mythology", href: "/mythology" },
+];
+
 const socials = [
   { label: "X", href: "https://x.com/swapnilsahoo", Icon: XIcon },
   { label: "LinkedIn", href: "https://www.linkedin.com/in/swapnilsahoo/", Icon: LinkedInIcon },
@@ -32,18 +43,33 @@ export function Footer() {
         <div>
           <p className="eyebrow mb-3">Site</p>
           <nav aria-label="Footer navigation">
-            <ul className="space-y-1.5 text-sm">
-              {footerLinks.map((link) => (
-                <li key={link.label}>
-                  <Link
-                    href={link.href}
-                    className="link-underline inline-flex min-h-11 items-center"
-                  >
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
+            <div className="grid grid-cols-2 gap-x-6">
+              <ul className="space-y-1.5 text-sm">
+                {footerLinks.map((link) => (
+                  <li key={link.label}>
+                    <Link
+                      href={link.href}
+                      className="link-underline inline-flex min-h-11 items-center"
+                    >
+                      {link.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+              <ul className="space-y-1.5 text-sm">
+                {sectionLinks.map((link) => (
+                  <li key={link.label}>
+                    <Link
+                      href={link.href}
+                      prefetch={false}
+                      className="link-underline inline-flex min-h-11 items-center"
+                    >
+                      {link.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </nav>
         </div>
         <div>
