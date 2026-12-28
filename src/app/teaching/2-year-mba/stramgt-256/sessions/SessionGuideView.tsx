@@ -51,6 +51,7 @@ export function SessionGuideView({
   session,
   guide,
   pack,
+  gradedQuiz,
   stage,
   previous,
   next,
@@ -59,6 +60,8 @@ export function SessionGuideView({
   session: Stramgt256Session;
   guide: SessionGuide;
   pack?: InteractivePack;
+  /** Number of the graded objective quiz held in this session's final 15 minutes, if any. */
+  gradedQuiz?: number;
   stage: Stage;
   previous: Neighbour;
   next: Neighbour;
@@ -127,6 +130,11 @@ export function SessionGuideView({
               <span className="font-mono text-[10px] tracking-[0.16em] text-slate-400 uppercase">
                 90 minutes
               </span>
+              {gradedQuiz ? (
+                <span className="rounded-full border border-amber-300/30 bg-amber-300/10 px-2.5 py-1 font-mono text-[10px] font-bold tracking-[0.14em] text-amber-100 uppercase">
+                  Graded quiz {gradedQuiz} · final 15 minutes
+                </span>
+              ) : null}
             </div>
             <h1 className="mt-7 max-w-4xl font-serif text-[clamp(2.1rem,5vw,4.2rem)] leading-[1.04] font-semibold tracking-[-0.035em] text-balance wrap-break-word hyphens-auto">
               {session.title}

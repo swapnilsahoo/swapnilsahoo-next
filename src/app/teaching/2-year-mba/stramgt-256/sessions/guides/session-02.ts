@@ -126,9 +126,9 @@ export const session02Guide = {
     {
       reading: 3,
       keyIdea:
-        "As its title indicates, the article concerns how operations should be run under radical uncertainty, conditions in which the future cannot be forecast reliably, rather than in a stable, predictable environment.",
+        "Operations has long aimed at scale and cost efficiency. Under radical uncertainty, Reeves and Job argue, its job becomes creating strategic flexibility: keeping options open, linking operations tightly to strategy, and adjusting plans from operating data while acting.",
       readFor:
-        "Ask: what makes uncertainty radical rather than measurable? Which operating choices does the article favour? How should a long-horizon value gap be managed when forecasts keep failing?",
+        "Note what the authors mean by thinking while doing. Then ask what Tesla gives up when it keeps options open, and how a value-gap target should be revised as operating data arrives.",
     },
   ],
   discussion: [

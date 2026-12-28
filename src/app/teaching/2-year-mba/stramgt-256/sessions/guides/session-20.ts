@@ -43,7 +43,7 @@ export const session20Guide = {
     {
       title: "AI-enabled entrepreneurship and scaling",
       paragraphs: [
-        "Coase and Williamson explain firm boundaries by comparing the cost of organising inside a firm with the cost of using markets. AI lowers both. A founder can produce code, content and analysis without hiring, and can contract specialised work through platforms. The minimum team needed to build and test a product shrinks, so experiments become cheaper and faster, and scaling needs fewer people per unit of output.",
+        "Coase and Williamson explain firm boundaries by comparing the cost of organising inside a firm with the cost of using markets. AI lowers both. A founder can produce code, content and analysis without hiring, and can contract specialised work through platforms. The minimum team needed to build and test a product shrinks, so experiments become cheaper and faster, and scaling needs fewer people per unit of output. Seidel, Greenstein and Davenport call this abundance entrepreneurship: when building is cheap, the scarce resource becomes the founder’s attention, and the hard part is choosing what to build.",
         "Cheap creation cuts both ways. If any founder can build the same thing quickly, the product becomes easy to imitate, and Barney’s VRIO test says a resource every rival can access yields only parity. Durable advantage then shifts to what AI does not commoditise: proprietary data, distribution, customer trust, regulatory position and the organisational capability to keep learning as the firm grows.",
       ],
       inPractice:
@@ -109,16 +109,16 @@ export const session20Guide = {
     {
       reading: 2,
       keyIdea:
-        "As its title signals, the article examines how AI is changing the established rules of entrepreneurship. Which rules it treats as changed, and how, should be taken from the text itself rather than assumed in advance.",
+        "The authors describe abundance entrepreneurship as a successor to the lean start-up. AI collapses the cost of information and of much labour, so a founder’s binding constraint shifts from capital and resources to attention and the choice of what to pursue.",
       readFor:
-        "Which constraints on founders does AI relax, and which does it leave or tighten? How do the authors’ claims fit Coase’s logic of firm boundaries and Barney’s VRIO test?",
+        "Ask which lean start-up habits still hold when building is cheap, what becomes scarce instead, and whether large firms such as Amazon can adopt the same logic.",
     },
     {
       reading: 3,
       keyIdea:
-        "As its title signals, the article addresses how ambitious entrepreneurs can use AI to scale their start-ups. Take its specific recommendations and evidence from the text rather than assuming them.",
+        "Drawing on Global Entrepreneurship Monitor survey data on US entrepreneurs, the authors find that founders with stronger growth ambitions see AI as more essential. They advise starting with one well-chosen use case and note that enthusiasm and apprehension coexist.",
       readFor:
-        "What limits scaling in the authors’ account, and where do they see AI helping? Which recommendations would also apply inside a large firm such as Amazon?",
+        "Compare growth-oriented and lifestyle founders. Which first use case would you choose for a start-up you know, and what evidence would justify extending AI to the next activity?",
     },
   ],
   discussion: [
