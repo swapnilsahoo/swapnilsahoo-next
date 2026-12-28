@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { LabHero, LabSection } from "@/features/learning-lab/components/LabShell";
+import { feeText } from "@/features/learning-lab/programme-offer";
 import { getPublicProgrammes } from "@/features/learning-lab/store";
 
 export const dynamic = "force-dynamic";
@@ -46,10 +47,19 @@ export default async function ProgrammesPage() {
                 {p.audience.join("; ")}
               </p>
               <p>
-                <strong>Proposed duration</strong>
+                <strong>
+                  {p.availability.status === "pilot-open" ? "Duration" : "Proposed duration"}
+                </strong>
                 <br />
                 {p.duration}
               </p>
+              {p.availability.status === "pilot-open" && (
+                <p>
+                  <strong>Fee</strong>
+                  <br />
+                  {feeText(p.availability.feeInr)}
+                </p>
+              )}
               <p>
                 <strong>Your capstone</strong>
                 <br />
@@ -64,11 +74,11 @@ export default async function ProgrammesPage() {
       </LabSection>
       <LabSection className="lab-band">
         <div className="lab-callout">
-          <h3>Free programmes. Interest first.</h3>
+          <h3>Interest first. Every detail before you join.</h3>
           <p>
-            Proposed formats may be revised after pilot conversations. Programmes will be free.
-            Dates, places and the final delivery arrangement will be confirmed before a programme
-            opens. Nothing is charged for a programme.
+            Proposed formats may be revised after pilot conversations. Before a programme opens, its
+            page will show the dates, places, final delivery arrangement and refund terms, with the
+            fee or a clear note that it is free. Registering interest costs nothing.
           </p>
           <Link href="/learning-lab/contact" className="lab-text-link">
             Ask about your learning goals →

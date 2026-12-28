@@ -23,13 +23,13 @@ import {
 import { ventureExperimentPath } from "@/features/learning-lab/venture-experiment";
 
 const description =
-  "Everything Swapnil Sahoo Learning Lab offers, by audience: the 14-day venture experiment, founder feedback, the seven-module journey, the toolkit, free courses, a kit for E-Cells, AI Viva Bot and proposed programmes. All free.";
-const shareTitle = "Services: free learning, tools and programmes";
+  "Everything Swapnil Sahoo Learning Lab offers, by audience: the 14-day venture experiment, founder feedback, the seven-module journey, the toolkit, free courses, a kit for E-Cells, AI Viva Bot and proposed programmes.";
+const shareTitle = "Services: free learning and tools, and proposed programmes";
 const shareImage = {
   url: `${labServicesPath}/opengraph-image`,
   width: 1200,
   height: 630,
-  alt: "The services of Swapnil Sahoo Learning Lab: free learning, tools and programmes for adults aged 18 and over.",
+  alt: "The services of Swapnil Sahoo Learning Lab, for adults aged 18 and over: free learning and tools, and proposed programmes.",
 };
 
 export const metadata: Metadata = {
@@ -54,7 +54,7 @@ export const metadata: Metadata = {
 
 // Facts about the offering itself, counted from the data that renders each service.
 const facts = [
-  ["Fees", "₹0"],
+  ["To start", "₹0"],
   ["Who", "Adults 18+"],
   ["Journey", `${journeyModules.length} modules`],
   ["Experiment", "14 days"],
@@ -70,9 +70,9 @@ export default function ServicesPage() {
   return (
     <>
       <LabHero
-        eyebrow="Our services · Free for adults aged 18+"
+        eyebrow="Our services · For adults aged 18+"
         title="What we offer, and who it is for."
-        description="Every service is free. Choose where to start: each one says who it is for, how it works and whether it is open now or still proposed."
+        description="Start free. Each service says who it is for, how it works and whether it is open now or still proposed."
       >
         <Link href={`${ventureExperimentPath}#start`} className="lab-button">
           Start the 14-day experiment →
@@ -145,7 +145,7 @@ export default function ServicesPage() {
         id="why"
         className={band(after)}
         eyebrow="Why learn with the Lab"
-        title="Practical, personal and free."
+        title="Practical, personal and free to start."
       >
         <div className="lab-grid">
           {whyLearnWithLab.map((item) => (
@@ -205,7 +205,7 @@ export default function ServicesPage() {
         id="terms"
         className={band(after + 3)}
         eyebrow="How our services work"
-        title="Free, online and honest about limits."
+        title="Online, clear on price and honest about limits."
       >
         <div className="lab-grid">
           {serviceTerms.map((term) => (
@@ -251,7 +251,7 @@ export default function ServicesPage() {
             </div>
           </div>
           <div className="lab-callout">
-            <h3>Help keep it free</h3>
+            <h3>Help keep learning free</h3>
             <p>{labSupportLine}</p>
             <p className="lab-small">{labSupportLimits}</p>
             <Link href="/learning-lab/support" className="lab-text-link">

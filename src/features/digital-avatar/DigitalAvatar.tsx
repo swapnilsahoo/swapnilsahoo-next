@@ -63,6 +63,7 @@ const privatePaths = [
   "/learning-lab/learn",
   "/learning-lab/learner",
   "/learning-lab/login",
+  "/learning-lab/payment-instructions",
 ];
 
 function deleteVideoSession() {

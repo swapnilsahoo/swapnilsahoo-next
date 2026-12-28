@@ -28,6 +28,17 @@ for (const path of [
   assert.equal(response.status, 200);
   results.push({ path, status: response.status, publicFallback: true });
 }
+// Without a database the payment page stays closed, and its own policy keeps outside scripts out.
+const paymentPage = await fetch(base + "/learning-lab/payment-instructions?code=anything");
+const paymentHtml = await paymentPage.text();
+assert.match(paymentHtml, /There is nothing to pay now/);
+assert.match(paymentHtml, /noindex/);
+assert.doesNotMatch(paymentHtml, /phonepe-donation-qr|Payee name in your app|upi:\/\//);
+const paymentPolicy = paymentPage.headers.get("content-security-policy");
+assert.match(paymentPolicy, /frame-ancestors 'none'/);
+assert.doesNotMatch(paymentPolicy, /https:|,/);
+assert.match(paymentPage.headers.get("cache-control"), /no-store/);
+results.push({ path: "/learning-lab/payment-instructions", status: 200, closed: true });
 const enquiry = await fetch(base + "/api/learning-lab/enquiries", {
   method: "POST",
   headers: { Origin: base, "Content-Type": "application/json" },

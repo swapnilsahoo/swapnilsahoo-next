@@ -141,7 +141,8 @@ await test("private real API contract has hard limits, no recording, disclosure 
   assert.notEqual(body.audio_only, true);
   assert.deepEqual(body.participant_tags, []);
   assert.match(String(body.custom_greeting), /AI learning mentor.*not Dr. Sahoo speaking live/);
-  assert.match(String(body.conversational_context), /not approved[\s\S]*no active checkout/);
+  assert.match(String(body.conversational_context), /Some future programmes may have a fee/);
+  assert.match(String(body.conversational_context), /Never quote a price or fee/);
   assert.deepEqual(body.properties, { max_call_duration: 300, participant_left_timeout: 10, participant_absent_timeout: 45, enable_recording: false, auto_start_recording: false, enable_closed_captions: true });
 });
 await test("current browser cannot silently create a second call", async () => {

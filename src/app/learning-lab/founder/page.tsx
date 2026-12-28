@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { LabHero, LabSection } from "@/features/learning-lab/components/LabShell";
-import { labPublicConfig, labSupportLine } from "@/features/learning-lab/config";
+import { labFreeLine, labPublicConfig, labSupportLine } from "@/features/learning-lab/config";
 
 export const metadata: Metadata = {
   title: "About the Founder",
@@ -16,7 +16,7 @@ export default function FounderPage() {
       <LabHero
         eyebrow="About the founder"
         title="Dr. Swapnil Sahoo"
-        description="A founder interested in how people make decisions, build useful things and act when resources are limited. He founded Swapnil Sahoo Learning Lab, where everything is free: practical learning in entrepreneurship, strategy and applied AI."
+        description="A founder interested in how people make decisions, build useful things and act when resources are limited. He founded Swapnil Sahoo Learning Lab: free, practical learning in entrepreneurship, strategy and applied AI."
       />
       <LabSection>
         <div className="lab-split">
@@ -54,8 +54,8 @@ export default function FounderPage() {
               sponsorship, endorsement or partnership with the Lab.
             </p>
             <p>
-              Everything the Lab offers is free. {labSupportLine} Support never buys a place,
-              feedback, assessment or a certificate.
+              {labFreeLine} {labSupportLine} Support never buys a place, feedback, assessment or a
+              certificate.
             </p>
             <p>
               <Link href="/learning-lab/support">Explore ways to support the Lab →</Link>

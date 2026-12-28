@@ -47,7 +47,7 @@ assert.equal(labFounderPurpose.paragraphs.length, 2);
 assert.equal(labFounderPurpose.commitments.length, 4);
 assert.ok(labFounderPurpose.commitments[0].includes(labLegalName), "statement names the company");
 
-// Services: honest statuses, no fees, real destinations.
+// Services: honest statuses, no fees on anything open today, real destinations.
 assert.equal(labServicesPath, "/learning-lab/services");
 assert.deepEqual(
   serviceGroups.map((group) => group.id),
@@ -102,7 +102,7 @@ assert.match(
 );
 assert.match(
   serviceTerms.find((term) => term.title === "Price").text,
-  /^Free\. The Lab charges no fees/
+  /^The courses, .* are free\. Some future programmes may have a fee; .* before you join\./
 );
 assert.match(
   serviceTerms.find((term) => term.title === "Who can use them").text,
@@ -124,14 +124,17 @@ assert.match(
   whyLearnWithLab.find((item) => item.title === "Feedback from the founder").text,
   /Up to 20 learners at a time .* Turnaround is not guaranteed\./
 );
-// Questions are answered honestly: no live classes yet, no funding help, nothing charged.
+// Questions are answered honestly: no live classes yet, no funding help, fees stated.
 const faq = Object.fromEntries(serviceFaqs);
 assert.match(faq["Do you run live classes?"], /^Not yet\./);
 assert.match(
   faq["Will the Lab help me raise funding?"],
   /^No\..*does not arrange funding or introduce investors/
 );
-assert.match(faq["Is everything really free?"], /^Yes\. The Lab charges no fees/);
+assert.match(
+  faq["What is free, and what may have a fee?"],
+  /^The courses, .* are free\. Some future programmes may have a fee\. .* before you join\./
+);
 assert.match(faq["Will I get a certificate?"], /^Not for the free self-paced services\./);
 
 const links = [
@@ -164,5 +167,5 @@ if (servicesPage) {
 }
 
 console.log(
-  `PASS services and purpose: ${services.length} services in ${serviceGroups.length} audiences, honest statuses, no fees, purpose/mission/vision and ${labPurpose.values.length} values; ${links.length} links resolve to real routes; ${note}.`
+  `PASS services and purpose: ${services.length} services in ${serviceGroups.length} audiences, honest statuses, no price on a service card, purpose/mission/vision and ${labPurpose.values.length} values; ${links.length} links resolve to real routes; ${note}.`
 );

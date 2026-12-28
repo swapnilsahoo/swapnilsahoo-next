@@ -31,6 +31,7 @@ const actor = {
   mustChangePassword: false,
 };
 const slug = "ai-for-managers";
+const startsAt = new Date(Date.now() + 30 * 86_400_000).toISOString().slice(0, 10);
 const failure = (status: number) => (error: unknown) =>
   error instanceof LabHttpError && error.status === status;
 const offerDetails = {
@@ -51,7 +52,7 @@ try {
         adminMutation(actor, "availability", {
           slug,
           status: "pilot-open",
-          startsAt: "2027-01-01",
+          startsAt,
           feeInr: 100,
           capacity: 9,
         }),
@@ -60,7 +61,7 @@ try {
     await adminMutation(actor, "availability", {
       slug,
       status: "pilot-open",
-      startsAt: "2027-01-01",
+      startsAt,
       feeInr: 100,
       capacity: 12,
     });

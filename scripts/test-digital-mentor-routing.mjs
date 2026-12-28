@@ -44,6 +44,23 @@ for (const [question, fragment] of student) routesTo(question, fragment);
 
 // Admin questions that legitimately contain those words still reach their answers.
 routesTo("What are the fees for the programme?", "/learning-lab/programmes");
+for (const question of [
+  "Do I have to pay anything?",
+  "Are paid courses open?",
+  "Is there a refund?",
+])
+  assert.match(getGuidedReply(question).text, /Some future programmes may have a fee/, question);
+// Someone paying a fee must never be sent to the personal contribution QR.
+for (const question of [
+  "How do I pay the programme fee by UPI?",
+  "Is there a QR for the course fee?",
+]) {
+  routesTo(question, "/learning-lab/payment-instructions");
+  assert.ok(
+    !getGuidedReply(question).links.some((link) => link.href.includes("#donate")),
+    question
+  );
+}
 routesTo("Do you store my conversation?", "/policies/privacy");
 routesTo("How do I test a business idea?", "/learning-lab/venture-experiment");
 routesTo("Who is Dr. Swapnil Sahoo?", "/learning-lab/founder");

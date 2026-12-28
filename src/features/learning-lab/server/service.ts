@@ -3,11 +3,13 @@ import { randomBytes, randomUUID, createHmac } from "node:crypto";
 import { hashPassword } from "better-auth/crypto";
 import type { Client, Transaction } from "@libsql/client";
 import { z } from "zod";
-import { labPublicConfig } from "../config";
+import { defaultOfferDetails, labPublicConfig } from "../config";
+import { missingOfferTerms } from "../programme-offer";
 import { programmes } from "../programmes";
 import type { LabProgramme } from "../types";
 import { seedProgrammeContent } from "../store";
 import { getDatabase, getAuthSecret } from "./database";
+import { programmePaymentAdmin } from "./payment";
 import { LabHttpError, type LabActor } from "./errors";
 import { offerDetailsSchema } from "./offers";
 import { drainEmailOutbox, enqueueEnquiryEmails, enquiryEmailState } from "./email";
@@ -69,6 +71,7 @@ export function parse<T>(schema: z.ZodType<T>, data: unknown): T {
     );
   return result.data;
 }
+const inWords = new Intl.ListFormat("en-GB");
 export async function audit(actor: LabActor | null, action: string, entity: string | null = null) {
   await (
     await getDatabase()
@@ -487,6 +490,7 @@ export async function adminRecords() {
     submissions: submissions.rows,
     programmes: content.rows,
     certificates: certificates.rows,
+    payment: await programmePaymentAdmin(),
     outcomes: {
       enquiries: leads.rows.filter((x) => !x.is_demo && x.kind !== "pilot-feedback").length,
       enrolments: real.length,
@@ -786,11 +790,28 @@ export async function adminMutation(actor: LabActor, action: string, data: unkno
     await writeTransaction(async (tx) => {
       const programme = (
         await tx.execute({
-          sql: "SELECT capacity FROM lab_programme WHERE slug=?",
+          sql: "SELECT status,starts_at,fee_inr,capacity FROM lab_programme WHERE slug=?",
           args: [v.slug],
         })
       ).rows[0];
       if (!programme) throw new LabHttpError(404, "This programme no longer exists.");
+      // An open programme keeps every term that people may already have relied on.
+      const missing =
+        programme.status === "pilot-open"
+          ? missingOfferTerms(
+              {
+                feeInr: programme.fee_inr === null ? null : Number(programme.fee_inr),
+                startsAt: programme.starts_at ? String(programme.starts_at) : null,
+                capacity: programme.capacity === null ? null : Number(programme.capacity),
+              },
+              v.offerDetails
+            )
+          : [];
+      if (missing.length)
+        throw new LabHttpError(
+          409,
+          `This programme is open, so it must keep ${inWords.format(missing)}. Close it before removing them.`
+        );
       if (
         v.offerDetails.minCohort !== null &&
         programme.capacity !== null &&
@@ -811,7 +832,7 @@ export async function adminMutation(actor: LabActor, action: string, data: unkno
     return {
       ok: true,
       message:
-        "Pilot details saved. They appear publicly only for an approved open pilot. No payment or enrolment has been created.",
+        "Pilot details saved. They appear publicly only for an approved open pilot. If you changed anything, payment links you sent earlier no longer work: send the new one. No payment or enrolment has been created.",
     };
   }
   if (action === "availability") {
@@ -871,6 +892,15 @@ export async function adminMutation(actor: LabActor, action: string, data: unkno
         throw new LabHttpError(422, "The programme capacity cannot be below its minimum cohort.", {
           capacity: "Choose a capacity no smaller than the minimum cohort.",
         });
+      const missing =
+        v.status === "pilot-open"
+          ? missingOfferTerms(v, details?.success ? details.data : defaultOfferDetails)
+          : [];
+      if (missing.length)
+        throw new LabHttpError(
+          422,
+          `This programme cannot open yet. First add ${inWords.format(missing)}.`
+        );
       await tx.execute({
         sql: "UPDATE lab_programme SET status=?,starts_at=?,fee_inr=?,capacity=?,updated_at=? WHERE slug=?",
         args: [v.status, v.startsAt, v.feeInr, v.capacity, Date.now(), v.slug],
@@ -880,7 +910,11 @@ export async function adminMutation(actor: LabActor, action: string, data: unkno
         args: [randomUUID(), actor.id, "programme.availability", v.slug, Date.now()],
       });
     });
-    return { ok: true };
+    return {
+      ok: true,
+      message:
+        "Availability saved. If you changed the fee or start date, payment links you sent earlier no longer work: send the new one.",
+    };
   }
   if (action === "review") {
     const v = parse(

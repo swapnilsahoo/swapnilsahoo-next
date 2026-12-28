@@ -1,23 +1,16 @@
+import Link from "next/link";
+import { feeText, offerDate } from "../programme-offer";
 import type { PublicLabProgramme } from "../store";
 
 export function ProgrammeOfferSummary({ programme }: { programme: PublicLabProgramme }) {
   if (programme.availability.status !== "pilot-open") return null;
   const { availability, offerDetails } = programme;
+  const paid = availability.feeInr !== 0;
   const items = [
-    [
-      "Start date",
-      availability.startsAt
-        ? new Date(availability.startsAt).toLocaleDateString("en-IN", {
-            day: "numeric",
-            month: "long",
-            year: "numeric",
-            timeZone: "Asia/Kolkata",
-          })
-        : null,
-    ],
+    ["Start date", offerDate(availability.startsAt)],
     ["IST timetable", offerDetails.timetableIst],
-    // Everything the Lab offers is free, so no fee or tax line is ever shown.
-    ["Fee", "Free"],
+    ["Fee", feeText(availability.feeInr)],
+    ["What the fee includes", paid ? offerDetails.taxDisplay : null],
     [
       "Learners",
       availability.capacity === null
@@ -29,7 +22,10 @@ export function ProgrammeOfferSummary({ programme }: { programme: PublicLabProgr
     ["Your finished work", offerDetails.learningOutput],
     ["Access and attendance alternatives", offerDetails.accessTerms],
     ["Support and feedback", offerDetails.supportTerms],
-    ["Cancellation and rescheduling", offerDetails.cancellationTerms],
+    [
+      paid ? "Cancellation and refunds" : "Cancellation and rescheduling",
+      offerDetails.cancellationTerms,
+    ],
   ].filter(([, value]) => value);
   return (
     <aside
@@ -49,8 +45,13 @@ export function ProgrammeOfferSummary({ programme }: { programme: PublicLabProgr
         ))}
       </dl>
       <p className="lab-small">
-        Enquire about joining below. An enquiry does not reserve a place or take payment; payment
-        collection on this site remains disabled.
+        Enquire about joining below. An enquiry is free and does not reserve a place.{" "}
+        {paid && (
+          <>
+            Pay nothing until the Lab confirms your place in writing.{" "}
+            <Link href="/learning-lab/payment-instructions">How payment works →</Link>
+          </>
+        )}
       </p>
     </aside>
   );

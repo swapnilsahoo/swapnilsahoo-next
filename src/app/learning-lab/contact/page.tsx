@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { LabHero, LabSection } from "@/features/learning-lab/components/LabShell";
 import { EnquiryForm } from "@/features/learning-lab/components/EnquiryForm";
-import { labPublicConfig } from "@/features/learning-lab/config";
+import { labFeeLine, labPublicConfig } from "@/features/learning-lab/config";
 import { getPublicProgrammes } from "@/features/learning-lab/store";
 import { isLabServiceConfigured } from "@/features/learning-lab/server/capabilities";
 
@@ -65,8 +65,8 @@ export default async function ContactPage() {
             </p>
             <div className="lab-divider" />
             <p className="lab-small">
-              Run by {labPublicConfig.legalName}, founded by Dr. Swapnil Sahoo. Everything the Lab
-              offers is free.
+              Run by {labPublicConfig.legalName}, founded by Dr. Swapnil Sahoo. An enquiry is free.{" "}
+              {labFeeLine}
             </p>
             {labPublicConfig.businessAddress && (
               <p className="lab-small">{labPublicConfig.businessAddress}</p>

@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { LabHero, LabSection } from "@/features/learning-lab/components/LabShell";
-import { labPolicies } from "@/features/learning-lab/policies";
+import { labFeeLine, labFreeLine, labSupportLine } from "@/features/learning-lab/config";
+import { labPolicies, labPoliciesUpdated } from "@/features/learning-lab/policies";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -27,7 +28,7 @@ export default async function PolicyPage({ params }: Props) {
       <LabHero
         eyebrow={
           policy.status === "current"
-            ? "Current policy · updated 24 November 2026"
+            ? `Current policy · updated ${labPoliciesUpdated}`
             : "Draft policy · for future programmes"
         }
         title={policy.title}
@@ -40,15 +41,15 @@ export default async function PolicyPage({ params }: Props) {
               {slug === "privacy"
                 ? "How the current workflow handles information."
                 : policy.status === "current"
-                  ? "Everything is free."
+                  ? "Free to start. Any fee is shown before you pay."
                   : "A draft for future programmes."}
             </h3>
             <p>
               {slug === "privacy"
-                ? "The contact page shows online-enquiry availability. This notice describes the implemented workflow; it does not certify legal compliance. Everything is free; the only payment is an optional contribution."
+                ? "The contact page shows online-enquiry availability. This notice describes the implemented workflow; it does not certify legal compliance. The only payment taken on the website itself is an optional contribution."
                 : policy.status === "current"
-                  ? "The Lab charges no fees. Voluntary financial assistance and support for its infrastructure and services are welcome and never required."
-                  : "Programmes are still being planned and will be free. This policy will be finalised before a programme opens; it is not a compliance declaration."}
+                  ? `${labFreeLine} ${labFeeLine} ${labSupportLine}`
+                  : "Programmes are still being planned. This policy will be finalised before a programme opens; it is not a compliance declaration."}
             </p>
           </aside>
           {policy.sections.map((section) => (

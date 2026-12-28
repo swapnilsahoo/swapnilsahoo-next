@@ -21,7 +21,7 @@ On 26 November 2026 the founder supplied the seven modules, a problem statement,
 | Founder's text | Published | Why |
 | --- | --- | --- |
 | "Expensive accelerator programmes" | "Selective, often costly accelerator programmes" | Many accelerators are selective rather than fee-charging. The Lab does not describe other providers' prices as fact. |
-| "Accessible, affordable entrepreneurial learning" | "Accessible, free entrepreneurial learning" | Everything the Lab offers is free; "affordable" implies a price. |
+| "Accessible, affordable entrepreneurial learning" | "Accessible, free entrepreneurial learning" | The journey is free; "affordable" implies a price. |
 | "Two additional modules worth incorporating" (heading before 06 and 07) | Not published; 06 and 07 appear as ordinary modules | Advice to the founder, not public copy. |
 | "I have interpreted your outline as the foundation of an entrepreneurship learning programme…" and "The two additional modules address…" | Not published | Advice to the founder. |
 | "For your EdTech initiative, I would position this as addressing the entrepreneurial knowing–doing gap…" | Not published; the knowing–doing gap framing is used throughout | Advice to the founder. |

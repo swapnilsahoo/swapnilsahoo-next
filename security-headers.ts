@@ -6,12 +6,13 @@
  * intersection of multiple policies, which would silently break the pages that
  * need the looser one.
  *
- *   1. APP_CSP  — Next.js-rendered routes except checkout.
+ *   1. APP_CSP  — Next.js-rendered routes except checkout and fee payment.
  *   2. DECK_CSP — the standalone teaching decks served as static `.html` files
  *                 out of `public/`, which load Tailwind/Chart.js from CDNs.
  *   3. Checkout — the application policy plus Razorpay's exact origins.
  *   4. API      — no scripts, frames or embedding.
- *   5. AI Viva Bot — the Lab's hosted single-file prototype: Gemini API, pdf.js,
+ *   5. Fee payment — first-party content only, so no outside script can change the payee.
+ *   6. AI Viva Bot — the Lab's hosted single-file prototype: Gemini API, pdf.js,
  *                 Google Fonts, and camera/microphone for in-browser proctoring.
  *
  * `'unsafe-inline'` is present in `script-src` for both policies. It is not
@@ -41,12 +42,14 @@ export const VIVA_SOURCE = "/learning-lab/products/ai-viva-bot.html";
 export const STATIC_DECK_SOURCE = "/:path((?!learning-lab/products/ai-viva-bot\\.html$).*\\.html)";
 
 /**
- * Everything except `.html` decks, `/api` routes and checkout, so that each
+ * Everything except `.html` decks, `/api` routes, checkout and fee payment, so that each
  * policy lands on a disjoint set of paths and no response is ever
  * sent two of them.
  */
-export const APP_SOURCE = "/:path((?!api/)(?!learning-lab/checkout/?$)(?!.*\\.html$).*)";
+export const APP_SOURCE =
+  "/:path((?!api/)(?!learning-lab/(?:checkout|payment-instructions)/?$)(?!.*\\.html$).*)";
 export const CHECKOUT_SOURCE = "/learning-lab/checkout";
+export const PAYMENT_SOURCE = "/learning-lab/payment-instructions";
 
 function collapse(policy: string) {
   return policy.replace(/\s{2,}/g, " ").trim();
@@ -125,6 +128,26 @@ const VIVA_CSP = collapse(`
   upgrade-insecure-requests;
 `);
 
+/**
+ * The page that tells a learner whom to pay. The tag manager can run any script its account
+ * publishes, so it is refused here; its blocked request in the browser console is expected.
+ */
+const PAYMENT_CSP = collapse(`
+  default-src 'self';
+  base-uri 'self';
+  object-src 'none';
+  frame-ancestors 'none';
+  frame-src 'none';
+  form-action 'self';
+  script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""};
+  style-src 'self' 'unsafe-inline';
+  img-src 'self' data:;
+  font-src 'self' data:;
+  connect-src 'self'${isDev ? " ws: wss:" : ""};
+  manifest-src 'self';
+  upgrade-insecure-requests;
+`);
+
 /** Applied to every response, alongside exactly one content policy. */
 export const BASE_SECURITY_HEADERS = [
   { key: "X-Content-Type-Options", value: "nosniff" },
@@ -145,6 +168,7 @@ export const BASE_SECURITY_HEADERS = [
 ];
 
 export const APP_CSP_HEADER = { key: "Content-Security-Policy", value: APP_CSP };
+export const PAYMENT_CSP_HEADER = { key: "Content-Security-Policy", value: PAYMENT_CSP };
 export const DECK_CSP_HEADER = { key: "Content-Security-Policy", value: DECK_CSP };
 
 // One CSP on this route, with popup/payment permissions scoped to checkout only.

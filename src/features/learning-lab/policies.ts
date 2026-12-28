@@ -1,4 +1,4 @@
-import { labPublicConfig } from "./config";
+import { labFeeLine, labFreeLine, labPublicConfig } from "./config";
 
 export type LabPolicy = {
   slug: string;
@@ -12,7 +12,7 @@ export type LabPolicy = {
 const operator = {
   heading: "Who runs the Lab",
   paragraphs: [
-    `Updated on 24 November 2026. Swapnil Sahoo Learning Lab is run by ${labPublicConfig.legalName}, a company founded by Dr. Swapnil Sahoo, and hosted on swapnilsahoo.com. Contact the Lab using the email on the contact page.`,
+    `Updated on 28 December 2026. Swapnil Sahoo Learning Lab is run by ${labPublicConfig.legalName}, a company founded by Dr. Swapnil Sahoo, and hosted on swapnilsahoo.com. Contact the Lab using the email on the contact page.`,
     "Academic employers and institutions do not sponsor or operate the Lab by virtue of the founder's biography or contact email.",
   ],
 };
@@ -20,9 +20,12 @@ const operator = {
 const futureDraft = {
   heading: "Status of this policy",
   paragraphs: [
-    `This is a draft for future programmes, which are still being planned and will be free. It will be finalised before a programme opens, and it is not a statement of legal compliance. ${labPublicConfig.legalName} runs the Lab.`,
+    `This is a draft for future programmes, which are still being planned. It will be finalised before a programme opens, and it is not a statement of legal compliance. ${labPublicConfig.legalName} runs the Lab.`,
   ],
 };
+
+/** When the current policies last changed. */
+export const labPoliciesUpdated = "28 December 2026";
 
 export const labPolicies: LabPolicy[] = [
   {
@@ -30,13 +33,15 @@ export const labPolicies: LabPolicy[] = [
     title: "Terms of participation and website use",
     status: "current",
     summary:
-      "Everything the Lab offers is free. Voluntary financial assistance and support for its infrastructure and services are welcome and never required. These terms cover the website, the free guide, the toolkit and enquiries.",
+      "What is free, how a programme fee would be shown and paid, and how to use the website, the free guide, the toolkit and enquiries. Voluntary support is welcome and never required.",
     sections: [
       operator,
       {
-        heading: "Everything is free",
+        heading: "What is free, and what may have a fee",
         paragraphs: [
-          "The Lab charges no fees. The free courses, the 14-day venture experiment, the founder toolkit, the open catalogue, written founder feedback and any future programmes are free. The only payment on the website is an optional voluntary contribution. Card, UPI and bank details are entered in Razorpay's secure checkout window, never on the Lab's pages, and the Lab never sees or stores them.",
+          `${labFreeLine} ${labFeeLine} The page will also state what the fee includes, any tax, and the cancellation and refund terms.`,
+          "Pay a programme fee only after the Lab confirms your place in writing, and only with the details on the programme payment page (/learning-lab/payment-instructions). Do not send a fee through the support page's QR or the online contribution page.",
+          "The only payment taken on the website itself is an optional voluntary contribution. Card, UPI and bank details are entered in Razorpay's secure checkout window, never on the Lab's pages, and the Lab never sees or stores them.",
           "Voluntary financial assistance and support for the Lab's infrastructure and services are welcome and appreciated. They are never required, and they do not buy a place, feedback, assessment, a certificate or preferential treatment.",
         ],
       },
@@ -65,7 +70,7 @@ export const labPolicies: LabPolicy[] = [
         heading: "Interest enquiries and availability",
         paragraphs: [
           "An interest enquiry records your request for information. It does not reserve a place, confirm a cohort or create an enrolment, and nothing is charged. A saved-enquiry confirmation does not mean an email was sent. The site must report an error if it cannot save your enquiry.",
-          "Before a programme opens, the Lab will publish its dates, format, capacity, workload, access period, assessment and cancellation arrangements. Programmes will be free.",
+          "Before a programme opens, the Lab will publish its dates, format, capacity, workload, access period, assessment, and cancellation and refund terms, with the full fee or a clear statement that it is free.",
         ],
       },
       {
@@ -101,9 +106,9 @@ export const labPolicies: LabPolicy[] = [
       {
         heading: "Operator and current enquiry handling",
         paragraphs: [
-          `Updated on 24 November 2026 to name the company that runs the Lab. The operator is ${labPublicConfig.legalName}, founded by Dr. Swapnil Sahoo; contact swapnil.s@greatlakes.edu.in for an enquiry or privacy question. Academic employers and institutions do not sponsor or operate the Lab by virtue of the founder's biography or contact email.`,
+          `Updated on 28 December 2026 to cover programme fees. The operator is ${labPublicConfig.legalName}, founded by Dr. Swapnil Sahoo; contact swapnil.s@greatlakes.edu.in for an enquiry or privacy question. Academic employers and institutions do not sponsor or operate the Lab by virtue of the founder's biography or contact email.`,
           "The contact page shows whether online enquiries are available. When a form is offered, your entries are sent to the website when you submit it. A saved confirmation means the enquiry was accepted into configured storage; it does not confirm an email, enrolment or booking. If online forms are unavailable, the email link opens your email app and the website does not save or send that message.",
-          "This notice describes the implemented workflow and does not certify legal compliance. Everything the Lab offers is free; the only payment on the website is an optional voluntary contribution.",
+          "This notice describes the implemented workflow and does not certify legal compliance. The only payment taken on the website itself is an optional voluntary contribution.",
         ],
       },
       {
@@ -137,6 +142,7 @@ export const labPolicies: LabPolicy[] = [
           "QR contributions: your chosen payment app, bank and payment services process the transfer under their own terms and privacy notices. The website receives no confirmation of a QR transfer and issues no automatic receipt.",
           "Online contributions, added on 24 November 2026: the contribution page loads Razorpay's checkout script, which contacts Razorpay. You enter only the amount on the Lab's page. Razorpay's window collects your contact details and payment method under Razorpay's own terms and privacy policy (https://razorpay.com/privacy/). To confirm a contribution, the website's server receives the order and payment identifiers, amount and status from Razorpay; it does not store them in the Lab's database. For now the Razorpay account belongs to Dr. Swapnil Sahoo personally; payment records are kept in that account for accounting, refunds and legal obligations. The Lab never receives your card, UPI PIN or bank login.",
           "A contribution does not create a learner account, enrolment or certificate eligibility. There is no public supporter list, and names, messages and amounts are not published without separate permission.",
+          "Programme fees, added on 28 December 2026: if a programme has a fee, you pay it in your own payment app, and your bank and payment service process it under their own terms and privacy notices. The website receives no payment details. The Lab uses what you email about the payment (your name, programme, amount, date and transaction reference) and its own bank records to match the payment, send a receipt and handle a refund, and keeps them for accounting, refunds and legal obligations.",
         ],
       },
       {
@@ -192,13 +198,20 @@ export const labPolicies: LabPolicy[] = [
     title: "Refunds and cancellations",
     status: "current",
     summary:
-      "Everything is free, so there is no fee to refund or cancel. A voluntary contribution sent by mistake will be returned.",
+      "A programme with a fee states its refund terms before anyone pays. The free resources have nothing to refund, and a voluntary contribution sent by mistake is returned.",
     sections: [
       operator,
       {
-        heading: "No fees, nothing to cancel",
+        heading: "Programmes with a fee",
         paragraphs: [
-          "The Lab charges no fees for courses, the 14-day experiment, the toolkit, founder feedback or programmes. Registering interest or joining a free activity creates no payment, so there is nothing to refund. You can stop or withdraw at any time without a charge.",
+          "Some future programmes may have a fee. The programme's page will state its cancellation and refund terms before anyone pays, including what happens if the Lab cancels the programme or too few people join. Read them before you pay, and keep a copy.",
+          "If you paid twice or paid the wrong amount, email the Lab with the date, amount and transaction reference. Once the payment is identified, the extra amount is returned to the account it came from.",
+        ],
+      },
+      {
+        heading: "Free resources",
+        paragraphs: [
+          `${labFreeLine} Registering interest or joining a free activity creates no payment, so there is nothing to refund. You can stop or withdraw at any time without a charge.`,
           "If the Lab cancels or reschedules a free session or programme, it will tell participants as early as it can.",
         ],
       },

@@ -7,6 +7,7 @@ import { DemoLesson } from "@/features/learning-lab/components/DemoLesson";
 import { getPublicProgramme, getPublicProgrammes } from "@/features/learning-lab/store";
 import { isLabServiceConfigured } from "@/features/learning-lab/server/capabilities";
 import { labPublicConfig } from "@/features/learning-lab/config";
+import { feeText, offerDate } from "@/features/learning-lab/programme-offer";
 import { ProgrammeOfferSummary } from "@/features/learning-lab/components/ProgrammeOfferSummary";
 
 export const dynamic = "force-dynamic";
@@ -39,9 +40,7 @@ export default async function ProgrammePage({ params }: Props) {
   const pilotOpen = programme.availability.status === "pilot-open";
   const onlineEnquiries = isLabServiceConfigured();
   const confirmedDetails = [
-    programme.availability.startsAt
-      ? `Start: ${new Date(programme.availability.startsAt).toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Kolkata" })}`
-      : null,
+    programme.availability.startsAt ? `Start: ${offerDate(programme.availability.startsAt)}` : null,
     programme.availability.capacity !== null
       ? `Approved capacity: ${programme.availability.capacity}`
       : null,
@@ -67,12 +66,16 @@ export default async function ProgrammePage({ params }: Props) {
         <ProgrammeOfferSummary programme={programme} />
         <div className="lab-stat-row">
           <div>
-            <span>Proposed duration</span>
+            <span>{pilotOpen ? "Duration" : "Proposed duration"}</span>
             <strong>{programme.duration}</strong>
           </div>
           <div>
-            <span>Proposed delivery</span>
-            <strong>{programme.format}</strong>
+            <span>{pilotOpen ? "Delivery" : "Proposed delivery"}</span>
+            <strong>
+              {pilotOpen
+                ? programme.offerDetails.format || "Shared when your place is confirmed"
+                : programme.format}
+            </strong>
           </div>
           <div>
             <span>Availability</span>
@@ -119,8 +122,7 @@ export default async function ProgrammePage({ params }: Props) {
               ))}
             </ul>
             <p className="lab-small">
-              The proposed programme is for adults aged 18 or over. Do not submit minors’
-              information.
+              This programme is for adults aged 18 or over. Do not submit minors’ information.
             </p>
           </div>
         </div>
@@ -143,7 +145,7 @@ export default async function ProgrammePage({ params }: Props) {
       </LabSection>
       <LabSection
         id="syllabus"
-        eyebrow="Proposed syllabus"
+        eyebrow={pilotOpen ? "Syllabus" : "Proposed syllabus"}
         title="A sequence of decisions and outputs."
       >
         <ol className="lab-flow">
@@ -194,7 +196,7 @@ export default async function ProgrammePage({ params }: Props) {
         </div>
         <div className="lab-table-wrap">
           <table className="lab-table">
-            <caption className="sr-only">Proposed assessment rubric</caption>
+            <caption className="sr-only">Assessment rubric</caption>
             <thead>
               <tr>
                 <th scope="col">Criterion</th>
@@ -217,7 +219,9 @@ export default async function ProgrammePage({ params }: Props) {
       <LabSection id="certificate" className="lab-band">
         <div className="lab-split">
           <div>
-            <p className="lab-eyebrow">Proposed certificate criteria</p>
+            <p className="lab-eyebrow">
+              {pilotOpen ? "Certificate criteria" : "Proposed certificate criteria"}
+            </p>
             <h2>Completion must be earned.</h2>
             <p className="lab-muted">
               A Certificate of Completion may be issued only after the approved requirements and
@@ -240,9 +244,7 @@ export default async function ProgrammePage({ params }: Props) {
             </p>
             <p className="lab-small">
               A Lab certificate is not a degree, recognised qualification or claim of accreditation.{" "}
-              <Link href="/learning-lab/policies/certificates">
-                Read the draft certificate policy.
-              </Link>
+              <Link href="/learning-lab/policies/certificates">Read the certificate policy.</Link>
             </p>
           </aside>
         </div>
@@ -280,13 +282,19 @@ export default async function ProgrammePage({ params }: Props) {
             </h2>
             <p className="lab-muted">
               {pilotOpen
-                ? "Review the approved pilot details above and enquire about joining. The programme is free. Submitting an enquiry does not reserve a place or create an enrolment."
-                : "The programme will be free. Dates and capacity are not confirmed. Registering interest does not reserve a place or create an enrolment."}
+                ? `Review the approved pilot details above and enquire about joining. ${
+                    programme.availability.feeInr === 0
+                      ? "The programme is free."
+                      : `The fee is ${feeText(programme.availability.feeInr)}; pay nothing until the Lab confirms your place in writing.`
+                  } Submitting an enquiry does not reserve a place or create an enrolment.`
+                : "The dates, capacity and any fee are not confirmed. Registering interest is free. It does not reserve a place or create an enrolment."}
             </p>
-            <p className="lab-small">
-              Final delivery details and approved policies will be shared before the programme
-              opens.
-            </p>
+            {!pilotOpen && (
+              <p className="lab-small">
+                Before the programme opens, this page will show the fee, or say that it is free,
+                together with the dates, delivery details and refund terms.
+              </p>
+            )}
             <Link href="/learning-lab/faq" className="lab-text-link">
               Practical questions →
             </Link>

@@ -8,6 +8,8 @@ import {
   CHECKOUT_SECURITY_HEADERS,
   CHECKOUT_SOURCE,
   DECK_CSP_HEADER,
+  PAYMENT_CSP_HEADER,
+  PAYMENT_SOURCE,
   STATIC_DECK_SOURCE,
   VIVA_SECURITY_HEADERS,
   VIVA_SOURCE,
@@ -34,6 +36,7 @@ const nextConfig: NextConfig = {
       { source: STATIC_DECK_SOURCE, headers: [DECK_CSP_HEADER] },
       { source: APP_SOURCE, headers: [APP_CSP_HEADER] },
       { source: CHECKOUT_SOURCE, headers: CHECKOUT_SECURITY_HEADERS },
+      { source: PAYMENT_SOURCE, headers: [PAYMENT_CSP_HEADER] },
       { source: VIVA_SOURCE, headers: VIVA_SECURITY_HEADERS },
       { source: "/api/:path*", headers: API_SECURITY_HEADERS },
     ];

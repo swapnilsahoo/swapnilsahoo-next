@@ -31,7 +31,7 @@ The protected workspace contains **Overview, Enquiries, Accounts, Cohorts, Enrol
 
 Curriculum is locked as soon as any enrolment exists for the programme, including a synthetic enrolment. The current release does not provide programme-version creation, curriculum unlocking or an automatic unlock when a cohort finishes. Finalise content before assignments and use a separate fresh local demo store for experiments. Do not remove real enrolments to bypass the lock; request a reviewed versioning/migration change instead.
 
-Expand **Availability, dates and fees** separately. Without `LAB_LAUNCH_APPROVED=true`, only **Register Interest** with blank dates, fees and capacity can be saved; the server enforces this as well as the UI. After explicit founder approval is recorded by the deployment operator, these fields can store an approved status/start date/INR fee/capacity. Setting availability does not implement checkout, charge anyone or enforce a booking system. Payments remain disabled. Do not set the approval flag merely to experiment with public prices.
+Expand **Availability, dates and fees** separately. Without `LAB_LAUNCH_APPROVED=true`, only **Register Interest** with blank dates, fees and capacity can be saved; the server enforces this as well as the UI. After explicit founder approval is recorded by the deployment operator, these fields can store an approved status/start date/INR fee/capacity. Enter 0 for a free programme; a blank fee means undecided. The server refuses to open a programme with a fee until every term is saved. The website never charges anyone; see [manual-payment.md](manual-payment.md) before opening a paid programme. Do not set the approval flag merely to experiment with public prices.
 
 ## Enquiries
 

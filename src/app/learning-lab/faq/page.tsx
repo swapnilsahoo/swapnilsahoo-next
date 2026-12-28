@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { LabHero, LabSection } from "@/features/learning-lab/components/LabShell";
-import { labPublicConfig } from "@/features/learning-lab/config";
+import { labFeeLine, labFreeLine, labPublicConfig } from "@/features/learning-lab/config";
 import { isLabServiceConfigured } from "@/features/learning-lab/server/capabilities";
 
 export const dynamic = "force-dynamic";
@@ -17,11 +17,11 @@ function getQuestions(enquiriesAvailable: boolean) {
   return [
     [
       "What is the Learning Lab?",
-      `Swapnil Sahoo Learning Lab helps first-time student entrepreneurs turn a business idea into a small, affordable customer experiment in 14 days, with practical guidance and feedback, free of charge. It is run by ${labPublicConfig.legalName}, founded by Dr. Swapnil Sahoo. Everything the Lab offers is free. Wider school-to-doctoral learning remains a long-term ambition.`,
+      `Swapnil Sahoo Learning Lab helps first-time student entrepreneurs turn a business idea into a small, affordable customer experiment in 14 days, with practical guidance and feedback, free of charge. It is run by ${labPublicConfig.legalName}, founded by Dr. Swapnil Sahoo. Wider school-to-doctoral learning remains a long-term ambition.`,
     ],
     [
       "What services does the Lab offer?",
-      "Free services for adults aged 18 and over. For aspiring entrepreneurs: the 14-day venture experiment, written founder feedback for up to 20 adults at college at a time, the seven-module journey From Startup Idea to Venture Growth, the founder toolkit, six short courses, the open catalogue and the AI learning mentor. For colleges and faculty: a workshop kit for E-Cells and the AI Viva Bot prototype. Institution pilots and three programmes for professionals are proposed. The Services page lists each one with its status.",
+      "The Lab's services are for adults aged 18 and over. Free for aspiring entrepreneurs: the 14-day venture experiment, written founder feedback for up to 20 adults at college at a time, the seven-module journey From Startup Idea to Venture Growth, the founder toolkit, six short courses, the open catalogue and the AI learning mentor. Free for colleges and faculty: a workshop kit for E-Cells and the AI Viva Bot prototype. Institution pilots and three programmes for professionals are proposed. The Services page lists each one with its status.",
     ],
     [
       "How does the free 14-day venture experiment work?",
@@ -29,13 +29,13 @@ function getQuestions(enquiriesAvailable: boolean) {
     ],
     [
       "How can I support the Lab?",
-      "Everything is free and nothing is required. Voluntary financial assistance and support for our infrastructure and services are welcome and appreciated. You can offer content feedback, subject expertise, accessibility help or technical assistance, or contribute any amount using the original PhonePe QR on the Support the Lab page or, when open, the online contribution page. The image prints the payee name SWAPNIL SAHOO; check the recipient in your payment app before sending. A contribution does not buy a place, feedback, assessment or a certificate, and this website does not verify transfers or issue an automatic confirmation.",
+      "Support is never required. Voluntary financial assistance and support for our infrastructure and services are welcome and appreciated. You can offer content feedback, subject expertise, accessibility help or technical assistance, or contribute any amount using the original PhonePe QR on the Support the Lab page or, when open, the online contribution page. The image prints the payee name SWAPNIL SAHOO; check the recipient in your payment app before sending. A contribution does not buy a place, feedback, assessment or a certificate, and this website does not verify transfers or issue an automatic confirmation.",
     ],
     [
       "Do I have to pay for anything?",
       enquiriesAvailable
-        ? "No. Everything the Lab offers is free, including future programmes. Nothing is charged. The full programmes are still being planned: register interest using the online form on the contact page, or email a programme question. Dates, capacity and delivery details are not set yet. An enquiry or a voluntary contribution does not reserve a place or create an enrolment."
-        : "No. Everything the Lab offers is free, including future programmes. Nothing is charged. The full programmes are still being planned: email a programme question using the contact page. Online interest forms will open after secure service setup. Dates, capacity and delivery details are not set yet. An enquiry or a voluntary contribution does not reserve a place or create an enrolment.",
+        ? `Not for the resources you can start with. ${labFreeLine} ${labFeeLine} Pay nothing until the Lab confirms your place in writing. Registering interest, using the online form on the contact page or by email, is free. An enquiry or a voluntary contribution does not reserve a place or create an enrolment.`
+        : `Not for the resources you can start with. ${labFreeLine} ${labFeeLine} Pay nothing until the Lab confirms your place in writing. Emailing a programme question is free. Online interest forms will open after secure service setup. An enquiry or a voluntary contribution does not reserve a place or create an enrolment.`,
     ],
     [
       "Who are the programmes for?",
@@ -77,7 +77,7 @@ function getQuestions(enquiriesAvailable: boolean) {
     ],
     [
       "Are the policies final?",
-      "The terms of use, privacy notice and refund note are current. The participation, recording and certificate policies are drafts for future programmes and will be finalised before a programme opens.",
+      "The terms of use, privacy notice and refund policy are current. The participation, recording and certificate policies are drafts for future programmes and will be finalised before a programme opens.",
     ],
   ];
 }
@@ -107,9 +107,11 @@ export default function FaqPage() {
                   <Link href="/learning-lab/support">Support the Lab →</Link>
                 </p>
               )}
-              {question === "Can I enrol or pay now?" && (
+              {question === "Do I have to pay for anything?" && (
                 <p>
-                  <Link href="/learning-lab/contact">Contact and register interest →</Link>
+                  <Link href="/learning-lab/payment-instructions">
+                    How paying for a programme works →
+                  </Link>
                 </p>
               )}
             </details>

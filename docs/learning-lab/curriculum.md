@@ -4,7 +4,7 @@
 
 The three proposed programmes target adults in management education and early-career work. They use original hypothetical scenarios and publicly linked framework references. They do not reuse employer teaching materials, proprietary teaching cases, student work, institutional branding or unverifiable venture outcomes.
 
-Original programme defaults are maintained in `src/features/learning-lab/programmes.ts` and seeded into the relational database. The protected administration workspace provides the operational editing approach: one complete programme JSON editor. Each programme has six sessions, observable outputs, a capstone, a rubric totalling 100 and machine-readable certificate requirements. Proposed durations are curriculum assumptions, not announced dates or capacity. Paid enrolment remains subject to founder approval and the launch conditions documented elsewhere.
+Original programme defaults are maintained in `src/features/learning-lab/programmes.ts` and seeded into the relational database. Seeding only adds missing programmes, so change live text in the administration workspace. The protected administration workspace provides the operational editing approach: one complete programme JSON editor. Each programme has six sessions, observable outputs, a capstone, a rubric totalling 100 and machine-readable certificate requirements. Proposed durations are curriculum assumptions, not announced dates or capacity. Paid enrolment remains subject to founder approval and the launch conditions documented elsewhere.
 
 | Programme | Proposed duration | Live hours | Independent learner work | Capstone |
 | --- | --- | --- | --- | --- |

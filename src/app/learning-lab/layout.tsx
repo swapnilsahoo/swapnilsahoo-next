@@ -6,20 +6,20 @@ import "@/features/learning-lab/components/lab.css";
 export const metadata: Metadata = {
   title: { default: "Swapnil Sahoo Learning Lab", template: "%s | Swapnil Sahoo Learning Lab" },
   description:
-    "Free practical learning for first-time student entrepreneurs and managers: a 14-day customer experiment, a founder toolkit and short courses. Everything is free.",
+    "Free practical learning for first-time student entrepreneurs and managers: a 14-day customer experiment, a founder toolkit and short courses.",
   openGraph: {
     type: "website",
     siteName: "Swapnil Sahoo Learning Lab",
     title: "Swapnil Sahoo Learning Lab",
     description:
-      "Free practical learning for first-time student entrepreneurs and managers. Everything is free.",
+      "Free courses, tools and founder feedback for first-time student entrepreneurs and managers.",
     images: [],
   },
   twitter: {
     card: "summary",
     title: "Swapnil Sahoo Learning Lab",
     description:
-      "Free practical learning for first-time student entrepreneurs and managers. Everything is free.",
+      "Free courses, tools and founder feedback for first-time student entrepreneurs and managers.",
     images: [],
   },
 };

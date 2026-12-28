@@ -308,9 +308,9 @@ export function RazorpayCheckout({
       )}
       {reference && <p className="lab-small break-all">{reference}</p>}
       <p className="lab-small">
-        Everything the Lab offers stays free. A contribution does not buy a place, feedback,
-        assessment, a certificate or preferential treatment. No registered-charity status or tax
-        deduction is claimed.
+        A contribution is not a programme fee. It does not buy a place, feedback, assessment, a
+        certificate or preferential treatment. No registered-charity status or tax deduction is
+        claimed.
       </p>
     </section>
   );

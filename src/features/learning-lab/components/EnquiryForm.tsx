@@ -168,8 +168,7 @@ export function EnquiryForm({
         <h3>Enquiry saved</h3>
         <p>{savedMessage}</p>
         <p className="lab-small">
-          Nothing is charged; everything is free. An enquiry does not confirm enrolment, a date or a
-          place.
+          Nothing is charged for an enquiry. It does not confirm enrolment, a date or a place.
         </p>
         <button
           type="button"
@@ -210,8 +209,8 @@ export function EnquiryForm({
         {kind === "institution" ? "Discuss an institutional pilot" : "Register your interest"}
       </h3>
       <p className="lab-small">
-        Proposed programmes, free of charge. Dates and places will be shared once confirmed.
-        Required fields are marked *.
+        An enquiry is free. Dates, places and any fee will be shared once confirmed. Required fields
+        are marked *.
       </p>
       {error && (
         <div className="lab-status lab-status-error" role="alert">

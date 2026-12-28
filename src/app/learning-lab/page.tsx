@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { LabHero, LabSection } from "@/features/learning-lab/components/LabShell";
 import { VentureQuestion } from "@/features/learning-lab/components/ToolkitParts";
-import { labPublicConfig, labSupportLine } from "@/features/learning-lab/config";
+import { labFreeLine, labPublicConfig, labSupportLine } from "@/features/learning-lab/config";
 import {
   entrepreneurshipJourneyPath,
   journeyAvailability,
@@ -235,7 +235,7 @@ export default function LearningLabPage() {
           </article>
         </div>
         <p className="lab-small">
-          Everything here is free for everyone. No funding, business success or certificate is
+          The experiment is free for everyone. No funding, business success or certificate is
           promised.
         </p>
         <div className="lab-actions" style={{ alignItems: "center" }}>
@@ -307,7 +307,7 @@ export default function LearningLabPage() {
       <LabSection
         className="lab-band"
         eyebrow="About the Lab"
-        title="Independent, and free for every learner."
+        title="Independent, and free to start."
       >
         <div className="lab-split">
           <div>
@@ -317,7 +317,9 @@ export default function LearningLabPage() {
               is free learning from school to doctoral study. Today&rsquo;s focus is helping
               first-time student entrepreneurs test one idea.
             </p>
-            <p>Everything is free. {labSupportLine}</p>
+            <p>
+              {labFreeLine} {labSupportLine}
+            </p>
           </div>
           <div className="lab-actions" style={{ marginTop: 0 }}>
             <Link href={labServicesPath} className="lab-text-link">

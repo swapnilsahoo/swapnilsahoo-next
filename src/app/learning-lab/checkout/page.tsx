@@ -13,7 +13,7 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "Contribute Online",
   description:
-    "Everything the Learning Lab offers is free. Make an optional voluntary contribution by UPI, card or netbanking through Razorpay.",
+    "Make an optional voluntary contribution to the Learning Lab by UPI, card or netbanking through Razorpay. This page is not for programme fees.",
   alternates: { canonical: "/learning-lab/checkout" },
   robots: { index: false, follow: false },
 };
@@ -25,7 +25,7 @@ export default function CheckoutPage() {
       <LabHero
         eyebrow="Support the Learning Lab"
         title="Contribute online."
-        description={`Everything the Lab offers is free. ${labSupportLine}`}
+        description={`${labSupportLine} This page is only for contributions, not for programme fees.`}
       />
       <LabSection className="lab-band">
         <p className="lab-lead" style={{ marginTop: 0 }}>

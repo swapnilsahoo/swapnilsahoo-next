@@ -1,26 +1,37 @@
 import type { Metadata } from "next";
-import { LabHero, LabSection } from "@/features/learning-lab/components/LabShell";
+import { LabHero } from "@/features/learning-lab/components/LabShell";
 import { ManualPaymentInstructions } from "@/features/learning-lab/components/ManualPaymentInstructions";
+import { labPublicConfig } from "@/features/learning-lab/config";
+import { programmePaymentState } from "@/features/learning-lab/server/payment";
+
+// Rendered for every visit, so a changed or closed offer never leaves an old copy behind.
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Learning Is Free",
+  title: "Paying for a Programme",
   description:
-    "Everything the Learning Lab offers is free. Find free courses or learn about optional support for the Lab.",
+    "How to pay a Learning Lab programme fee safely, and whether any programme is taking payments now.",
   alternates: { canonical: "/learning-lab/payment-instructions" },
   robots: { index: false, follow: true },
 };
 
-export default function PaymentInstructionsPage() {
+type Props = { searchParams: Promise<{ code?: string | string[] }> };
+
+export default async function PaymentInstructionsPage({ searchParams }: Props) {
+  const { code } = await searchParams;
+  const checkedAt = new Date();
   return (
     <>
       <LabHero
-        eyebrow="Free learning"
-        title="Everything we offer is free."
-        description="Start learning without paying a course fee. Voluntary contributions help sustain the Lab's infrastructure and services."
+        eyebrow="Programme fees"
+        title="Paying for a programme."
+        description="Pay only after the Lab has confirmed your place in writing, and only with the details on this page."
       />
-      <LabSection className="lab-band">
-        <ManualPaymentInstructions />
-      </LabSection>
+      <ManualPaymentInstructions
+        state={await programmePaymentState(typeof code === "string" ? code : undefined, checkedAt)}
+        contactEmail={labPublicConfig.businessEmail}
+        checkedAt={checkedAt}
+      />
     </>
   );
 }
