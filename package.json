@@ -2,6 +2,11 @@
   "name": "swapnilsahoo-next",
   "version": "0.1.0",
   "private": true,
+  "packageManager": "pnpm@11.21.0",
+  "engines": {
+    "node": ">=24.19.0 <25",
+    "pnpm": "11.21.0"
+  },
   "scripts": {
     "dev": "next dev",
     "prebuild": "node scripts/check-media-provenance.mjs && node scripts/check-teaching-lessons.mjs && node scripts/check-one-year-course.mjs && node scripts/check-scripture-corpora.mjs && node scripts/check-guesstimates.mjs && node --import tsx scripts/check-learning-catalogue.mjs",
@@ -9,6 +14,9 @@
     "start": "next start",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
+    "website:sync": "node scripts/website-sync.mjs --once",
+    "website:status": "node scripts/website-sync.mjs --status",
+    "test:website-sync": "node scripts/test-website-sync.mjs",
     "check:media": "node scripts/check-media-provenance.mjs",
     "check:lessons": "node scripts/check-teaching-lessons.mjs",
     "check:course": "node scripts/check-one-year-course.mjs",

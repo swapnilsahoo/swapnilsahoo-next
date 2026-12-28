@@ -8,7 +8,10 @@ const base = (process.env.GUIDE_TEST_BASE_URL || "http://localhost:3112").replac
 const profile = (process.env.GUIDE_TEST_PROFILE || "local").replace(/[^\w-]/g, "-");
 const dir = "artifacts/learning-lab/digital-guide";
 await mkdir(dir, { recursive: true });
-const browser = await chromium.launch({ headless: true });
+const browser = await chromium.launch({
+  headless: true,
+  ...(process.env.PLAYWRIGHT_CHANNEL ? { channel: process.env.PLAYWRIGHT_CHANNEL } : {}),
+});
 const checks = [],
   errors = [],
   blockedWrites = [];
@@ -156,6 +159,13 @@ async function withVoice(name, mode, test) {
   await context.route("**/*", (route) => {
     const request = route.request();
     const resource = new URL(request.url());
+    // Keep analytics outside the local read-only interaction check.
+    if (
+      resource.hostname === "www.googletagmanager.com" ||
+      resource.hostname.endsWith(".google-analytics.com") ||
+      (resource.hostname === "www.google.com" && resource.pathname === "/g/collect")
+    )
+      return route.abort("blockedbyclient");
     if (
       request.resourceType() === "document" &&
       request.frame().parentFrame() &&

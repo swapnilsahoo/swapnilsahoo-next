@@ -2,14 +2,18 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import dynamic from "next/dynamic";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useId, useRef, useState, type FormEvent } from "react";
 import { getGuidedReply, starters } from "./knowledge";
 import { useBrowserVoice } from "./useBrowserVoice";
 import { AnimatedAvatar } from "./AnimatedAvatar";
-import { MentorPanel } from "./MentorPanel";
 import { getMentorLessonForPath, type MentorMode } from "./lesson-manifest";
 import "./digital-avatar.css";
+
+const MentorPanel = dynamic(() => import("./MentorPanel").then((module) => module.MentorPanel), {
+  loading: () => <p role="status">Loading learning tools...</p>,
+});
 
 type GuideMessage = {
   id: string;
@@ -637,7 +641,7 @@ export function DigitalAvatar({
                   playsInline
                   preload="none"
                   hidden={localVoiceActive || welcomeVideoFailed}
-                  poster="/images/profile_pic.jpg"
+                  poster={open ? "/images/profile_pic.jpg" : undefined}
                   aria-label="Prerecorded animated welcome with a standard synthetic voice"
                   onError={(event) => {
                     if (event.target instanceof HTMLSourceElement) {

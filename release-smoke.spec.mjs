@@ -1393,10 +1393,10 @@ for (const dropdown of [
   },
   {
     label: "More",
-    firstLink: "Gallery",
+    firstLink: "Placement Assistance",
     lastLink: "Contact",
     minimumWidth: 300,
-    adjacentLink: "Writing",
+    adjacentLink: "AI Initiatives",
   },
 ]) {
   test(`desktop header · ${dropdown.label} dropdown`, async ({ page }) => {

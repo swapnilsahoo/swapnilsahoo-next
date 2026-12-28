@@ -6,7 +6,10 @@ import { mkdir, writeFile } from "node:fs/promises";
 const profile = (process.env.GUIDE_TEST_PROFILE || "local").replace(/[^\w-]/g, "-");
 const directory = "artifacts/learning-lab/digital-guide";
 await mkdir(directory, { recursive: true });
-const browser = await chromium.launch({ headless: true });
+const browser = await chromium.launch({
+  headless: true,
+  ...(process.env.PLAYWRIGHT_CHANNEL ? { channel: process.env.PLAYWRIGHT_CHANNEL } : {}),
+});
 const context = await browser.newContext({ viewport: { width: 390, height: 900 } });
 const errors = [],
   writes = [],
@@ -41,6 +44,14 @@ await context.addInitScript(() => {
   });
 });
 await context.route("**/*", (route) => {
+  const resource = new URL(route.request().url());
+  // Keep analytics outside the local read-only interaction check.
+  if (
+    resource.hostname === "www.googletagmanager.com" ||
+    resource.hostname.endsWith(".google-analytics.com") ||
+    (resource.hostname === "www.google.com" && resource.pathname === "/g/collect")
+  )
+    return route.abort("blockedbyclient");
   if (!["GET", "HEAD"].includes(route.request().method())) {
     writes.push(route.request().url());
     return route.abort();
