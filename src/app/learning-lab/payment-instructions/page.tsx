@@ -1,31 +1,25 @@
 import type { Metadata } from "next";
 import { LabHero, LabSection } from "@/features/learning-lab/components/LabShell";
 import { ManualPaymentInstructions } from "@/features/learning-lab/components/ManualPaymentInstructions";
-import { labPublicConfig } from "@/features/learning-lab/config";
-import { getVerifiedPaymentQr, manualPaymentConfig } from "@/features/learning-lab/manual-payment";
 
 export const metadata: Metadata = {
-  title: "Manual Payment Instructions",
+  title: "Learning Is Free",
   description:
-    "Payment instructions for a separately confirmed Learning Lab arrangement. A transfer does not automatically confirm enrolment or access.",
+    "Everything the Learning Lab offers is free. Find free courses or learn about optional support for the Lab.",
   alternates: { canonical: "/learning-lab/payment-instructions" },
-  robots: { index: false, follow: false },
+  robots: { index: false, follow: true },
 };
 
 export default function PaymentInstructionsPage() {
   return (
     <>
       <LabHero
-        eyebrow="For a separately confirmed arrangement"
-        title="Manual payment instructions."
-        description="Use this route only after Dr. Swapnil Sahoo confirms the purpose, amount and terms with you. The free-course library remains free."
+        eyebrow="Free learning"
+        title="Everything we offer is free."
+        description="Start learning without paying a course fee. Voluntary contributions help sustain the Lab's infrastructure and services."
       />
       <LabSection className="lab-band">
-        <ManualPaymentInstructions
-          qrSource={getVerifiedPaymentQr()}
-          payeeName={manualPaymentConfig.payeeName}
-          contactEmail={labPublicConfig.businessEmail}
-        />
+        <ManualPaymentInstructions />
       </LabSection>
     </>
   );

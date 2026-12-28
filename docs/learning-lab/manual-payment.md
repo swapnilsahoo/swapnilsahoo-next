@@ -1,17 +1,14 @@
-# Manual payment preparation
+# Legacy payment instructions
 
-Update, 9 October 2026: the founder has clarified the Lab’s current not-for-profit purpose and invited voluntary assistance or donations for infrastructure and content. He subsequently instructed us to paste his original QR unchanged. See [current voluntary-support scope](voluntary-support.md), which supersedes the older decoding gate for displaying the owner-supplied image. The remaining input is its actual image file. The public support page currently offers an email discussion route only. Any donation instructions must describe voluntary support separately from a course purchase; the older paid-offer preparation below does not make a donation an enrolment fee.
+Updated 28 December 2026.
 
-On 8 October 2026 the founder supplied a PhonePe payment QR in chat and identified it as his receiving QR. The image visibly prints **SWAPNIL SAHOO**. Its original image file has not yet been made accessible to the repository tools; the encoded destination has therefore **not been decoded or verified**. The original local file path has been requested. Do not substitute a similar QR, invent a UPI ID, regenerate this QR from a guess, or alter its pixels.
+The former paid-offer draft has been replaced with the Lab's current free-access policy.
+`/learning-lab/payment-instructions` explains that no course payment is required and links to
+the free-course library and the existing voluntary-support page.
 
-`/learning-lab/payment-instructions` and its reusable component are prepared as an informational manual-payment route. `manual-payment.ts` currently keeps the QR source null and verification false. No payment QR or link to pay is shown until the original file is inspected and decoded. No public navigation link has been enabled and this preparation has not been deployed.
+The route collects no payment information and creates no payment, enrolment or receipt.
+It introduces no QR or payment destination. Existing contribution instructions remain on
+`/learning-lab/support`, with their current payee disclosure and optional-support terms.
 
-Once the original is available, inspect it, decode it offline without initiating a transaction, compare its destination/payee fields with the founder's supplied image, preserve the original bytes and record its SHA-256. Retain the original PhonePe design and quiet zone. Serve the image at its actual dimensions, without image optimisation, and make the original downloadable. Do not change the destination or set a default amount. A code inspection establishes encoded information, not bank ownership, merchant approval or successful receipt.
-
-Publish instructions only for a separately confirmed purpose, amount and terms. Do not turn the proposed ₹100 workshop into an open sale without an actual deliverable timetable and terms. No paid cohort is currently open for public enrolment. The six free mini-courses remain ₹0 and require no payment. The page must explain that the operator checks the actual transaction in his PhonePe/bank records before issuing separate written confirmation or access.
-
-The visitor may email the agreed purpose, amount/date and transaction reference to the approved contact. Do not request a UPI PIN, OTP, account credentials or unredacted payment screenshot. There is no screenshot upload, payment-complete button, automatic receipt, enrolment or certificate issuance. Existing checkout and webhook endpoints remain unavailable; a browser click or return URL cannot mark a payment successful.
-
-Before publication, narrow any global “payments disabled” copy to accurately distinguish unavailable online checkout from the manual instructions. Update FAQ/privacy and Contact/footer links together. Verify original image bytes/download, responsive light/dark/keyboard layout, absence of payment/enrolment API writes, unchanged ₹0 courses, and gated unapproved paid offers. Do not initiate a test payment or charge.
-
-Primary references reviewed: [PhonePe's merchant QR service](https://www.phonepe.com/business-solutions/offline-merchant/) and [PhonePe's explanation of successful receipt](https://cms.phonepe.com/en/bothelp/p2p/why-should-receiver-contact-their-bank/). These describe provider behaviour, not verification of the founder's specific QR or approval of a Lab paid programme.
+The page is marked noindex, follow. See [voluntary support](voluntary-support.md) for the
+current policy and [Razorpay contributions](razorpay-checkout.md) for the existing online flow.
