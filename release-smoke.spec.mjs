@@ -505,7 +505,7 @@ test("STRAMGT 256 · twenty outline sessions and no instructor names", async ({ 
   for (const id of ["session-01", "session-12", "session-20"]) {
     await expect(main.locator(`#${id}`)).toHaveCount(1);
   }
-  await expect(main).toContainText("PGDM-2025-27-T3-SM1");
+  await expect(main).toContainText("PGDM-2026-28-T3-SM1");
   await expect(main).toContainText("3 credits");
   // The owner asked that this course page name no instructors.
   const text = (await main.textContent()) ?? "";

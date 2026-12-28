@@ -1,8 +1,8 @@
 /**
- * STRAMGT 256: Strategic Management & International Business — PGDM 2025–27, Term 3.
+ * STRAMGT 256: Strategic Management & International Business — PGDM 2026–28, Term 3.
  *
- * Source: the owner-supplied PGDM 2025–27 Strategic Management teaching plan, outline V0.7
- * (course code PGDM-2025-27-T3-SM1, 3 credits, 20 × 1.5-hour sessions).
+ * Source: the owner-supplied PGDM 2026–28 Strategic Management teaching plan, outline V0.8
+ * (course code PGDM-2026-28-T3-SM1, 3 credits, 20 × 1.5-hour sessions).
  *
  * Session topics, AFI phases, cases, readings and their links follow that outline.
  * Citation wording is kept as the outline gives it. Per the owner's instruction, the
@@ -664,16 +664,10 @@ export const afiPhaseSummary = [
 
 export const assessments = [
   {
-    title: "Class participation, class assignments and objective quiz",
+    title: "Objective quizzes (12)",
     marks: "20",
     instrument: "Embedded questions",
     alignment: "CO1 / PO1 · 10  |  CO2 / PO2 · 10",
-  },
-  {
-    title: "Reflection papers, 2 × 2.5 (individual project)",
-    marks: "5",
-    instrument: "Rubric",
-    alignment: "CO1 / PO1 · 2.5  |  CO2 / PO2 · 2.5",
   },
   {
     title: "Mid-term examination",
@@ -689,23 +683,72 @@ export const assessments = [
   },
   {
     title: "Field analysis of a startup / established company (group project)",
-    marks: "30",
+    marks: "35",
     instrument: "Rubric",
-    alignment: "CO1 / PO1 · 15  |  CO2 / PO2 · 15",
+    alignment: "CO1 / PO1 · 17.5  |  CO2 / PO2 · 17.5",
   },
 ] as const;
+
+/** How the twelve graded objective quizzes map to the course outcomes (outline V0.8). */
+export const quizMapping = [
+  {
+    quizzes: "Quizzes 1–6",
+    sessions: "Sessions 1–6 (Analysis)",
+    assesses:
+      "Concepts, tools and frameworks for analysing strategy, industries, resources and competitive advantage",
+    outcome: "CO1 / PO1",
+    marks: "10",
+  },
+  {
+    quizzes: "Quizzes 7–12",
+    sessions: "Sessions 15–20 (Implementation)",
+    assesses:
+      "Analytical and critical judgement in implementation choices: M&A, alliances, internationalisation, strategic change and AI-era strategy",
+    outcome: "CO2 / PO2",
+    marks: "10",
+  },
+] as const;
+
+/** Sessions that end with a graded objective quiz in their final 15 minutes, and its number. */
+export const gradedQuizBySession: Record<string, number> = {
+  "01": 1,
+  "02": 2,
+  "03": 3,
+  "04": 4,
+  "05": 5,
+  "06": 6,
+  "15": 7,
+  "16": 8,
+  "17": 9,
+  "18": 10,
+  "19": 11,
+  "20": 12,
+};
 
 export const outcomeTotals = { co1: "52.5", co2: "47.5" } as const;
 
 export const deliverables = [
-  ["By Session 10", "Reflection Paper 1", "Handwritten submission to the teaching assistant."],
+  [
+    "Sessions 1–6 and 15–20",
+    "Objective quizzes",
+    "Twelve graded quizzes, each in the final 15 minutes of its session.",
+  ],
+  [
+    "By Session 10",
+    "Reflective note 1 (ungraded)",
+    "Handwritten submission to the teaching assistant.",
+  ],
   ["Before Session 11", "Mid-term examination", "15 marks; embedded questions."],
   [
     "By Session 16",
     "Group project",
     "Report, recommendations, evidence annexure, slide deck and individual contribution statements; the final report is emailed to the participating founder, CEO or senior manager.",
   ],
-  ["By Session 18", "Reflection Paper 2", "Handwritten submission to the teaching assistant."],
+  [
+    "By Session 18",
+    "Reflective note 2 (ungraded)",
+    "Handwritten submission to the teaching assistant.",
+  ],
   ["After Session 20", "End-term examination", "30 marks; embedded questions."],
 ] as const;
 
@@ -720,7 +763,7 @@ export const methodology = [
   ],
   [
     "Assessment",
-    "Class participation, class assignments and objective quizzes; two individual reflection papers; a group field project; a mid-term examination; and an end-term examination. Objective quizzes use the final 15 minutes of designated sessions.",
+    "Twelve objective quizzes, a group field project, a mid-term examination and an end-term examination. The quizzes use the final 15 minutes of Sessions 1–6 and 15–20. Class participation and two reflective notes are expected but carry no marks.",
   ],
   [
     "Preparation",
@@ -760,7 +803,7 @@ export const projectDeliverables = [
   ],
   [
     "Individual contribution statement",
-    "About 150 handwritten words from each member on their work and learning; separate from the two reflection papers",
+    "About 150 handwritten words from each member on their work and learning; separate from the two reflective notes",
   ],
 ] as const;
 
@@ -790,23 +833,6 @@ export const projectRubric = [
     "5",
     "Clear, professional delivery of the final report, with evidence of sending. A reply is not required.",
   ],
-] as const;
-
-export const reflectionRubric = [
-  {
-    code: "CO1 / PO1",
-    title: "Conceptual learning and application",
-    good: "Accurate insight, connected to a specific reading, case or experience.",
-    average: "Some learning identified; application remains general.",
-    needsImprovement: "Concepts unclear, inaccurate or unsupported.",
-  },
-  {
-    code: "CO2 / PO2",
-    title: "Critical reflection and judgement",
-    good: "Examines assumptions and evidence; explains changed reasoning and a considered next step.",
-    average: "Some self-questioning, but limited analysis or development.",
-    needsImprovement: "Primarily summary; little examination of assumptions or learning.",
-  },
 ] as const;
 
 export const performanceDescriptors = [
@@ -858,7 +884,7 @@ export const programmeOutcomes = [
   ["PO-3", "Socio-cultural sensitisation and ethical awareness."],
   ["PO-4a", "Ability to demonstrate managerial and leadership skills."],
   ["PO-4b", "Ability to demonstrate team skills."],
-  ["PO-5", "Ability to anticipate, strategise and adapt to global market changes."],
+  ["PO-5", "Ability to anticipate, strategise and adapt to glocal market changes."],
   ["PO-6", "Effective oral and written communication and presentation techniques."],
 ] as const;
 
@@ -884,11 +910,6 @@ export const courseGuides = [
     "https://docs.google.com/document/d/1ma6Pesd4bxjP23ZoDw7guZH5ugQhGfX1WszFMFIp6qY/edit",
   ],
   [
-    "Appendix E",
-    "Instructions for Reflective Notes",
-    "https://docs.google.com/document/d/1PHk-i4SdA-Xtm0roCit_qcvIMgZeZIcITf737Pxj3UU/edit",
-  ],
-  [
     "Appendix F",
     "Housekeeping and Course Expectations",
     "https://docs.google.com/document/d/1gOLPZy4gEsnQWcpnNnwoncWn5P3jbfe6pQZ2UAphfsw/edit",
@@ -906,7 +927,7 @@ export const housekeeping = [
   ],
   [
     "Quizzes",
-    "The final 15 minutes of designated sessions are reserved for graded objective quizzes, which count towards the 20-mark class participation, assignments and quiz component. Readings, case preparation and class discussion form the basis of the questions.",
+    "Twelve graded objective quizzes are held in the final 15 minutes of Sessions 1–6 and 15–20. They make up the 20-mark quiz component and map to CO1 and CO2 as shown in the assessment section. Readings, case preparation and class discussion form the basis of the questions.",
   ],
   [
     "Devices and conduct",
