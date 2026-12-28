@@ -180,9 +180,9 @@ export function NavDropdownMenu({ dropdown }: { dropdown: NavDropdown }) {
         id={menuId}
         aria-hidden={!open}
         inert={!open}
-        className={`nav-glass dropdown-content absolute top-[calc(100%+10px)] z-50 max-h-[calc(100vh-7rem)] overflow-y-auto rounded-xl p-2 opacity-0 transition-[opacity,transform] duration-150 ${
-          alignRight ? "right-0" : "left-1/2"
-        }`}
+        className={`nav-glass dropdown-content absolute top-[calc(100%+10px)] z-50 max-h-[calc(100vh-7rem)] overflow-y-auto rounded-xl p-2 opacity-0 ${
+          open ? "transition-[opacity,transform] duration-150" : ""
+        } ${alignRight ? "right-0" : "left-1/2"}`}
         style={{
           minWidth: alignRight ? 300 : 240,
           pointerEvents: open ? "auto" : "none",

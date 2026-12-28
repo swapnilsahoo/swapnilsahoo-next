@@ -90,7 +90,10 @@ for (const service of services) {
 }
 const byId = Object.fromEntries(services.map((service) => [service.id, service]));
 assert.equal(byId["institution-pilots"].status, "proposed");
-assert.match(byId["institution-pilots"].format, /no partnerships or completed pilots yet/);
+assert.match(
+  byId["institution-pilots"].format,
+  /no institutional partnerships or completed pilots yet/
+);
 assert.equal(byId["ai-viva-bot"].status, "prototype");
 assert.equal(byId["founder-feedback"].status, "pilot");
 assert.match(

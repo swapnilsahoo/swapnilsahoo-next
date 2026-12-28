@@ -25,9 +25,9 @@ The mission describes today's focus only. The vision repeats the long-term schoo
 
 On 28 December 2026 the founder supplied a statement, from the founder's own public profile, to add as the company's purpose. It is the first section of `/learning-lab/purpose` (`#founders-purpose`). Data: `labFounderPurpose` in `mission.ts`.
 
-- The wording is the founder's. Only small slips were corrected ("for e.g", "Govt", "Learning Labs"), spelling follows the rest of the site, and the four profile bullets were written as "we" sentences.
+- The wording is the founder's. Only small slips were corrected ("for e.g", "Govt", "Learning Labs"), spelling follows the rest of the site, and the four profile bullets were written as "we" sentences, which moved two of them from past to present tense ("Aimed" to "We aim", "Fostered" to "We foster").
 - The company name uses the same spelling as `entity.ts`.
-- It covers aims such as school learning and live-taught classes, which are not open yet. The section therefore links to the four pathways, which show what is open today and what is planned.
+- It covers aims such as school learning and live-taught classes, which are not open yet. The section therefore links to the four pathways, which show which are open today and which are planned. It also mentions AI tools in development that the services page does not list yet.
 
 ## Services by audience
 
@@ -73,4 +73,4 @@ Each fact repeats what the linked page already says. Check that page before chan
 
 ## Not changed
 
-No new service, price, partnership or outcome was introduced. The proposed programmes and institution pilots stay proposed. The CIN and registered office are still not published; add them only when verified.
+The work of 27 November introduced no new service, price, partnership or outcome. The proposed programmes and institution pilots stay proposed. The CIN and registered office are still not published; add them only when verified.

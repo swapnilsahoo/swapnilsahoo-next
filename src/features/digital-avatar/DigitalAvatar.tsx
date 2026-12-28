@@ -4,16 +4,39 @@ import Image from "next/image";
 import Link from "next/link";
 import dynamic from "next/dynamic";
 import { usePathname } from "next/navigation";
-import { useCallback, useEffect, useId, useRef, useState, type FormEvent } from "react";
+import {
+  useCallback,
+  useEffect,
+  useId,
+  useRef,
+  useState,
+  type ComponentProps,
+  type FormEvent,
+} from "react";
 import { getGuidedReply, starters } from "./knowledge";
 import { useBrowserVoice } from "./useBrowserVoice";
 import { AnimatedAvatar } from "./AnimatedAvatar";
 import { getMentorLessonForPath, type MentorMode } from "./lesson-manifest";
+import type { MentorPanel as LoadedMentorPanel } from "./MentorPanel";
 import "./digital-avatar.css";
 
-const MentorPanel = dynamic(() => import("./MentorPanel").then((module) => module.MentorPanel), {
-  loading: () => <p role="status">Loading learning tools...</p>,
-});
+function MentorPanelUnavailable() {
+  return (
+    <p role="alert">
+      The learning tools could not load. Check your connection, then reload the page.
+    </p>
+  );
+}
+
+// The guide sits in the root layout, where a failed download would replace the whole page.
+const MentorPanel = dynamic<ComponentProps<typeof LoadedMentorPanel>>(
+  () =>
+    import("./MentorPanel").then(
+      (module) => module.MentorPanel,
+      () => MentorPanelUnavailable
+    ),
+  { loading: () => <p role="status">Loading learning tools...</p> }
+);
 
 type GuideMessage = {
   id: string;

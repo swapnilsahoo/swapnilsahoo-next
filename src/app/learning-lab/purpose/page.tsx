@@ -64,7 +64,7 @@ export default function PurposePage() {
             </ul>
             <p style={{ margin: "1.25rem 0 0" }}>Some of this is still ahead of us.</p>
             <a className="lab-text-link" href="#pathways">
-              See what is open today and what is planned ↓
+              See which pathways are open and which are planned ↓
             </a>
           </aside>
         </div>
