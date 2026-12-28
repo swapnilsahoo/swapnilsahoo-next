@@ -178,8 +178,8 @@ export default function ProductsPage() {
           <DemoLink className="lab-text-link">Try it first</DemoLink>
         </div>
         <p className="lab-small" style={{ marginTop: "1.2rem" }}>
-          Students can practise a viva on their own submission using their own Gemini key.
-          Everything the Lab offers learners is free.
+          Students can practise a viva on their own submission using their own Gemini key. The Lab
+          does not charge for the prototype.
         </p>
       </LabSection>
     </>

@@ -1,7 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { LabHero, LabSection } from "@/features/learning-lab/components/LabShell";
-import { labPublicConfig, labSupportLine } from "@/features/learning-lab/config";
+import {
+  labFeeLine,
+  labFreeLine,
+  labPublicConfig,
+  labSupportLine,
+} from "@/features/learning-lab/config";
 import {
   educationPathways,
   labFounderPurpose,
@@ -103,8 +108,8 @@ export default function PurposePage() {
           </article>
         </div>
         <p>
-          Our commitment is to provide learning resources free of charge and progressively build
-          clear, accessible pathways through them.
+          Our commitment is to keep offering free learning resources and to build clear, accessible
+          pathways through them.
         </p>
       </LabSection>
       <LabSection id="values" eyebrow="Our values" title="How we work.">
@@ -152,7 +157,7 @@ export default function PurposePage() {
       <LabSection
         id="who-runs-the-lab"
         eyebrow="Who runs the Lab"
-        title="An incorporated company. Free for every learner."
+        title="An incorporated company, with free resources for every learner."
       >
         <div className="lab-grid">
           <article className="lab-card">
@@ -174,7 +179,9 @@ export default function PurposePage() {
           <article className="lab-card">
             <p className="lab-eyebrow">How it is sustained</p>
             <h3>Voluntary support</h3>
-            <p>Everything is free. {labSupportLine}</p>
+            <p>
+              {labFreeLine} {labSupportLine} {labFeeLine}
+            </p>
             <Link href="/learning-lab/support" className="lab-text-link">
               Support the Lab →
             </Link>

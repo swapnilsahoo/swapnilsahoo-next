@@ -26,7 +26,7 @@ const tables = [
 try {
   if (command === "init") {
     await seedProgrammeContent();
-    console.log("Learning Lab schema and proposed programme content are ready.");
+    console.log("Learning Lab schema is ready. Missing programmes were added; existing ones were not changed.");
   } else if (command === "admin") {
     const email = process.env.LAB_ADMIN_EMAIL,
       password = process.env.LAB_ADMIN_PASSWORD;

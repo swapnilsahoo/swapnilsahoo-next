@@ -25,7 +25,7 @@ export const serviceStatus: Record<
   },
   proposed: {
     label: "Proposed",
-    meaning: "designed; dates, format and capacity will be published before it opens",
+    meaning: "designed; dates, format, capacity and any fee will be published before it opens",
     chip: "planned",
   },
   planned: {
@@ -302,8 +302,8 @@ export const whyLearnWithLab = [
     text: "Count what customers do, not what they say. Stopping after an honest test is a valid result.",
   },
   {
-    title: "Free for everyone",
-    text: "No fees, no paid version and no checkout for learning. Voluntary support never buys anything.",
+    title: "Free to start",
+    text: "The courses, the experiment, the toolkit, the catalogue and founder feedback cost nothing. Voluntary support never buys anything.",
   },
 ] as const;
 
@@ -330,8 +330,8 @@ export const howItWorks = [
 /** Questions about the services. Answers repeat the policies and the FAQ page. */
 export const serviceFaqs = [
   [
-    "Is everything really free?",
-    "Yes. The Lab charges no fees for any service, including future programmes. The only payment on the website is an optional voluntary contribution, and it buys nothing.",
+    "What is free, and what may have a fee?",
+    "The courses, the 14-day experiment, the toolkit, the open catalogue, the AI mentor and founder feedback are free. Some future programmes may have a fee. Each programme's page will show the full fee, or say that it is free, before you join. Voluntary contributions are optional and buy nothing.",
   ],
   [
     "Who can use the Lab?",
@@ -339,7 +339,7 @@ export const serviceFaqs = [
   ],
   [
     "Do you run live classes?",
-    "Not yet. Everything open today is self-paced. The three programmes with live sessions are proposed; their dates, format and capacity will be published before they open.",
+    "Not yet. Everything open today is self-paced. The three programmes with live sessions are proposed; their dates, format, capacity and any fee will be published before they open.",
   ],
   [
     "Will I get a certificate?",
@@ -363,7 +363,7 @@ export const serviceFaqs = [
 export const serviceTerms = [
   {
     title: "Price",
-    text: "Free. The Lab charges no fees for any service, including future programmes. The only payment on the website is an optional voluntary contribution, and it buys nothing.",
+    text: "The courses, the 14-day experiment, the toolkit, the open catalogue, the AI mentor and founder feedback are free. Some future programmes may have a fee; the programme's page will show it in full before you join. Voluntary contributions are optional and buy nothing.",
   },
   {
     title: "Who can use them",
@@ -371,7 +371,7 @@ export const serviceTerms = [
   },
   {
     title: "How they are delivered",
-    text: "Online, at swapnilsahoo.com/learning-lab. Most services are self-paced and need no account. Before a proposed programme opens, its dates, format, capacity and workload will be published.",
+    text: "Online, at swapnilsahoo.com/learning-lab. Most services are self-paced and need no account. Before a proposed programme opens, its dates, format, capacity, workload and any fee will be published.",
   },
   {
     title: "What we do not promise",
@@ -383,6 +383,6 @@ export const serviceTerms = [
   },
   {
     title: "Questions and complaints",
-    text: "Email the Lab or use the contact page. Everything is free, so there is no fee to refund; a contribution sent by mistake is returned.",
+    text: "Email the Lab or use the contact page. A programme with a fee will publish its refund terms before anyone pays. A contribution sent by mistake is returned.",
   },
 ] as const;

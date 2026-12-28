@@ -14,6 +14,18 @@ const { saveEnquiry } = await import("../src/features/learning-lab/server/servic
 const { LabHttpError } = await import("../src/features/learning-lab/server/errors");
 const { seedProgrammeContent, getPublicProgramme } =
   await import("../src/features/learning-lab/store");
+const startsAt = new Date(Date.now() + 30 * 86_400_000).toISOString().slice(0, 10);
+const offerDetails = {
+  timetableIst: "Synthetic timetable",
+  taxDisplay: "Synthetic total payable amount; not a real offer.",
+  minCohort: null,
+  instructor: "Synthetic instructor",
+  accessTerms: "Synthetic access terms.",
+  supportTerms: "Synthetic support terms.",
+  cancellationTerms: "Synthetic refund terms.",
+  format: "Synthetic online session.",
+  learningOutput: null,
+};
 const db = await getDatabase();
 await seedProgrammeContent();
 const enquiry = {
@@ -33,13 +45,23 @@ try {
   );
   assert.equal(Number((await db.execute("SELECT COUNT(*) AS n FROM lab_enquiry")).rows[0].n), 0);
   assert.equal((await getPublicProgramme("ai-for-managers"))?.availability.status, "closed");
-  await db.execute(
-    "UPDATE lab_programme SET status='pilot-open',starts_at='2027-01-01',fee_inr=8000,capacity=12 WHERE slug='ai-for-managers'"
+  await db.execute({
+    sql: "UPDATE lab_programme SET status='pilot-open',starts_at=?,fee_inr=8000,capacity=12 WHERE slug='ai-for-managers'",
+    args: [startsAt],
+  });
+  // A fee without its written terms never appears as an offer.
+  assert.equal(
+    (await getPublicProgramme("ai-for-managers"))?.availability.status,
+    "register-interest"
   );
+  await db.execute({
+    sql: "UPDATE lab_programme SET offer_details=? WHERE slug='ai-for-managers'",
+    args: [JSON.stringify(offerDetails)],
+  });
   const approved = (await getPublicProgramme("ai-for-managers"))?.availability;
   assert.deepEqual(approved, {
     status: "pilot-open",
-    startsAt: "2027-01-01",
+    startsAt,
     feeInr: 8000,
     capacity: 12,
   });

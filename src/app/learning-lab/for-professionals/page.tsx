@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { LabHero, LabSection } from "@/features/learning-lab/components/LabShell";
+import { labFeeLine } from "@/features/learning-lab/config";
 
 export const metadata: Metadata = {
   title: "For Professionals",
@@ -74,8 +75,8 @@ export default function ProfessionalsPage() {
               guarantee jobs, promotions, salary increases or successful businesses.
             </p>
             <p>
-              Everything is free, including the demonstration lessons and future programmes.
-              Registering interest does not enrol you; delivery details remain proposed.
+              The demonstration lessons are free. {labFeeLine} Registering interest does not enrol
+              you; delivery details remain proposed.
             </p>
             <Link href="/learning-lab/faq" className="lab-text-link">
               Read FAQs →

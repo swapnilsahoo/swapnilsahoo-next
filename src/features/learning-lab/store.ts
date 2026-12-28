@@ -8,6 +8,7 @@ import {
   type ProgrammeAvailability,
   type ProgrammeOfferDetails,
 } from "./config";
+import { missingOfferTerms } from "./programme-offer";
 import { getDatabase, LabUnavailable } from "./server/database";
 import { offerDetailsSchema } from "./server/offers";
 export type PublicLabProgramme = LabProgramme & {
@@ -42,18 +43,25 @@ export async function getPublicProgrammes(): Promise<PublicLabProgramme[]> {
           // Invalid restored/legacy drafts are never projected onto public offer pages.
         }
       }
-      return {
-        ...content,
-        offerDetails,
-        availability: labPublicConfig.launchApproved
-          ? {
-              status: row.status as ProgrammeAvailability["status"],
-              startsAt: row.starts_at ? String(row.starts_at) : null,
-              feeInr: row.fee_inr === null ? null : Number(row.fee_inr),
-              capacity: row.capacity === null ? null : Number(row.capacity),
-            }
-          : defaultAvailability,
+      const availability: ProgrammeAvailability = {
+        status: row.status as ProgrammeAvailability["status"],
+        startsAt: row.starts_at ? String(row.starts_at) : null,
+        feeInr: row.fee_inr === null ? null : Number(row.fee_inr),
+        capacity: row.capacity === null ? null : Number(row.capacity),
       };
+      // The server refuses to open a programme without its fee and terms. If a restored or
+      // hand-edited record is incomplete, visitors see a proposal rather than a partial offer.
+      const incomplete =
+        availability.status === "pilot-open" &&
+        missingOfferTerms(availability, offerDetails).length > 0;
+      if (!labPublicConfig.launchApproved || incomplete)
+        return { ...content, availability: defaultAvailability, offerDetails: defaultOfferDetails };
+      // Stored text starts "Proposed: four weeks"; an open programme is no longer a proposal.
+      const duration =
+        availability.status === "pilot-open"
+          ? content.duration.replace(/^Proposed:\s*(\w)/, (_, first: string) => first.toUpperCase())
+          : content.duration;
+      return { ...content, duration, availability, offerDetails };
     });
   } catch (error) {
     if (error instanceof LabUnavailable)

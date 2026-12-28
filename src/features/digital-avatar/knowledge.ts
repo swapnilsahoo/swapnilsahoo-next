@@ -50,6 +50,17 @@ function answer(text: string, links: AvatarReply["links"], suggestions: string[]
   };
 }
 
+const feesReply = answer(
+  "The six mini-courses, the 14-day venture experiment, the founder toolkit, the open catalogue and founder feedback are free. Some future programmes may have a fee. Each programme’s page shows whether it is open, and its dates and full fee once they are set, or says that it is free. Pay nothing until the Lab confirms your place in writing. Asking about a programme is free and does not reserve a place. Voluntary contributions are welcome but never required, and they do not reserve a place. Visit Contact for current enquiry options; opening an email link does not send it automatically.",
+  [
+    freeLibrary,
+    { label: "Check programmes, dates and fees", href: programmes },
+    { label: "How paying for a programme works", href: `${lab}/payment-instructions` },
+    contact,
+  ],
+  ["What can I learn for free?", "Is a payment QR available?", "How do the certificates work?"]
+);
+
 // Prepared website guidance only. This module has no network, storage, account,
 // assessment or payment actions and does not generate answers with a language model.
 const topics: GuidedTopic[] = [
@@ -69,7 +80,7 @@ const topics: GuidedTopic[] = [
     matches:
       /\b(what|which) services (do|does|can) (you|the (learning )?lab) (offer|provide|have)\b|\bwhat (do|does) (you|the (learning )?lab) offer\b|\b(your|lab'?s?|learning lab'?s?) (services|offerings?|service offering)\b|\b(purpose|mission|vision|values) of (the (learning )?lab|your (company|lab|organi[sz]ation))\b|\b(the (learning )?lab'?s|your (company'?s|lab'?s)) (purpose|mission|vision|values)\b|\bwhy (does|did) (the )?(learning )?lab exist\b|\bwhy was (the )?(learning )?lab (started|founded|created)\b/i,
     reply: answer(
-      `${labLegalName} exists to make learning freely accessible to everyone, and to help people turn what they learn into action. Its services are free for adults aged 18 and over. For aspiring entrepreneurs: the 14-day venture experiment, written founder feedback for up to 20 adults at college at a time, the seven-module journey From Startup Idea to Venture Growth, the founder toolkit, six short courses, the open catalogue and this AI mentor. For colleges and faculty: a workshop kit for E-Cells and the AI Viva Bot prototype. Institution pilots and three programmes for professionals are proposed. Nothing is charged, and no funding, job or certificate is guaranteed.`,
+      `${labLegalName} exists to make learning freely accessible to everyone, and to help people turn what they learn into action. Its services are for adults aged 18 and over. Free for aspiring entrepreneurs: the 14-day venture experiment, written founder feedback for up to 20 adults at college at a time, the seven-module journey From Startup Idea to Venture Growth, the founder toolkit, six short courses, the open catalogue and this AI mentor. Free for colleges and faculty: a workshop kit for E-Cells and the AI Viva Bot prototype. Institution pilots and three programmes for professionals are proposed; each programme’s page will show any fee before you join. No funding, job or certificate is guaranteed.`,
       [
         { label: "See all services", href: `${lab}/services` },
         { label: "Our purpose, mission and vision", href: `${lab}/purpose` },
@@ -260,7 +271,7 @@ const topics: GuidedTopic[] = [
     matches:
       /\b(donat\w*|voluntary (support|contribution\w*|assistance)|volunteer\w*|non[- ]?profit|not[- ]for[- ]profit|(learning lab|lab|initiative) (run |operated |a )?for[- ]profit|is (this|it) for[- ]profit|financial support|support (the |your |this )?(learning lab|lab|initiative)|contribut\w* (to|towards?|for) (the |your |this )?(learning lab|lab|initiative|infrastructure|content)|help (improve|build|fund|develop|create) (the |your |lab )?(learning )?(content|infrastructure))\b/i,
     reply: answer(
-      `${labLegalName} runs the Learning Lab, and everything it offers is free. Voluntary financial assistance and support for its infrastructure and services are welcome and appreciated. Visit Support the Lab to offer expertise or use the original PhonePe QR to contribute any amount. The image prints SWAPNIL SAHOO; check the recipient in your payment app before sending. A contribution does not buy a place, feedback, assessment or a certificate. When online contributions are open, the support page also links to a Razorpay page for UPI, card or netbanking.`,
+      `${labLegalName} runs the Learning Lab. Voluntary financial assistance and support for its infrastructure and services are welcome and appreciated. Visit Support the Lab to offer expertise or use the original PhonePe QR to contribute any amount. The image prints SWAPNIL SAHOO; check the recipient in your payment app before sending. A contribution is not a programme fee, and it does not buy a place, feedback, assessment or a certificate. When online contributions are open, the support page also links to a Razorpay page for UPI, card or netbanking.`,
       [support, donationQr, freeLibrary],
       ["How can I support the Lab?", "What can I learn for free?", "Contact the Lab"]
     ),
@@ -284,10 +295,21 @@ const topics: GuidedTopic[] = [
     ),
   },
   {
+    // Before the QR topic: someone paying a fee must not be sent to the voluntary-contribution QR.
+    matches:
+      /\b(programmes?|programs?|courses?|cohort|enrol\w*)\b.*\b(fees?|pay\w*|upi|qr)\b|\b(fees?|pay\w*|upi|qr)\b.*\b(programmes?|programs?|courses?|cohort|enrol\w*)\b/i,
+    reply: feesReply,
+  },
+  {
     matches: /\b(qr|upi|payment code|scan to pay|payee|bank details|account number)\b/i,
     reply: answer(
-      "The Support the Lab page displays Dr. Swapnil Sahoo’s original PhonePe QR for voluntary contributions of any amount. The image prints the payee name SWAPNIL SAHOO; check the recipient shown in your payment app before sending. Your payment app handles the transfer, and this website cannot confirm a QR transfer automatically. When online contributions are open, a Razorpay page on the support page also accepts UPI, card or netbanking. For now, both go to Dr. Swapnil Sahoo’s own account, not the company’s. Contributions support the Lab’s infrastructure and services; they never buy a place or a certificate. Everything the Lab offers is free.",
-      [donationQr, support, contact],
+      "The Support the Lab page displays Dr. Swapnil Sahoo’s original PhonePe QR for voluntary contributions of any amount. The image prints the payee name SWAPNIL SAHOO; check the recipient shown in your payment app before sending. Your payment app handles the transfer, and this website cannot confirm a QR transfer automatically. When online contributions are open, a Razorpay page on the support page also accepts UPI, card or netbanking. For now, both go to Dr. Swapnil Sahoo’s own account, not the company’s. Contributions support the Lab’s infrastructure and services; they never buy a place or a certificate. Neither is for a programme fee: pay one only after the Lab confirms your place in writing, using the link in that email.",
+      [
+        donationQr,
+        support,
+        { label: "How paying for a programme works", href: `${lab}/payment-instructions` },
+        contact,
+      ],
       ["How can I support the Lab?", "What can I learn for free?", "Contact the Lab"]
     ),
   },
@@ -468,11 +490,7 @@ const topics: GuidedTopic[] = [
   {
     matches:
       /\b(fees?|price|pricing|paid|purchase|pay|payments?|checkout|refund\w*|enrol\w*|enroll\w*|register|registration|cohort|start date|dates?|schedule|timetable|rupees?)\b|₹|\brs\.?\s*\d+/i,
-    reply: answer(
-      "Everything the Learning Lab offers is free: the six mini-courses, the 14-day venture experiment, the founder toolkit and founder feedback. The full programmes are still being planned and will also be free; dates and places are not set yet. Nothing is charged. Voluntary contributions through the Support the Lab QR are welcome but never required, and they do not reserve a place. Visit Contact for current enquiry options, or email the Lab to ask about a programme; opening the email link does not send it automatically.",
-      [freeLibrary, { label: "Check programme availability", href: programmes }, support, contact],
-      ["What can I learn for free?", "Is a payment QR available?", "How do the certificates work?"]
-    ),
+    reply: feesReply,
   },
   {
     matches:

@@ -1,4 +1,5 @@
 import { labPublicConfig } from "@/features/learning-lab/config";
+import { feeText } from "@/features/learning-lab/programme-offer";
 import { getPublicProgramme } from "@/features/learning-lab/store";
 
 export const runtime = "nodejs";
@@ -9,37 +10,49 @@ export async function GET(_request: Request, { params }: { params: Promise<{ slu
   if (!programme) return new Response("Programme not found.", { status: 404 });
   const bulletList = (items: string[]) => items.map((item) => `- ${item}`).join("\n");
   const offer = programme.offerDetails;
-  const approvedOffer =
-    programme.availability.status === "pilot-open"
-      ? [
-          "APPROVED PILOT DETAILS — ENQUIRE ABOUT JOINING",
-          `Start: ${programme.availability.startsAt || "Not published"}`,
-          `IST timetable: ${offer.timetableIst || "Not published"}`,
-          "Fee: Free",
-          `Minimum learners: ${offer.minCohort ?? "Not published"}`,
-          `Maximum learners: ${programme.availability.capacity ?? "Not published"}`,
-          `Instructor: ${offer.instructor || "Not published"}`,
-          `Delivery format: ${offer.format || "Not published"}`,
-          `Finished work: ${offer.learningOutput || "Not published"}`,
-          `Access and attendance alternatives: ${offer.accessTerms || "Not published"}`,
-          `Support and feedback: ${offer.supportTerms || "Not published"}`,
-          `Cancellation and rescheduling: ${offer.cancellationTerms || "Not published"}`,
-          "An enquiry does not reserve a place. There is no fee.",
-          "",
-        ]
-      : [];
+  const open = programme.availability.status === "pilot-open";
+  const paid = programme.availability.feeInr !== 0;
+  const approvedOffer = open
+    ? [
+        "APPROVED PILOT DETAILS — ENQUIRE ABOUT JOINING",
+        `Start: ${programme.availability.startsAt || "Not published"}`,
+        `IST timetable: ${offer.timetableIst || "Not published"}`,
+        `Fee: ${feeText(programme.availability.feeInr)}`,
+        ...(paid ? [`What the fee includes: ${offer.taxDisplay || "Not published"}`] : []),
+        `Minimum learners: ${offer.minCohort ?? "Not published"}`,
+        `Maximum learners: ${programme.availability.capacity ?? "Not published"}`,
+        `Instructor: ${offer.instructor || "Not published"}`,
+        `Delivery format: ${offer.format || "Not published"}`,
+        `Finished work: ${offer.learningOutput || "Not published"}`,
+        `Access and attendance alternatives: ${offer.accessTerms || "Not published"}`,
+        `Support and feedback: ${offer.supportTerms || "Not published"}`,
+        `${paid ? "Cancellation and refunds" : "Cancellation and rescheduling"}: ${offer.cancellationTerms || "Not published"}`,
+        "An enquiry is free and does not reserve a place.",
+        ...(paid
+          ? [
+              "Pay nothing until the Lab confirms your place in writing. How payment works:",
+              "https://www.swapnilsahoo.com/learning-lab/payment-instructions",
+            ]
+          : []),
+        "",
+      ]
+    : [];
   const outline = [
     labPublicConfig.name,
     programme.title,
     programme.tagline,
     "",
-    "PROPOSED PROGRAMME — ADULTS 18+",
-    "This outline describes the learning design, not a reserved place. The programme will be free.",
+    `${open ? "APPROVED PILOT" : "PROPOSED PROGRAMME"} — ADULTS 18+`,
+    "This outline describes the learning design, not a reserved place.",
     `Run by: ${labPublicConfig.legalName}`,
     `Contact: ${labPublicConfig.businessEmail || "See the contact page for availability."}`,
     `Duration: ${programme.duration}`,
-    `Format: ${programme.format}`,
-    "Dates and capacity require an approved offer. There is no fee.",
+    ...(open
+      ? []
+      : [
+          `Format: ${programme.format}`,
+          "The dates, capacity and any fee will be published before the programme opens.",
+        ]),
     "",
     ...approvedOffer,
     "WHO IT IS FOR",

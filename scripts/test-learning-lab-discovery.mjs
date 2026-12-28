@@ -23,6 +23,7 @@ for (const privatePath of [
   "/learning-lab/admin",
   "/learning-lab/login",
   "/learning-lab/learner",
+  "/learning-lab/payment-instructions",
   "/api/",
 ]) {
   assert.ok(

@@ -33,8 +33,8 @@ export const labPurpose = {
   ],
   values: [
     {
-      title: "Free for every learner",
-      text: "Everything we offer is free. Voluntary support helps keep it that way and never buys a place, feedback or a certificate.",
+      title: "Free as much as possible",
+      text: "Our courses, tools and founder feedback are free, and we want to keep learning free of cost as much as possible. Voluntary support helps, and never buys a place, feedback or a certificate.",
     },
     {
       title: "Learning by doing",

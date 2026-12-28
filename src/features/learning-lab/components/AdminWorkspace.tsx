@@ -4,6 +4,7 @@ import { useId, useState, type FormEvent, type ReactNode } from "react";
 import type { LabActor } from "../server/auth";
 import type { LabProgramme } from "../types";
 import { defaultOfferDetails, type ProgrammeOfferDetails } from "../config";
+import { feeText, missingOfferTerms } from "../programme-offer";
 import { programmes as defaultProgrammes } from "../programmes";
 import { useLabHydrated } from "./useLabHydrated";
 import {
@@ -109,6 +110,8 @@ type AdminData = {
   submissions: Submission[];
   programmes: ProgrammeRow[];
   certificates: Certificate[];
+  /** What the website still needs before fees can be paid, and each programme's payment link. */
+  payment: { missing: string[]; links: Record<string, string> };
   outcomes: {
     enquiries: number;
     enrolments: number;
@@ -150,7 +153,12 @@ function programmeOfferDetails(row?: ProgrammeRow): ProgrammeOfferDetails {
 
 const pilotTextFields = [
   { key: "timetableIst", label: "Session timetable (IST)", maxLength: 2000, rows: 3 },
-  { key: "taxDisplay", label: "Fee and tax presentation", maxLength: 300, rows: 2 },
+  {
+    key: "taxDisplay",
+    label: "What the fee includes (the fee is the full amount, with any tax)",
+    maxLength: 300,
+    rows: 2,
+  },
   { key: "instructor", label: "Named instructor", maxLength: 160, rows: 1 },
   { key: "format", label: "Delivery format", maxLength: 500, rows: 2 },
   { key: "learningOutput", label: "Finished learner output", maxLength: 1000, rows: 3 },
@@ -215,10 +223,13 @@ function ActionForm({
   action,
   prepare,
   onSaved,
+  confirmText,
   children,
   button,
   disabled = false,
 }: {
+  /** Asks first when this returns a question. */
+  confirmText?: (form: FormData) => string | null;
   action: string;
   prepare: (form: FormData) => unknown;
   onSaved: () => void;
@@ -233,6 +244,8 @@ function ActionForm({
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const form = new FormData(event.currentTarget);
+    const question = confirmText?.(form);
+    if (question && !window.confirm(question)) return;
     setBusy(true);
     setMessage("");
     setError(false);
@@ -791,6 +804,7 @@ function AdminRecords({ actor, launchApproved }: { actor: LabActor; launchApprov
                     (enrolment) => enrolment.programme_slug === programme.slug
                   )}
                   launchApproved={launchApproved}
+                  payment={data.payment}
                   reload={reload}
                 />
               ))}
@@ -1078,17 +1092,85 @@ function ReviewCard({
   );
 }
 
+/** What the saved record still needs before people can join, and pay for, this programme. */
+function OfferReadiness({
+  slug,
+  row,
+  offerDetails,
+  payment,
+}: {
+  slug: string;
+  row?: ProgrammeRow;
+  offerDetails: ProgrammeOfferDetails;
+  payment: AdminData["payment"];
+}) {
+  const feeInr = row?.fee_inr ?? null;
+  const offer = missingOfferTerms(
+    { feeInr, startsAt: row?.starts_at ?? null, capacity: row?.capacity ?? null },
+    offerDetails
+  );
+  const link = payment.links[slug];
+  return (
+    <div className="lab-small mb-4 space-y-2">
+      <p>
+        <strong>Saved fee:</strong> {feeText(feeInr)}
+      </p>
+      {offer.length > 0 && (
+        <>
+          <p>Still needed before it can open:</p>
+          <ul className="list-disc pl-5">
+            {offer.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+        </>
+      )}
+      {Boolean(feeInr) && payment.missing.length > 0 && (
+        <>
+          <p>
+            The payment page tells learners not to pay until the website also has the items below.
+            They are added in the website&rsquo;s code, not here:
+          </p>
+          <ul className="list-disc pl-5">
+            {payment.missing.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+        </>
+      )}
+      {link && (
+        <p>
+          <strong>Payment link:</strong> send it only in the email that confirms a learner&rsquo;s
+          place, and never to more people than there are places.
+          <br />
+          <a href={link} className="lab-text-link break-all">
+            {link}
+          </a>
+        </p>
+      )}
+      {link && (
+        <p>
+          Closing the programme also stops payment, so close it only after everyone with a place has
+          paid.
+        </p>
+      )}
+    </div>
+  );
+}
+
 function ProgrammeEditor({
   programme,
   row,
   locked,
   launchApproved,
+  payment,
   reload,
 }: {
   programme: LabProgramme;
   row?: ProgrammeRow;
   locked: boolean;
   launchApproved: boolean;
+  payment: AdminData["payment"];
   reload: () => void;
 }) {
   const instanceId = useId();
@@ -1136,8 +1218,9 @@ function ProgrammeEditor({
           <p className="lab-small">
             Save private draft details here before launch approval. They appear publicly only when
             founder launch approval is configured and this programme is set to Approved pilot
-            availability below. Leave undecided fields blank. Saving these details does not collect
-            payment, send email, reserve a place or enrol a learner.
+            availability below. Leave undecided fields blank; a programme with a fee cannot open
+            until they are filled in. Saving these details does not collect payment, send email,
+            reserve a place or enrol a learner.
           </p>
           <ActionForm
             action="pilot-details"
@@ -1161,7 +1244,7 @@ function ProgrammeEditor({
             {pilotTextFields.map((field) => (
               <Field
                 key={field.key}
-                label={`${field.label} (optional)`}
+                label={`${field.label} (${field.key === "learningOutput" ? "optional" : "needed if there is a fee"})`}
                 name={`${field.key}-${instanceId}`}
               >
                 <textarea
@@ -1175,7 +1258,7 @@ function ProgrammeEditor({
               </Field>
             ))}
             <Field
-              label="Minimum paid learners to run the cohort (optional)"
+              label="Minimum learners to run the cohort (optional)"
               name={`minimum-${instanceId}`}
             >
               <input
@@ -1197,9 +1280,17 @@ function ProgrammeEditor({
         <div className="mt-4">
           <p className="lab-small mb-4">
             {launchApproved
-              ? "Founder launch approval is configured. Publish only programme details the founder has approved. Payments remain disabled."
-              : "Founder launch approval is not configured. Only Register Interest with blank dates, fees and capacity can be saved. Payments remain disabled."}
+              ? "Founder launch approval is configured. Publish only programme details the founder has approved."
+              : "Founder launch approval is not configured. Only Register Interest with blank dates, fees and capacity can be saved."}{" "}
+            This website takes no programme payments: learners pay the company directly, using the
+            payment page.
           </p>
+          <OfferReadiness
+            slug={programme.slug}
+            row={row}
+            offerDetails={offerDetails}
+            payment={payment}
+          />
           <ActionForm
             action="availability"
             prepare={(form) => ({
@@ -1210,6 +1301,11 @@ function ProgrammeEditor({
               capacity: !form.get("capacity") ? null : Number(form.get("capacity")),
             })}
             onSaved={reload}
+            confirmText={(form) =>
+              form.get("status") === "pilot-open" && Number(form.get("feeInr"))
+                ? `Show ${programme.title} to the public as open, with a full fee of ${feeText(Number(form.get("feeInr")))} for each learner?`
+                : null
+            }
             button="Save availability"
           >
             <Field label="Registration status" name={`status-${instanceId}`}>
@@ -1242,7 +1338,7 @@ function ProgrammeEditor({
               />
             </Field>
             <Field
-              label="Approved fee in INR (leave blank until approved)"
+              label="Approved fee in INR: the full amount each learner pays (0 if free, blank until decided)"
               name={`fee-${instanceId}`}
             >
               <input

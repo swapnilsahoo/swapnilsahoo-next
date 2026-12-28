@@ -2,13 +2,18 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { LabHero, LabSection } from "@/features/learning-lab/components/LabShell";
-import { labPublicConfig, labSupportLimits } from "@/features/learning-lab/config";
+import {
+  labFreeLine,
+  labPublicConfig,
+  labSupportLimits,
+  labSupportLine,
+} from "@/features/learning-lab/config";
 import { getCheckoutAvailability } from "@/features/payments/server";
 
 export const metadata: Metadata = {
   title: "Support the Learning Lab",
   description:
-    "Everything the Learning Lab offers is free. Voluntary financial assistance and support for its infrastructure and services are welcome and appreciated.",
+    "Help keep useful learning free. Voluntary financial assistance and support for the Learning Lab’s infrastructure and services are welcome and appreciated.",
   alternates: { canonical: "/learning-lab/support" },
 };
 
@@ -22,7 +27,7 @@ export default function SupportLabPage() {
       <LabHero
         eyebrow="Support the Learning Lab"
         title="Help keep useful learning free."
-        description="Everything the Learning Lab offers is free. Voluntary financial assistance and support for our infrastructure and services are welcome and appreciated."
+        description={`${labFreeLine} ${labSupportLine}`}
       >
         <a href="#donate" className="lab-button">
           Make a voluntary contribution <span aria-hidden="true">→</span>
@@ -45,7 +50,7 @@ export default function SupportLabPage() {
             <p>
               Scan this original PhonePe QR. The name printed on the image is{" "}
               <strong>SWAPNIL SAHOO</strong>. Check the recipient shown in your payment app before
-              confirming your transfer.
+              confirming your transfer. This QR is never for a programme fee.
             </p>
             <a href={donationQr} download="Swapnil-Sahoo-PhonePe-QR.jpg" className="lab-button">
               Download the original QR
@@ -56,9 +61,10 @@ export default function SupportLabPage() {
             </p>
             {online.available && !online.testMode && (
               <p>
-                <Link href="/learning-lab/checkout" className="lab-button lab-button-secondary">
+                {/* A full page load, so the checkout page's own security policy applies. */}
+                <a href="/learning-lab/checkout" className="lab-button lab-button-secondary">
                   Or contribute online by UPI, card or netbanking →
-                </Link>
+                </a>
               </p>
             )}
             {online.available && !online.testMode && (
@@ -72,9 +78,7 @@ export default function SupportLabPage() {
               amount and transaction reference needed to identify the transfer.
             </p>
             <p>
-              <Link href="/learning-lab/free-courses">
-                Everything stays free: see the free courses →
-              </Link>
+              <Link href="/learning-lab/free-courses">See the free courses →</Link>
             </p>
           </div>
           <figure className="lab-donation-qr">
@@ -127,8 +131,8 @@ export default function SupportLabPage() {
         <div className="lab-split">
           <div className="lab-prose">
             <p>
-              “Everything the Learning Lab offers is free. Voluntary financial assistance and
-              support for our infrastructure and services are welcome and deeply appreciated.”
+              “Voluntary financial assistance and support for our infrastructure and services are
+              welcome and deeply appreciated.”
             </p>
             <p className="lab-small">— Dr. Swapnil Sahoo</p>
             <p>

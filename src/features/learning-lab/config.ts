@@ -20,15 +20,17 @@ export const labPublicConfig = {
   businessEmail: process.env.LAB_BUSINESS_EMAIL || "swapnil.s@greatlakes.edu.in",
   businessAddress: process.env.LAB_BUSINESS_ADDRESS || null,
   launchApproved: process.env.LAB_LAUNCH_APPROVED === "true",
-  paymentsEnabled: false,
   showFounderPortrait: false,
 } as const;
 
 /** Who runs the Lab, in one sentence. */
 export const labEntityLine = `${legalName} runs the Lab. It was founded by Dr. Swapnil Sahoo.`;
-/** The Lab charges nothing, for anything. */
+/** What is free. It names each thing, so it stays true when a programme has a fee. */
 export const labFreeLine =
-  "Everything the Lab offers is free: courses, the 14-day experiment, the toolkit, founder feedback and future programmes. There are no fees.";
+  "The courses, the 14-day experiment, the toolkit, the open catalogue and founder feedback are free.";
+/** The founder decided on 28 December 2026 that some future programmes will be paid. */
+export const labFeeLine =
+  "Some future programmes may have a fee. Each programme’s page will show the full fee, or say that it is free, before you join.";
 /** Voluntary support, in the founder's words. */
 export const labSupportLine =
   "Voluntary financial assistance and support for our infrastructure and services are welcome and appreciated.";

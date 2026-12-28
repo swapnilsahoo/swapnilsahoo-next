@@ -345,8 +345,8 @@ export const knowingDoingGap = {
     ["Business theories and frameworks", "Practical execution tools"],
     ["Fragmented online courses", "An integrated entrepreneurial journey"],
     // Founder's text: "Expensive accelerator programmes | Accessible, affordable entrepreneurial
-    // learning". Everything the Lab offers is free, and accelerator places are selective as well
-    // as often costly, so both cells were adjusted for publication.
+    // learning". This journey is free, and accelerator places are selective as well as often
+    // costly, so both cells were adjusted for publication.
     ["Selective, often costly accelerator programmes", "Accessible, free entrepreneurial learning"],
     ["Fundraising advice", "Venture-building capabilities"],
     ["Standardised learning content", "Personalised entrepreneurial guidance"],

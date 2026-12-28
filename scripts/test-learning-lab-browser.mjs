@@ -61,6 +61,8 @@ const routes = [
     "faq",
     "contact",
     "policies",
+    "payment-instructions",
+    "support",
   ].map((s) => `/learning-lab/${s}`),
   ...labPolicies.map((p) => `/learning-lab/policies/${p.slug}`),
 ];

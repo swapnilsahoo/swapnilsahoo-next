@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
-import { labPublicConfig } from "../config";
+import { labFeeLine, labFreeLine, labPublicConfig } from "../config";
 import { labPurpose } from "../mission";
 
 const navigation = [
@@ -87,7 +87,7 @@ export function LabShell({
               professional affiliations do not imply sponsorship or endorsement of the Lab.
             </p>
             <p className="lab-small">
-              Everything the Lab offers is free, for adults aged 18 and over. There are no fees.
+              For adults aged 18 and over. {labFreeLine} {labFeeLine}
             </p>
             <p className="lab-small">
               Voluntary financial assistance and support for our infrastructure and services are

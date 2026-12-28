@@ -17,7 +17,7 @@ These build on the founder's own lines, which stay unchanged: "Making learning f
 - **Purpose:** Swapnil Sahoo Learning Lab Private Limited exists to make learning freely accessible to everyone, and to help people turn what they learn into action.
 - **Mission (what we do now):** Help aspiring entrepreneurs aged 18 and over move from knowing entrepreneurship to doing it, with free tools, short courses, a 14-day customer experiment and a seven-module journey from startup idea to venture growth.
 - **Vision (where we are going):** Free, practical learning from school to doctoral study, across entrepreneurship, management, engineering and research.
-- **Values:** free for every learner; learning by doing; evidence over opinion; honest promises; independent thinking.
+- **Values:** free as much as possible; learning by doing; evidence over opinion; honest promises; independent thinking.
 
 The mission describes today's focus only. The vision repeats the long-term school-to-doctoral ambition, which the purpose page already labels as planned.
 
@@ -51,12 +51,12 @@ On 28 December 2026 the founder supplied a statement, from the founder's own pub
 The page is laid out the way a learner chooses a service, from "where do I start?" to the fine print:
 
 1. **Hero:** "What we offer, and who it is for", with two actions: start the 14-day experiment, or ask the AI mentor.
-2. **Facts at a glance:** ₹0 fees, adults 18+, seven modules, a 14-day experiment, eight tools and six short courses. These are facts about the offering, counted from the same data that renders it. The page shows no learner numbers, testimonials or results; none are claimed until there is evidence.
+2. **Facts at a glance:** ₹0 to start, adults 18+, seven modules, a 14-day experiment, eight tools and six short courses. These are facts about the offering, counted from the same data that renders it. The page shows no learner numbers, testimonials or results; none are claimed until there is evidence.
 3. **Services by audience:** aspiring entrepreneurs and students; colleges, E-Cells and faculty; professionals; and the roadmap (planned school and engineering pathways).
-4. **Why learn with the Lab:** learn by doing; a plan that fits you; feedback from the founder (up to 20 learners at a time); an AI mentor on hand; evidence over opinion; free for everyone.
+4. **Why learn with the Lab:** learn by doing; a plan that fits you; feedback from the founder (up to 20 learners at a time); an AI mentor on hand; evidence over opinion; free to start.
 5. **How it works:** choose your goal, learn the essentials, apply it for real, decide on evidence.
-6. **Questions:** seven short answers. Everything is free, it is for adults 18+, there are no live classes yet, no certificate comes from the free self-paced services, founder feedback has capped places, colleges can use the E-Cell kit, and the Lab does not help raise funding.
-7. **Terms:** free, adults 18 and over, online delivery, what is not promised, data and contact, with links to the policies.
+6. **Questions:** seven short answers. What is free and what may have a fee, it is for adults 18+, there are no live classes yet, no certificate comes from the free self-paced services, founder feedback has capped places, colleges can use the E-Cell kit, and the Lab does not help raise funding.
+7. **Terms:** what is free and how a fee is shown, adults 18 and over, online delivery, what is not promised, data and contact, with links to the policies.
 8. **Who provides them:** Swapnil Sahoo Learning Lab Private Limited, its purpose, the founder, and voluntary support (which buys nothing).
 
 The Lab homepage has a matching **"Choose where to start"** band under the opening question. It offers six goals: test a business idea, learn entrepreneurship step by step, use founder tools, take a short course, bring the Lab to your college, or build skills for work. It also has a "Have a question? Ask the AI mentor" link.
