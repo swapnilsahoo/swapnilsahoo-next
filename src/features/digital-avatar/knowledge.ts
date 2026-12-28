@@ -50,8 +50,6 @@ function answer(text: string, links: AvatarReply["links"], suggestions: string[]
   };
 }
 
-// Prepared website guidance only. This module has no network, storage, account,
-// assessment or payment actions and does not generate answers with a language model.
 const feesReply = answer(
   "The six mini-courses, the 14-day venture experiment, the founder toolkit, the open catalogue and founder feedback are free. Some future programmes may have a fee. Each programme’s page shows whether it is open, and its dates and full fee once they are set, or says that it is free. Pay nothing until the Lab confirms your place in writing. Asking about a programme is free and does not reserve a place. Voluntary contributions are welcome but never required, and they do not reserve a place. Visit Contact for current enquiry options; opening an email link does not send it automatically.",
   [
@@ -63,6 +61,8 @@ const feesReply = answer(
   ["What can I learn for free?", "Is a payment QR available?", "How do the certificates work?"]
 );
 
+// Prepared website guidance only. This module has no network, storage, account,
+// assessment or payment actions and does not generate answers with a language model.
 const topics: GuidedTopic[] = [
   // The Lab's products. Narrow wording so a student's own "products" questions still reach the toolkit.
   {

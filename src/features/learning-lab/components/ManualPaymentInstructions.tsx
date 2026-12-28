@@ -216,7 +216,7 @@ function PayNow({
                 OTP or a screenshot.
               </li>
             </ol>
-            <p>
+            <p style={{ marginTop: "1rem" }}>
               Paying does not confirm your enrolment by itself. The Lab checks its bank record and
               replies with a receipt within {days} working {days === 1 ? "day" : "days"}.
             </p>
