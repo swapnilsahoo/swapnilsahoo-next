@@ -1,11 +1,11 @@
 # Services and purpose of Swapnil Sahoo Learning Lab Private Limited
 
-Updated 27 November 2026.
+Updated 28 December 2026.
 
 On 27 November 2026 the founder asked for a proper service offering and a purpose for the company. Two pages hold them:
 
 - `/learning-lab/services`: every service, by audience, with its status and terms. Data: `src/features/learning-lab/services.ts`.
-- `/learning-lab/purpose`: the company's purpose, mission, vision and values, followed by the existing learning philosophy, the four pathways and who runs the Lab. Data: `labPurpose` in `src/features/learning-lab/mission.ts`.
+- `/learning-lab/purpose`: the founder's statement, then the company's purpose, mission, vision and values, followed by the existing learning philosophy, the four pathways and who runs the Lab. Data: `labPurpose` in `src/features/learning-lab/mission.ts`.
 
 `scripts/test-learning-lab-services.mjs` (`pnpm lab:test:services`) checks both. It confirms the founder's original lines are unchanged, statuses stay honest, no fee wording appears and every link and `#fragment` resolves. Fragment checks need `LAB_BASE_URL` set to a local server.
 
@@ -20,6 +20,14 @@ These build on the founder's own lines, which stay unchanged: "Making learning f
 - **Values:** free for every learner; learning by doing; evidence over opinion; honest promises; independent thinking.
 
 The mission describes today's focus only. The vision repeats the long-term school-to-doctoral ambition, which the purpose page already labels as planned.
+
+## The founder's statement of purpose
+
+On 28 December 2026 the founder supplied a statement, from the founder's own public profile, to add as the company's purpose. It is the first section of `/learning-lab/purpose` (`#founders-purpose`). Data: `labFounderPurpose` in `mission.ts`.
+
+- The wording is the founder's. Only small slips were corrected ("for e.g", "Govt", "Learning Labs"), spelling follows the rest of the site, and the four profile bullets were written as "we" sentences.
+- The company name uses the same spelling as `entity.ts`.
+- It covers aims such as school learning and live-taught classes, which are not open yet. The section therefore links to the four pathways, which show what is open today and what is planned.
 
 ## Services by audience
 

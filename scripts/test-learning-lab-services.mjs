@@ -3,7 +3,7 @@
 // fetched and every #fragment must exist in the rendered HTML.
 import assert from "node:assert/strict";
 import { labLegalName } from "../src/features/learning-lab/entity.ts";
-import { labMission, labPurpose } from "../src/features/learning-lab/mission.ts";
+import { labFounderPurpose, labMission, labPurpose } from "../src/features/learning-lab/mission.ts";
 import {
   howItWorks,
   labServicesPath,
@@ -41,6 +41,11 @@ assert.ok(
     /No funding, job, business success or certificate is guaranteed/.test(value.text)
   )
 );
+
+// The founder's statement names the company as registered and keeps its two parts complete.
+assert.equal(labFounderPurpose.paragraphs.length, 2);
+assert.equal(labFounderPurpose.commitments.length, 4);
+assert.ok(labFounderPurpose.commitments[0].includes(labLegalName), "statement names the company");
 
 // Services: honest statuses, no fees, real destinations.
 assert.equal(labServicesPath, "/learning-lab/services");
@@ -148,8 +153,10 @@ if (servicesPage) {
   const homeResponse = await fetch(new URL("/learning-lab", process.env.LAB_BASE_URL));
   assert.ok((await homeResponse.text()).includes('id="choose"'), "homepage goal selector");
   const purposePage = pages.get("/learning-lab/purpose");
-  for (const id of ["purpose", "values"])
+  for (const id of ["founders-purpose", "purpose", "values", "pathways"])
     assert.ok(purposePage.includes(`id="${id}"`), `purpose #${id}`);
+  for (const text of [...labFounderPurpose.paragraphs, ...labFounderPurpose.commitments])
+    assert.ok(purposePage.includes(text), `founder's statement rendered: ${text.slice(0, 40)}`);
   assert.ok(purposePage.includes(labPurpose.headline), "purpose headline rendered");
 }
 

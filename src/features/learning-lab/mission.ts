@@ -55,6 +55,24 @@ export const labPurpose = {
   ],
 } as const;
 
+/**
+ * The founder's own statement of the company's purpose, supplied on 28 December 2026 from the
+ * founder's public profile. The wording is the founder's; only small slips were corrected.
+ * It describes aims as well as work done so far, so the page links to what is open today.
+ */
+export const labFounderPurpose = {
+  paragraphs: [
+    "The children of the 2020s have been born directly into the age of iPhones, Netflix and Google. It is impractical to make them sit in front of a blackboard or a Zoom class, expecting them to remember irrelevant information. Can an edtech do something about this? We plan to create a metaverse of learning. We want to provide a service that taps the market demand for online tutoring services, AI, cybersecurity, a few MBA core courses and computer science education. We aspire to build an online community for school students and graduates studying subjects relevant to the need of the hour (for example, AI in 2021–28).",
+    "Education is undergoing a generational change, and we plan to be at the forefront of building products that will accelerate this shift. We are developing AI tools that aim to help people make complex life decisions, such as which college to attend and which major to choose. We want to help K-12 government district schools maximise student outcomes with limited resources, whether human resources or products, by making sure that every dollar or rupee is aligned with activities that are effective for students.",
+  ],
+  commitments: [
+    "We founded Swapnil Sahoo Learning Lab Private Limited to provide free entrepreneurship education to college students in India. Gradually, the Learning Lab is intended to be a platform for live-taught online education, from K-12 to corporate. We want to make it free of cost as much as possible.",
+    "We developed a 14-day online guide to help students engage with potential customers and test business ideas.",
+    "We aim to create additional resources in strategy and management to further support aspiring entrepreneurs.",
+    "We foster partnerships with students and faculty to ensure the accessibility and sustainability of educational resources.",
+  ],
+} as const;
+
 export const educationPathways = [
   {
     id: "school-learning",

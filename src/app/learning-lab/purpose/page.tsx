@@ -2,7 +2,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { LabHero, LabSection } from "@/features/learning-lab/components/LabShell";
 import { labPublicConfig, labSupportLine } from "@/features/learning-lab/config";
-import { educationPathways, labMission, labPurpose } from "@/features/learning-lab/mission";
+import {
+  educationPathways,
+  labFounderPurpose,
+  labMission,
+  labPurpose,
+} from "@/features/learning-lab/mission";
 import { labServicesPath } from "@/features/learning-lab/services";
 
 const description =
@@ -35,6 +40,35 @@ export default function PurposePage() {
           Start the free 14-day venture experiment →
         </Link>
       </LabHero>
+      <LabSection
+        id="founders-purpose"
+        className="lab-band"
+        eyebrow="In the founder’s words"
+        title="Why we founded the Learning Lab."
+      >
+        <div className="lab-split" style={{ marginTop: "1.5rem" }}>
+          <div className="lab-prose">
+            {labFounderPurpose.paragraphs.map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
+            ))}
+            <p>
+              <strong>{labPublicConfig.founderName}</strong>, Founder
+            </p>
+          </div>
+          <aside className="lab-callout">
+            <h3>What we set out to do</h3>
+            <ul>
+              {labFounderPurpose.commitments.map((commitment) => (
+                <li key={commitment}>{commitment}</li>
+              ))}
+            </ul>
+            <p style={{ margin: "1.25rem 0 0" }}>Some of this is still ahead of us.</p>
+            <a className="lab-text-link" href="#pathways">
+              See what is open today and what is planned ↓
+            </a>
+          </aside>
+        </div>
+      </LabSection>
       <LabSection id="purpose" title="Purpose, mission and vision.">
         <p className="lab-lead">{labPurpose.why}</p>
         <div className="lab-grid">
@@ -84,6 +118,7 @@ export default function PurposePage() {
         </div>
       </LabSection>
       <LabSection
+        id="pathways"
         className="lab-band"
         eyebrow="The full learning journey"
         title="Four pathways. Clear availability."
